@@ -251,7 +251,8 @@
       pumpTextures();
       return job;
     }
-    const planetProfiles = { earth:["earth.jpg"], saturn:["saturn.jpg","saturn-ring.png"], venus:["venus.jpg","venus-surface.jpg"], neptune:["neptune.jpg"], pluto:["maps/pluto.jpg"], mars:["maps/planets/mars-color.jpg"], jupiter:["jupiter.jpg"], uranus:["uranus.jpg"] };
+    const qualityLabel = value => value === 1080 ? "1080 px" : value === 5926 ? "5,9K" : `${value / 1024}K`;
+    const planetProfiles = { sun:["sun.jpg"], ceres:["maps/dwarfs/ceres.jpg"], haumea:["maps/dwarfs/haumea.jpg"], makemake:["maps/dwarfs/makemake.jpg"], eris:["maps/dwarfs/eris.jpg"], earth:["earth.jpg"], saturn:["saturn.jpg","saturn-ring.png"], venus:["venus.jpg","venus-surface.jpg"], neptune:["neptune.jpg"], pluto:["maps/pluto.jpg"], mars:["maps/planets/mars-color.jpg"], jupiter:["jupiter.jpg"], uranus:["uranus.jpg"] };
     const controlledTexture = body => body === "mercury" || !!planetProfiles[body];
     const nativeLimit = body => Math.max(...(planetProfiles[body]||[]).flatMap(file=>Object.keys(window.TextureAssets[file]?.variants||{}).map(Number)),512);
     const textureQuality = { m301: "auto", mars: "auto", mercury: "auto", ...Object.fromEntries(Object.keys(planetProfiles).map(id=>[id,touch?"eco":"standard"])) };
@@ -362,7 +363,6 @@
       m.surfaceKey = key;
       const token = m.surfaceToken;
       m.surfaceLoading = true;
-      const qualityLabel = value => value === 1080 ? "1080 px" : value === 5926 ? "5,9K" : `${value / 1024}K`;
       if (detailed && controlledTexture(m.body.id)) {
         $("lunar-status").textContent = `Cargando ${qualityLabel(size)}…`;
         $("lunar-status").dataset.loadedWidth = "0";
@@ -576,7 +576,7 @@
       $("lunar-quality").querySelector('[value="auto"]').textContent = modern ? `Automático · ${touch ? "1080 px" : maximum<4096?"2K":"4K"}` : "Automático";
       const high = $("lunar-quality").querySelector('[value="high"]');
       const full = $("lunar-quality").querySelector('[value="full"]');
-      high.textContent = modern ? b.id === "saturn"?"8K anillos · cuerpo 4K":b.id==="venus"?"8K superficie · atmósfera 4K":b.id==="pluto"?"Original · 5,9K":"Máximo · 8K" : moon
+      high.textContent = modern ? maximum<=4096?`Máximo disponible · ${qualityLabel(maximum)}`:b.id === "saturn"?"8K anillos · cuerpo 4K":b.id==="venus"?"8K superficie · atmósfera 4K":b.id==="pluto"?"Original · 5,9K":"Máximo · 8K" : moon
         ? "Alto · 8K"
         : touch
           ? "Detalle · 2K"
@@ -741,7 +741,7 @@
         clouds.visible = false;
         clouds.userData.ready = false;
         axis.add(clouds);
-        texture("clouds.jpg", (tex) => {
+        texture(b.cloudTexture || "clouds.jpg", (tex) => {
           tex.colorSpace = T.NoColorSpace;
           clouds.material.alphaMap = tex;
           clouds.material.needsUpdate = true;
@@ -953,12 +953,7 @@
         for (let n = 0; n <= 120; n++)
           points.push(
             vec(
-              P.fromEq(
-                Astronomy.HelioVector(
-                  b.en,
-                  new Date(ms + (b.period * P.DAY * n) / 120),
-                ),
-              ),
+              P.heliocentric(b, ms + (b.period * P.DAY * n) / 120),
             ).multiplyScalar(P.pscale(b, real)),
           );
         solarLines.add(
@@ -1158,8 +1153,9 @@
       const flags = [];
       if (b.parent && !["301", "501", "502", "503", "504"].includes(b.code))
         flags.push("Órbita aproximada");
-      if (!b.texture || Q.textures[b.texture] === "failed")
+      if (b.surface?.illustrative || !b.texture || Q.textures[b.texture] === "failed")
         flags.push("Superficie ilustrativa");
+      if (b.orbit) flags.push("Órbita aproximada");
       if (!b.radius) flags.push("Tamaño ilustrativo");
       if (b.locked) flags.push("Rotación acoplada");
       $("body-badges").replaceChildren(
@@ -1511,7 +1507,7 @@
       }
     }
     function searchLayout() {
-      const compact = touch || width <= 1100;
+      const compact = touch || width <= 1200;
       $("focus-dock").classList.toggle("compact-search", compact);
       $("focus-search-toggle").hidden = !focusActive || !compact;
       if (focusActive) {
@@ -2508,7 +2504,7 @@
     info(byId.get(selected));
     $("moon-system").disabled = true;
     $("catalog-count").textContent =
-      "8 planetas · Plutón · " + moons.length + " lunas en el catálogo";
+      "8 planetas · 5 planetas enanos · " + moons.length + " lunas en el catálogo";
     $("gesture-hint").textContent =
       (touch
         ? "Un dedo: orbitar · dos dedos: zoom"
@@ -2568,6 +2564,7 @@
             segments: models.get("m301").lunar.segments,
           }
         : null,
+      clouds: models.get("earth")?.atmospheres.filter(at=>at.material.alphaMap).map(at=>({visible:at.visible,width:at.material.alphaMap.image?.width||0,ready:at.userData.ready})),
       atmosphereProfile: Visuals.atmospheres[selected],
       flare: Q.flare,
       sunMarker: models.get("sun")?.point?.visible,

@@ -13,32 +13,33 @@
     <link rel="stylesheet" href="styles.css?v=11-mars-original" />
     <script defer src="vendor/three.min.js?v=11-mars-original"></script>
     <script defer src="vendor/astronomy.min.js?v=11-mars-original"></script>
-    <script defer src="data.js?v=11-mars-original"></script>
+    <script defer src="data.js?v=2.1-worlds-172e13832083"></script>
     <script defer src="planet-reference.js?v=11-mars-original"></script>
     <script defer src="Catalog.js?v=11-mars-original"></script>
     <script defer src="body-facts.js?v=11-mars-original"></script>
     <script defer src="Photos.js?v=2.1-f14169014b8d"></script>
-    <script defer src="science.js?v=11-mars-original"></script>
-    <script defer src="surfaces.js?v=2.1-f14169014b8d"></script>
-    <script defer src="texture-assets.js?v=2.1-f14169014b8d"></script>
+    <script defer src="science.js?v=2.1-worlds-172e13832083"></script>
+    <script defer src="surfaces.js?v=2.1-worlds-172e13832083"></script>
+    <script defer src="texture-assets.js?v=2.1-worlds-172e13832083"></script>
     <script defer src="lunar-detail.js?v=11-mars-original"></script>
     <script defer src="rendering.js?v=11-mars-original"></script>
-    <script defer src="physics.js?v=11-mars-original"></script>
+    <script defer src="physics.js?v=2.1-worlds-172e13832083"></script>
     <script defer src="navigation.js?v=2.0-11aeea826f96"></script>
     <script defer src="compatible-renderer.js?v=2.0-11aeea826f96"></script>
-    <link rel="stylesheet" href="experience.css?v=2.1-f14169014b8d" />
+    <link rel="stylesheet" href="experience.css?v=2.1-worlds-172e13832083" />
     <script defer src="stellar-data.js?v=2.0-11aeea826f96"></script>
     <script defer src="ambient-music.js?v=2.0-11aeea826f96"></script>
     <script defer src="stellar-presets.js?v=2.0-11aeea826f96"></script>
-    <script defer src="stellar-renderer.js?v=2.0-11aeea826f96"></script>
-    <script defer src="size-comparison.js?v=2.1-f14169014b8d"></script>
+    <script defer src="stellar-renderer.js?v=2.1-worlds-172e13832083"></script>
+    <script defer src="size-comparison.js?v=2.1-worlds-172e13832083"></script>
     <link rel="stylesheet" href="sky-view.css?v=2.1-f14169014b8d" />
     <script defer src="sky-catalog.js?v=2.1-sky-2b1a66473e01"></script>
     <script defer src="sky-view.js?v=2.1-sky-2b1a66473e01"></script>
     <script defer src="sky-field.js?v=2.1-f14169014b8d"></script>
     <script defer src="milky-way.js?v=2.1-f14169014b8d"></script>
     <script defer src="sky-shortcuts.js?v=2.1-layers-1bc65fe89807"></script>
-    <script defer src="app.js?v=2.1-f14169014b8d"></script>
+    <script defer src="focus-dock.js?v=2.1-worlds-172e13832083"></script>
+    <script defer src="app.js?v=2.1-worlds-172e13832083"></script>
   </head>
   <body>
     <header>
@@ -334,7 +335,9 @@
             >
               Ajustes
             </button>
+            <button id="focus-dock-pin" type="button" aria-pressed="true" title="Desfijar menú: ocultarlo al alejar el cursor" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5-4 2-3 5-2-2-6 6m4-8-2-2 5-3Z"/></svg><span>Fijar</span></button>
           </div>
+          <button id="focus-dock-reveal" type="button" aria-label="Mostrar menú" title="Mostrar menú: acercá el cursor al borde inferior" hidden></button>
           <section id="size-comparison" aria-labelledby="comparison-title" hidden>
             <div class="comparison-header">
               <div><p class="eyebrow">A ESCALA</p><h2 id="comparison-title">Comparar tamaños</h2></div>
@@ -345,7 +348,7 @@
               <label for="comparison-mode"><span class="comparison-field-label">Comparativa</span>
                 <select id="comparison-mode">
                   <optgroup label="Sistema solar">
-                    <option value="solar">Sol, planetas y Plutón</option>
+                    <option value="solar">Sol, planetas y planetas enanos</option>
                     <option value="planets">Planetas entre sí</option>
                     <option value="moons">Planetas y lunas principales</option>
                     <option value="catalog">Todos los cuerpos con radio conocido</option>
@@ -536,7 +539,7 @@
           como ilustrativas.
         </p>
         <p>
-          Los mapas planetarios Solar System Scope/INOVE (CC BY 4.0) usan
+          Las superficies de Ceres, Haumea, Makemake y Eris son recreaciones de Solar System Scope, identificadas como ilustrativas. Sus órbitas usan una aproximación kepleriana con elementos JPL/SBDB. Los mapas planetarios Solar System Scope/INOVE (CC BY 4.0) usan
           imágenes NASA con ajustes de color y relleno de algunos huecos. Los
           mapas de lunas y Plutón proceden de mosaicos observacionales
           distribuidos por Celestia, con fuentes NASA/JPL/USGS y créditos

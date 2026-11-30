@@ -2,16 +2,18 @@
   "sun.jpg": {
     "role": "color",
     "variants": {
-      "512": "lite/sun-512.jpg",
-      "1024": "lite/sun-1024.jpg",
-      "2048": "sun.jpg"
+      "512": "maps/solar/sun-512.webp",
+      "1080": "maps/solar/sun-1080.webp",
+      "2048": "maps/solar/sun-2048.webp",
+      "4096": "maps/solar/sun-4096.webp"
     },
     "sha256": {
-      "lite/sun-512.jpg": "8aacbaa1a215b68861605f74df11d60221aeb5288fcb89d3bb53948681df56b0",
-      "lite/sun-1024.jpg": "f03747355b7d9c65cdee4d82af4978eb5464f1ebb522afae16edbf12a185af4e",
-      "sun.jpg": "ff0f076ba65e03b5ab518451bc96699325be38e3ccbdd5869ee1c00f3a0c8816"
+      "maps/solar/sun-512.webp": "c0bc29bfa9103d965e2299e8073e1e3ac199add088ae8b6e61dd44ba65c2d85d",
+      "maps/solar/sun-1080.webp": "01c01d886180de39b07641ebf7f7930df1a13ed527b49cef301a8739909efd47",
+      "maps/solar/sun-2048.webp": "1e622a91066a91bf279341c2f9d7ed854423c3731fb06558c7bf570df0d5a0e8",
+      "maps/solar/sun-4096.webp": "0cbfeb69a86b3f434bab271b5376188e49d63b7612363d3e652e78983550afa2"
     },
-    "processing": "Versiones web del mismo recurso; color JPEG86–88 o WebP con alfa sin pérdidas, normales reducidas y renormalizadas en WebP sin pérdidas; no se inventan elevaciones."
+    "processing": "Solar System Scope / INOVE, CC BY 4.0. Versiones reducidas sin ampliar la resolución original."
   },
   "mercury.jpg": {
     "role": "color",
@@ -704,18 +706,22 @@
     "processing": "Solar System Scope / INOVE, CC BY 4.0. Versiones reducidas sin ampliar la resolución original; transparencia conservada en anillos."
   },
   "clouds.jpg": {
-    "role": "color",
+    "role": "alpha",
     "variants": {
-      "512": "lite/clouds-512.jpg",
-      "1024": "lite/clouds-1024.jpg",
-      "2048": "clouds.jpg"
+      "512": "maps/earth/earth-clouds-512.webp",
+      "1080": "maps/earth/earth-clouds-1080.webp",
+      "2048": "maps/earth/earth-clouds-2048.webp",
+      "4096": "maps/earth/earth-clouds-4096.webp",
+      "8192": "maps/earth/earth-clouds-8192.webp"
     },
     "sha256": {
-      "lite/clouds-512.jpg": "b9c978eb695af8e28199603ba156ed3e26f0e87eddbf7ff2ac8f63115a193193",
-      "lite/clouds-1024.jpg": "22fbf2f33f11acdc18c93d4a850b49637a7630e7166d056bd1cfd9c9780067b8",
-      "clouds.jpg": "fffd7f68d41b37274822150e54a6ef605af1d3ec35624d9f628c3b896bfa42ed"
+      "maps/earth/earth-clouds-512.webp": "d5f7ed91c2b19c25d14aa50f1e3f629f9cc9686a2733d195c4a0da2f5f14aa49",
+      "maps/earth/earth-clouds-1080.webp": "008ea11732f60f0d55926ffa13a65084f8cf902ac9e62b00703f55b251732712",
+      "maps/earth/earth-clouds-2048.webp": "395a49bca5cb8b81288acad5b3434cbe6f7ad68f95c6e00bd8e4aceedf003c68",
+      "maps/earth/earth-clouds-4096.webp": "c447089fbd2f8131bb89dd9ea469acca850d2c8789d267ace1601e5f64a92725",
+      "maps/earth/earth-clouds-8192.webp": "895f6ba6b1f69a4a154ade0eb39013edf4579a7483963087b628b16f229c3500"
     },
-    "processing": "Versiones web del mismo recurso; color JPEG86–88 o WebP con alfa sin pérdidas, normales reducidas y renormalizadas en WebP sin pérdidas; no se inventan elevaciones."
+    "processing": "Solar System Scope / INOVE, CC BY 4.0. Reducciones de la fuente original, sin ampliar la resolución. Mapa de cobertura monocromo para nubes."
   },
   "saturn-ring.png": {
     "role": "color",
@@ -794,5 +800,69 @@
       "maps/planets/mars-color-8192.webp": "b35417f7b19bb0158f476615bdad8c6134596c0974dfc9c1aa6f63c551988379"
     },
     "processing": "Solar System Scope / INOVE, CC BY 4.0. Device variants reduced from the original, never enlarged."
+  },
+  "maps/dwarfs/ceres.jpg": {
+    "role": "color",
+    "variants": {
+      "512": "maps/dwarfs/ceres-512.webp",
+      "1080": "maps/dwarfs/ceres-1080.webp",
+      "2048": "maps/dwarfs/ceres-2048.webp",
+      "4096": "maps/dwarfs/ceres-4096.webp"
+    },
+    "sha256": {
+      "maps/dwarfs/ceres-512.webp": "c36ee0018d39b09aca5278db94e0c0a3a90400c69b8fb83995019d4582cb6876",
+      "maps/dwarfs/ceres-1080.webp": "9cd0326e695c5725cb6ef02f85e0db376c66713454cb8f350c808930f5d20db5",
+      "maps/dwarfs/ceres-2048.webp": "03fd136a270ab2b34ddc0034eb0015e44551628f2ee01798b893989816114b36",
+      "maps/dwarfs/ceres-4096.webp": "ebd4aec441b5c922584ebd802f793f0e21c8c071c69ae8819d61ceb7df50c3b1"
+    },
+    "processing": "Solar System Scope / INOVE, CC BY 4.0. Versiones reducidas sin ampliar la resolución original."
+  },
+  "maps/dwarfs/haumea.jpg": {
+    "role": "color",
+    "variants": {
+      "512": "maps/dwarfs/haumea-512.webp",
+      "1080": "maps/dwarfs/haumea-1080.webp",
+      "2048": "maps/dwarfs/haumea-2048.webp",
+      "4096": "maps/dwarfs/haumea-4096.webp"
+    },
+    "sha256": {
+      "maps/dwarfs/haumea-512.webp": "87d0ae77eb5e64b75f17de512af5567470e03fbe23a6e0afd86513c8cd3aa291",
+      "maps/dwarfs/haumea-1080.webp": "afbfb01854f7713025fe638c92e4018226ef121f87f0d9d4e0d8adf2a7d48167",
+      "maps/dwarfs/haumea-2048.webp": "138ff047023f177a7e006b19b62cf803db6615eeba55659dbe59ca27c5aa6900",
+      "maps/dwarfs/haumea-4096.webp": "00b91a6b028c3690376d95397f932d4231720bb4a0c4d93504eeb2a6c01b8f44"
+    },
+    "processing": "Solar System Scope / INOVE, CC BY 4.0. Versiones reducidas sin ampliar la resolución original."
+  },
+  "maps/dwarfs/makemake.jpg": {
+    "role": "color",
+    "variants": {
+      "512": "maps/dwarfs/makemake-512.webp",
+      "1080": "maps/dwarfs/makemake-1080.webp",
+      "2048": "maps/dwarfs/makemake-2048.webp",
+      "4096": "maps/dwarfs/makemake-4096.webp"
+    },
+    "sha256": {
+      "maps/dwarfs/makemake-512.webp": "7d35324ec6fac59b8f79b3e6d39bb4b32b0503f6a188725bc438745ae125feb7",
+      "maps/dwarfs/makemake-1080.webp": "8c5e25b2bb96461d83b1af9f9ab43f3f9ebc17450675eb2ab1a910630baacdab",
+      "maps/dwarfs/makemake-2048.webp": "8b010917fdfb0bc70082376b19695f85649b9b6aa2e18c4417f2b0cf138a83a6",
+      "maps/dwarfs/makemake-4096.webp": "d4e2f9490e91d6b347a17edd50f3d26048eceaa7d4267a69c9150ef54202db0a"
+    },
+    "processing": "Solar System Scope / INOVE, CC BY 4.0. Versiones reducidas sin ampliar la resolución original."
+  },
+  "maps/dwarfs/eris.jpg": {
+    "role": "color",
+    "variants": {
+      "512": "maps/dwarfs/eris-512.webp",
+      "1080": "maps/dwarfs/eris-1080.webp",
+      "2048": "maps/dwarfs/eris-2048.webp",
+      "4096": "maps/dwarfs/eris-4096.webp"
+    },
+    "sha256": {
+      "maps/dwarfs/eris-512.webp": "68c90208eb256308fdd7e05be4bf21641e428d398ee1e93f39d5419113822d22",
+      "maps/dwarfs/eris-1080.webp": "7dd4766a2c5ed79db167556a9fc4151aee6efad62285c97db867f0a9ee5b3c22",
+      "maps/dwarfs/eris-2048.webp": "4324bd0da0c60497d72d2d494ac38abfcc48bd962f8ecc77aca8900c4d6ae5cc",
+      "maps/dwarfs/eris-4096.webp": "40655b5162271b26049134b437aff06178b95250388abe3984ceb2a12026916d"
+    },
+    "processing": "Solar System Scope / INOVE, CC BY 4.0. Versiones reducidas sin ampliar la resolución original."
   }
 }

@@ -81,6 +81,7 @@
     },
   };
   const albedo = {
+    ceres: 0.09, haumea: 0.72, makemake: 0.81, eris: 0.96,
     sun: 1,
     mercury: 0.14,
     venus: 0.69,

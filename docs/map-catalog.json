@@ -757,7 +757,7 @@
     "sourcePage": "https://www.solarsystemscope.com/textures/",
     "revision": "Downloaded 2026-11-30",
     "credit": "Solar System Scope / INOVE, CC BY 4.0; cartografía basada en NASA Blue Marble y datos de elevación.",
-    "note": "Mapa global de color de 8192×4096 píxeles, adaptado a 4K por defecto en PC y 1080 px en móviles.",
+    "note": "Mapa global de color de 8192×4096 píxeles, adaptado a 4K por defecto en PC y 1080 px en móviles. Nubes separadas de Solar System Scope, visibles solo con Atmósferas activadas; 1080 px en móviles y 4K por defecto en PC, hasta 8K si está disponible.",
     "relief": "Normales derivadas del mapa de elevación de Solar System Scope / NASA. Sombreado del relieve, sin desplazamiento geométrico ni exageración del radio.",
     "centerLongitude": 0,
     "derivedFiles": {
@@ -769,10 +769,17 @@
       "maps/earth/earth-normal-512.webp": "5e56f18d06cfc04d29222d46cffb9a24c3f90ec4d54c51a91343f0d2595d3e38",
       "maps/earth/earth-normal-1080.webp": "8591675c94e8a6fde8a80da9e900b2f6cbec2303327338b875347a33ead10600",
       "maps/earth/earth-normal-2048.webp": "4b30e1995ab856c0d7b680663b50679a2d05ff2adf0f5ee416f58a482437da5e",
-      "maps/earth/earth-normal-4096.webp": "7dbd22e37ff70d6fed2f808c91f7fd941d1df631250546f01f5e2b8d5c1e509b"
+      "maps/earth/earth-normal-4096.webp": "7dbd22e37ff70d6fed2f808c91f7fd941d1df631250546f01f5e2b8d5c1e509b",
+      "maps/earth/earth-clouds-512.webp": "d5f7ed91c2b19c25d14aa50f1e3f629f9cc9686a2733d195c4a0da2f5f14aa49",
+      "maps/earth/earth-clouds-1080.webp": "008ea11732f60f0d55926ffa13a65084f8cf902ac9e62b00703f55b251732712",
+      "maps/earth/earth-clouds-2048.webp": "395a49bca5cb8b81288acad5b3434cbe6f7ad68f95c6e00bd8e4aceedf003c68",
+      "maps/earth/earth-clouds-4096.webp": "c447089fbd2f8131bb89dd9ea469acca850d2c8789d267ace1601e5f64a92725",
+      "maps/earth/earth-clouds-8192.webp": "895f6ba6b1f69a4a154ade0eb39013edf4579a7483963087b628b16f229c3500"
     },
     "normalSource": "https://www.solarsystemscope.com/textures/download/8k_earth_normal_map.tif",
-    "processing": "Reducción y conversión JPEG/WebP. Normales renormalizadas tras reducirlas. No se añadieron detalles artificiales."
+    "processing": "Reducción y conversión JPEG/WebP. Normales renormalizadas tras reducirlas. No se añadieron detalles artificiales.",
+    "cloudTexture": "clouds.jpg",
+    "cloudSource": "https://www.solarsystemscope.com/textures/download/8k_earth_clouds.jpg"
   },
   "mercury": {
     "id": "mercury",
@@ -941,6 +948,116 @@
       "maps/planets/uranus-color-512.webp": "d44fb01d6217d3510ac121718fe528a92cd084422d1857b65da554ce0ae234e5",
       "maps/planets/uranus-color-1080.webp": "85faf36f570787bfa3315a84aab24624e8ee72b7b2db61f9421f3f5f9b43559d",
       "maps/planets/uranus-color-2048.webp": "682d3b7e756bed830aae2d4be747dea9c71c75899ee1129bddba1d6e1bce014c"
+    }
+  },
+  "sun": {
+    "id": "sun",
+    "texture": "sun.jpg",
+    "source": "https://www.solarsystemscope.com/textures/download/8k_sun.jpg",
+    "sourcePage": "https://www.solarsystemscope.com/textures/",
+    "revision": "Downloaded 2026-11-30",
+    "credit": "Solar System Scope / INOVE, CC BY 4.0.",
+    "note": "Textura de la fotosfera de Solar System Scope; representación visual, no una observación solar en tiempo real. Calidad PC 4K y móvil 1080 px.",
+    "relief": "Sin altimetría ni relieve geométrico añadido.",
+    "illustrative": false,
+    "maximumResolution": 4096,
+    "resolution": [
+      4096,
+      2048
+    ],
+    "derivedFiles": {
+      "maps/solar/sun-512.webp": "c0bc29bfa9103d965e2299e8073e1e3ac199add088ae8b6e61dd44ba65c2d85d",
+      "maps/solar/sun-1080.webp": "01c01d886180de39b07641ebf7f7930df1a13ed527b49cef301a8739909efd47",
+      "maps/solar/sun-2048.webp": "1e622a91066a91bf279341c2f9d7ed854423c3731fb06558c7bf570df0d5a0e8",
+      "maps/solar/sun-4096.webp": "0cbfeb69a86b3f434bab271b5376188e49d63b7612363d3e652e78983550afa2"
+    }
+  },
+  "ceres": {
+    "id": "ceres",
+    "texture": "maps/dwarfs/ceres.jpg",
+    "source": "https://www.solarsystemscope.com/textures/download/4k_ceres_fictional.jpg",
+    "sourcePage": "https://www.solarsystemscope.com/textures/",
+    "revision": "Downloaded 2026-11-30",
+    "credit": "Solar System Scope / INOVE, CC BY 4.0.",
+    "note": "Recreación artística de Solar System Scope, publicada en su sección Fictional. No representa cartografía observada de la superficie. Calidad PC 4K y móvil 1080 px.",
+    "relief": "Sin altimetría ni relieve geométrico añadido.",
+    "illustrative": true,
+    "maximumResolution": 4096,
+    "resolution": [
+      4096,
+      2048
+    ],
+    "derivedFiles": {
+      "maps/dwarfs/ceres-512.webp": "c36ee0018d39b09aca5278db94e0c0a3a90400c69b8fb83995019d4582cb6876",
+      "maps/dwarfs/ceres-1080.webp": "9cd0326e695c5725cb6ef02f85e0db376c66713454cb8f350c808930f5d20db5",
+      "maps/dwarfs/ceres-2048.webp": "03fd136a270ab2b34ddc0034eb0015e44551628f2ee01798b893989816114b36",
+      "maps/dwarfs/ceres-4096.webp": "ebd4aec441b5c922584ebd802f793f0e21c8c071c69ae8819d61ceb7df50c3b1"
+    }
+  },
+  "haumea": {
+    "id": "haumea",
+    "texture": "maps/dwarfs/haumea.jpg",
+    "source": "https://www.solarsystemscope.com/textures/download/4k_haumea_fictional.jpg",
+    "sourcePage": "https://www.solarsystemscope.com/textures/",
+    "revision": "Downloaded 2026-11-30",
+    "credit": "Solar System Scope / INOVE, CC BY 4.0.",
+    "note": "Recreación artística de Solar System Scope, publicada en su sección Fictional. No representa cartografía observada de la superficie. Calidad PC 4K y móvil 1080 px.",
+    "relief": "Sin altimetría ni relieve geométrico añadido.",
+    "illustrative": true,
+    "maximumResolution": 4096,
+    "resolution": [
+      4096,
+      2048
+    ],
+    "derivedFiles": {
+      "maps/dwarfs/haumea-512.webp": "87d0ae77eb5e64b75f17de512af5567470e03fbe23a6e0afd86513c8cd3aa291",
+      "maps/dwarfs/haumea-1080.webp": "afbfb01854f7713025fe638c92e4018226ef121f87f0d9d4e0d8adf2a7d48167",
+      "maps/dwarfs/haumea-2048.webp": "138ff047023f177a7e006b19b62cf803db6615eeba55659dbe59ca27c5aa6900",
+      "maps/dwarfs/haumea-4096.webp": "00b91a6b028c3690376d95397f932d4231720bb4a0c4d93504eeb2a6c01b8f44"
+    }
+  },
+  "makemake": {
+    "id": "makemake",
+    "texture": "maps/dwarfs/makemake.jpg",
+    "source": "https://www.solarsystemscope.com/textures/download/4k_makemake_fictional.jpg",
+    "sourcePage": "https://www.solarsystemscope.com/textures/",
+    "revision": "Downloaded 2026-11-30",
+    "credit": "Solar System Scope / INOVE, CC BY 4.0.",
+    "note": "Recreación artística de Solar System Scope, publicada en su sección Fictional. No representa cartografía observada de la superficie. Calidad PC 4K y móvil 1080 px.",
+    "relief": "Sin altimetría ni relieve geométrico añadido.",
+    "illustrative": true,
+    "maximumResolution": 4096,
+    "resolution": [
+      4096,
+      2048
+    ],
+    "derivedFiles": {
+      "maps/dwarfs/makemake-512.webp": "7d35324ec6fac59b8f79b3e6d39bb4b32b0503f6a188725bc438745ae125feb7",
+      "maps/dwarfs/makemake-1080.webp": "8c5e25b2bb96461d83b1af9f9ab43f3f9ebc17450675eb2ab1a910630baacdab",
+      "maps/dwarfs/makemake-2048.webp": "8b010917fdfb0bc70082376b19695f85649b9b6aa2e18c4417f2b0cf138a83a6",
+      "maps/dwarfs/makemake-4096.webp": "d4e2f9490e91d6b347a17edd50f3d26048eceaa7d4267a69c9150ef54202db0a"
+    }
+  },
+  "eris": {
+    "id": "eris",
+    "texture": "maps/dwarfs/eris.jpg",
+    "source": "https://www.solarsystemscope.com/textures/download/4k_eris_fictional.jpg",
+    "sourcePage": "https://www.solarsystemscope.com/textures/",
+    "revision": "Downloaded 2026-11-30",
+    "credit": "Solar System Scope / INOVE, CC BY 4.0.",
+    "note": "Recreación artística de Solar System Scope, publicada en su sección Fictional. No representa cartografía observada de la superficie. Calidad PC 4K y móvil 1080 px.",
+    "relief": "Sin altimetría ni relieve geométrico añadido.",
+    "illustrative": true,
+    "maximumResolution": 4096,
+    "resolution": [
+      4096,
+      2048
+    ],
+    "derivedFiles": {
+      "maps/dwarfs/eris-512.webp": "68c90208eb256308fdd7e05be4bf21641e428d398ee1e93f39d5419113822d22",
+      "maps/dwarfs/eris-1080.webp": "7dd4766a2c5ed79db167556a9fc4151aee6efad62285c97db867f0a9ee5b3c22",
+      "maps/dwarfs/eris-2048.webp": "4324bd0da0c60497d72d2d494ac38abfcc48bd962f8ecc77aca8900c4d6ae5cc",
+      "maps/dwarfs/eris-4096.webp": "40655b5162271b26049134b437aff06178b95250388abe3984ceb2a12026916d"
     }
   }
 }

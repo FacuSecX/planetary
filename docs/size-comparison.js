@@ -280,10 +280,15 @@
       if (hit) { this.select(hit.object.userData.comparisonId, false); this.info.open = true; }
     }
     requestTexture(node) {
-      if (!this.renderer || !node.body.texture || node.body.star || node.textureRequested) return;
-      node.textureRequested = true;
+      if (!this.renderer || !node.body.texture || node.body.star) return;
       const variants = root.TextureAssets[node.body.texture]?.variants;
-      const path = variants?.["512"] || variants?.["1024"] || node.body.texture;
+      const wanted=node.body.id===this.selected&&node.screen.radiusPx>32?(this.coarse?1080:4096):512;
+      const cap=Math.min(wanted,this.renderer.capabilities.maxTextureSize||4096);
+      const size=Object.keys(variants||{}).map(Number).filter(n=>n<=cap).sort((a,b)=>b-a)[0];
+      const path = variants?.[size] || node.body.texture;
+      if(node.textureRequested&&node.texturePath===path)return;
+      node.textureRequested=true;node.texturePath=path;
+      for(const item of this.textures.values())item.nodes.delete(node);
       if (this.textures.has(path)) { const item = this.textures.get(path); item.last = performance.now(); item.nodes.add(node); this.bindTexture(node, item.texture); return; }
       this.pendingTextures.push({ node, path, generation: this.generation }); this.pumpTextures();
     }
@@ -294,7 +299,7 @@
         this.loading++;
         new T.TextureLoader().load("assets/" + job.path, texture => {
           this.loading--;
-          if (!this.active || job.generation !== this.generation) { texture.dispose(); this.pumpTextures(); return; }
+          if (!this.active || job.generation !== this.generation || job.node.texturePath!==job.path) { texture.dispose(); this.pumpTextures(); return; }
           texture.colorSpace = T.SRGBColorSpace;
           const prior = this.textures.get(job.path);
           if (prior) { texture.dispose(); prior.nodes.add(job.node); this.bindTexture(job.node, prior.texture); }
@@ -380,7 +385,7 @@
       this.onClose(); if (this.opener?.isConnected) this.opener.focus({ preventScroll: true });
     }
     getState() {
-      return { active: this.active, mode: this.mode, selected: this.selected, renderer: this.renderer ? "webgl" : "canvas", projection:"perspective", freeCamera:this.free, cameraPosition:this.camera?.position.toArray(), viewHalf: this.viewHalf, target: this.target?.toArray(), pixelRatio:this.pixelRatio, renderBudgetPixels:this.coarse?900000:2200000, textureCount: this.textures.size, loadingTextures: this.loading, omitted: this.omitted, entries: (this.nodes || []).map(n => ({ id: n.body.id, radiusKm: n.body.radius, modelRadius: n.radius, color:n.mesh.material.uniforms?.tint.value.getHexString() || n.color.getHexString(), plasma:n.effect?{seed:n.effect.seed,profile:n.effect.profile,cellScale:n.effect.cellScale}:null, temperatureK:n.body.temperatureK || (n.body.id==="sun"?5772:null), x: n.x, screen: n.screen, visible: n.mesh.visible })), proportional: true };
+      return { active: this.active, mode: this.mode, selected: this.selected, renderer: this.renderer ? "webgl" : "canvas", projection:"perspective", freeCamera:this.free, cameraPosition:this.camera?.position.toArray(), viewHalf: this.viewHalf, target: this.target?.toArray(), pixelRatio:this.pixelRatio, renderBudgetPixels:this.coarse?900000:2200000, textureCount: this.textures.size, loadingTextures: this.loading, omitted: this.omitted, entries: (this.nodes || []).map(n => ({ id: n.body.id, radiusKm: n.body.radius, modelRadius: n.radius, textureWidth:n.mesh.material.uniforms?.surfaceMap?.value?.image?.width||n.mesh.material.map?.image?.width||0, color:n.mesh.material.uniforms?.tint.value.getHexString() || n.color.getHexString(), plasma:n.effect?{seed:n.effect.seed,profile:n.effect.profile,cellScale:n.effect.cellScale}:null, temperatureK:n.body.temperatureK || (n.body.id==="sun"?5772:null), x: n.x, screen: n.screen, visible: n.mesh.visible })), proportional: true };
     }
   }
   root.PlanetarySizeComparison = SizeComparison;

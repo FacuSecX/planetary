@@ -106,7 +106,7 @@
   class StellarRenderer {
     constructor(coarse) {
       this.coarse=coarse;this.map=atlas(true);
-      this.surfaceMap=new T.TextureLoader().load(coarse?"assets/lite/sun-1024.jpg":"assets/sun.jpg");
+      const solarVariants=root.TextureAssets["sun.jpg"]?.variants;this.surfaceMap=new T.TextureLoader().load("assets/"+(solarVariants?.[coarse?"1080":"4096"]||"sun.jpg"));
       this.surfaceMap.colorSpace=T.SRGBColorSpace;this.surfaceMap.wrapS=T.RepeatWrapping;
       this.observedMap=new T.TextureLoader().load("assets/stellar/sdo-aia304.jpg");this.observedMap.colorSpace=T.SRGBColorSpace;
       this.shellGeometry=new T.SphereGeometry(1,coarse?32:48,coarse?20:32);
