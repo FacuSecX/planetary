@@ -177,7 +177,7 @@
     }
     pumpTextures(){
       while(this.active&&this.loading<2&&this.queue.length){const job=this.queue.shift();if(job.generation!==this.generation)continue;this.loading++;
-        const file=`assets/sky/${job.node.data.image}-${this.coarse?768:1536}.webp`;
+        const file=`assets/sky/${job.node.data.image}-${this.coarse?768:1536}.webp?v=${job.node.data.imageVersion||"2.1"}`;
         new T.TextureLoader().load(file,texture=>{this.loading--;if(!this.active||job.generation!==this.generation){texture.dispose();this.pumpTextures();return;}texture.colorSpace=T.SRGBColorSpace;job.node.mesh.material.map=texture;job.node.mesh.material.opacity=1;job.node.mesh.material.needsUpdate=true;this.textures.set(job.node.data.id,{texture,node:job.node,last:performance.now()});this.pumpTextures();},undefined,()=>{this.loading--;job.node.failed=true;$("sky-status").textContent="Una fotografía no pudo cargarse. Sus datos siguen disponibles.";this.pumpTextures();});
       }
     }
