@@ -321,13 +321,11 @@
       const detailed =
         selected === m.body.id && !system && m.angularRadiusPx >= 35;
       const request =
-        detailed && ["mars", "mercury"].includes(m.body.id)
+        detailed && ["mercury"].includes(m.body.id)
           ? $("lunar-quality").value
           : "auto";
       const nativeDesktop =
-        !touch &&
-        !["mars", "mercury"].includes(m.body.id) &&
-        !m.lowMemoryFallback;
+        !touch && !["mercury"].includes(m.body.id) && !m.lowMemoryFallback;
       const size = nativeDesktop
         ? renderer.capabilities.maxTextureSize || 4096
         : detailed
@@ -352,7 +350,7 @@
       m.surfaceKey = key;
       const token = m.surfaceToken;
       m.surfaceLoading = true;
-      if (detailed && ["mars", "mercury"].includes(m.body.id)) {
+      if (detailed && ["mercury"].includes(m.body.id)) {
         $("lunar-status").textContent = `Cargando ${size / 1024}K…`;
         $("lunar-status").dataset.loadedWidth = "0";
         $("lunar-status").dataset.loadedFile = "";
@@ -373,7 +371,7 @@
           if (
             m.surfaceToken === token &&
             detailed &&
-            ["mars", "mercury"].includes(m.body.id)
+            ["mercury"].includes(m.body.id)
           ) {
             const actual = m.surfaceSourceWidth || 0;
             $("lunar-status").textContent =
@@ -554,7 +552,7 @@
       }
     }
     function syncTextureControls(b) {
-      $("lunar-controls").hidden = !["m301", "mars", "mercury"].includes(b.id);
+      $("lunar-controls").hidden = !["m301", "mercury"].includes(b.id);
       if ($("lunar-controls").hidden) return;
       const moon = b.id === "m301",
         cap = renderer.capabilities.maxTextureSize || 4096;

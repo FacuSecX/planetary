@@ -1,0 +1,17 @@
+{
+  "credit": "Solar System Scope/INOVE CC BY 4.0 (color); NASA/USGS y FarGetaNik/Celestia (normales).",
+  "sourcePage": "https://www.solarsystemscope.com/textures/",
+  "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mars-normal.png",
+  "restoredFrom": "Archivo original anterior a las mejorasHD, idéntico en las versiones4/5/6.",
+  "resolution": [
+    2048,
+    1024
+  ],
+  "sha256": {
+    "maps/mars-normal.png": "7865e8c65e421116e322fa099cd38b431cd7863cbc277675768f510f850b8e43",
+    "mars-original.jpg": "2d187f3e77a98eaa8cea5f4cc722f633c122ef170b9e94ace6b5fb6cbc3f8e01",
+    "lite/mars-original-512.jpg": "af7528daccfbeee418117b51c5ac3dd86da944b6bbb69d036ede141ec92aa0df",
+    "lite/mars-original-1024.jpg": "332d6252eca83af33dae902cd5f714ea6a3b15630fddd776e1979b5a63fd2d59"
+  },
+  "note": "La textura de color y el mapa de normales2K no fueron recomprimidos ni alterados."
+}

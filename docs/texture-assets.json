@@ -57,22 +57,6 @@
     },
     "processing": "Versiones web del mismo recurso; color JPEG86–88 o WebP con alfa sin pérdidas, normales reducidas y renormalizadas en WebP sin pérdidas; no se inventan elevaciones."
   },
-  "mars.jpg": {
-    "role": "color",
-    "variants": {
-      "512": "lite/mars-512.jpg",
-      "1024": "lite/mars-1024.jpg",
-      "2048": "mars.jpg",
-      "4096": "maps/mars-4096.webp"
-    },
-    "sha256": {
-      "lite/mars-512.jpg": "71a5d93a40a9f1950d5ae62c8b44f92832059150b85d84dc9a62eb2931c105d1",
-      "lite/mars-1024.jpg": "f349d6ea5e005384857ca9d9c9fde77368ad402baa5f560e3b936615396129e1",
-      "mars.jpg": "71d75d87eff7bf4e65d4f548883df39324a15ab9fd6500c53cdc192dcc9f0ddd",
-      "maps/mars-4096.webp": "9e13b5a3166eb06a1dae9c1fa23e13561327b365638b089c693292494efd5098"
-    },
-    "processing": "Mosaico observado NASA Trek/USGS. Color1K/2K JPEG86;4K WebP82: menos error de compresión frente al ensamblado de referencia. Sin enfoque artificial ni elevaciones inventadas."
-  },
   "jupiter.jpg": {
     "role": "color",
     "variants": {
@@ -729,20 +713,6 @@
     },
     "processing": "Versiones web del mismo recurso; color JPEG86–88 o WebP con alfa sin pérdidas, normales reducidas y renormalizadas en WebP sin pérdidas; no se inventan elevaciones."
   },
-  "maps/mars-normal.webp": {
-    "role": "normal",
-    "variants": {
-      "512": "lite/maps-mars-normal-512.webp",
-      "1024": "lite/maps-mars-normal-1024.webp",
-      "2048": "maps/mars-normal.webp"
-    },
-    "sha256": {
-      "lite/maps-mars-normal-512.webp": "2b3b4b7ef091009a6322001cd52662c43da87e2bb7fb8755ee74012ba56cbcae",
-      "lite/maps-mars-normal-1024.webp": "6161d7a810f289910dc3fd11d51c35753b3fb75992300c858ab8ef95b3643330",
-      "maps/mars-normal.webp": "6d0891cc27af9420850a453958f81e4e594470120f7f1783583555ad6359dde6"
-    },
-    "processing": "Normales2K convertidas de PNG a WebP sin pérdidas: RGB idéntico píxel por píxel. Variantes1K/512px previamente derivadas de las mismas normales."
-  },
   "maps/mercury-normal.webp": {
     "role": "normal",
     "variants": {
@@ -756,5 +726,33 @@
       "maps/mercury-normal.webp": "cfad942352b9d4e01437af53b4a8979d91430dd46a515e621e2bb0f441f66e9a"
     },
     "processing": "Normales2K convertidas de PNG a WebP sin pérdidas: RGB idéntico píxel por píxel. Variantes1K/512px previamente derivadas de las mismas normales."
+  },
+  "mars-original.jpg": {
+    "role": "color",
+    "variants": {
+      "512": "lite/mars-original-512.jpg",
+      "1024": "lite/mars-original-1024.jpg",
+      "2048": "mars-original.jpg"
+    },
+    "sha256": {
+      "lite/mars-original-512.jpg": "af7528daccfbeee418117b51c5ac3dd86da944b6bbb69d036ede141ec92aa0df",
+      "lite/mars-original-1024.jpg": "332d6252eca83af33dae902cd5f714ea6a3b15630fddd776e1979b5a63fd2d59",
+      "mars-original.jpg": "2d187f3e77a98eaa8cea5f4cc722f633c122ef170b9e94ace6b5fb6cbc3f8e01"
+    },
+    "processing": "JPEG2K original sin recomprimir; derivados de navegación/móvil del mismo mapa original."
+  },
+  "maps/mars-normal.png": {
+    "role": "normal",
+    "variants": {
+      "512": "lite/maps-mars-normal-512.webp",
+      "1024": "lite/maps-mars-normal-1024.webp",
+      "2048": "maps/mars-normal.png"
+    },
+    "sha256": {
+      "lite/maps-mars-normal-512.webp": "2b3b4b7ef091009a6322001cd52662c43da87e2bb7fb8755ee74012ba56cbcae",
+      "lite/maps-mars-normal-1024.webp": "6161d7a810f289910dc3fd11d51c35753b3fb75992300c858ab8ef95b3643330",
+      "maps/mars-normal.png": "7865e8c65e421116e322fa099cd38b431cd7863cbc277675768f510f850b8e43"
+    },
+    "processing": "PNG2K de normales original de la versión anterior aHD; derivados1K/512 sin cambiar su origen."
   }
 }

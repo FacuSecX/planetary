@@ -815,36 +815,30 @@
   },
   "mars": {
     "id": "mars",
-    "texture": "mars.jpg",
-    "normal": "maps/mars-normal.webp",
-    "source": "https://planetarymaps.usgs.gov/mosaic/Mars_Viking_MDIM21_ClrMosaic_global_232m.tif",
-    "sourcePage": "https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m",
-    "revision": "NASA Trek official WMTS level3 / USGS Viking Orbiter colorized MDIM2.1",
-    "credit": "USGS Astrogeology Science Center / NASA Ames / NASA Viking Orbiter; NASA JPL Solar System Treks delivery",
-    "note": "Mosaico fotográfico Viking MDIM2.1, colorizado por NASA Ames con el mosaico cromático de Viking. Color aproximado procesado: no es una imagen de color instrumental sin modificar ni un mapa de altitud. Algunas sombras y contrastes provienen del mosaico. No se generan relieves a partir de su brillo.",
+    "texture": "mars-original.jpg",
+    "normal": "maps/mars-normal.png",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mars-normal.png",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Solar System Scope/INOVE CC BY 4.0 (color); NASA/USGS y FarGetaNik/Celestia (normales).",
+    "note": "Textura original Solar System Scope anterior a las mejorasHD de Marte. En PC se conserva el archivo2K original sin recomprimir; en móvil se usa una variante1K del mismo mapa.",
     "relief": "Normales de DEM USGS procesadas por FarGetaNik; sombreado sin desplazamiento geométrico global.",
     "centerLongitude": 0,
     "derivedFiles": {
-      "mars.jpg": "71d75d87eff7bf4e65d4f548883df39324a15ab9fd6500c53cdc192dcc9f0ddd",
-      "lite/mars-512.jpg": "71a5d93a40a9f1950d5ae62c8b44f92832059150b85d84dc9a62eb2931c105d1",
-      "lite/mars-1024.jpg": "f349d6ea5e005384857ca9d9c9fde77368ad402baa5f560e3b936615396129e1",
-      "maps/mars-normal.webp": "6d0891cc27af9420850a453958f81e4e594470120f7f1783583555ad6359dde6",
-      "maps/mars-4096.webp": "9e13b5a3166eb06a1dae9c1fa23e13561327b365638b089c693292494efd5098"
+      "maps/mars-normal.png": "7865e8c65e421116e322fa099cd38b431cd7863cbc277675768f510f850b8e43",
+      "mars-original.jpg": "2d187f3e77a98eaa8cea5f4cc722f633c122ef170b9e94ace6b5fb6cbc3f8e01",
+      "lite/mars-original-512.jpg": "af7528daccfbeee418117b51c5ac3dd86da944b6bbb69d036ede141ec92aa0df",
+      "lite/mars-original-1024.jpg": "332d6252eca83af33dae902cd5f714ea6a3b15630fddd776e1979b5a63fd2d59"
     },
     "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mars-normal.png",
-    "processing": "Color1K/2K JPEG86,4K WebP82; normales2K WebP sin pérdidas, píxeles idénticos a las normales originales. Máximo4K en PC,2K opcional en móvil con normales1K. Sin cráteres o alturas sintéticos.",
-    "projection": "Simple Cylindrical / equirectangular, planetocentric latitude, positive east longitude−180 to180, first row90N",
-    "dataset": "Viking Orbiter colorized MDIM2.1",
-    "license": "USGS metadata: Public domain; use constraints none. Attribution retained.",
-    "normalCompatibility": "Matches existing center0E,north-up normal map convention; no shift or mirror. Coordinate anchor footprints are retained in coordinate-anchors.json. Normals remain measured legacy DEM maps, not derived from color.",
-    "tileSource": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/WMTSCapabilities.xml",
+    "processing": "Restaurado el JPEG2K original y el PNG de normales original, sin modificar sus píxeles. Derivados512/1024 solo para navegación y móvil. Sin mapasHD Viking ni ampliación artificial.",
     "resolution": [
       2048,
       1024
     ],
     "maximumResolution": [
-      4096,
-      2048
+      2048,
+      1024
     ]
   }
 }

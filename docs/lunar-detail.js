@@ -14,26 +14,31 @@
     const lunar = body === "m301";
     // Preserve desktop lunar quality from v6. Planet profiles are independent.
     const moderateMobile =
-      touch && ["mars", "mercury"].includes(body) && request === "high";
-    const wanted = moderateMobile
-      ? 2048
-      : touch || request === "eco"
+      touch && ["mercury"].includes(body) && request === "high";
+    const originalMars = body === "mars";
+    const wanted = originalMars
+      ? touch || request === "eco"
         ? 1024
-        : request === "preview"
-          ? 2048
-          : !lunar
-            ? request === "high"
-              ? 4096
-              : 2048
-            : request === "full"
-              ? 16384
-              : request === "high"
-                ? 8192
-                : compatible
-                  ? 4096
-                  : angularRadiusPx >= 260
-                    ? 16384
-                    : 8192;
+        : 2048
+      : moderateMobile
+        ? 2048
+        : touch || request === "eco"
+          ? 1024
+          : request === "preview"
+            ? 2048
+            : !lunar
+              ? request === "high"
+                ? 4096
+                : 2048
+              : request === "full"
+                ? 16384
+                : request === "high"
+                  ? 8192
+                  : compatible
+                    ? 4096
+                    : angularRadiusPx >= 260
+                      ? 16384
+                      : 8192;
     const size =
       sizes.filter((x) => x <= Math.min(wanted, maxTextureSize)).pop() ||
       Math.min(1024, maxTextureSize);
