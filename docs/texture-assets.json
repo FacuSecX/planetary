@@ -66,16 +66,18 @@
   "jupiter.jpg": {
     "role": "color",
     "variants": {
-      "512": "lite/jupiter-512.jpg",
-      "1024": "lite/jupiter-1024.jpg",
-      "2048": "jupiter.jpg"
+      "512": "maps/planets/jupiter-color-512.webp",
+      "1080": "maps/planets/jupiter-color-1080.webp",
+      "2048": "maps/planets/jupiter-color-2048.webp",
+      "4096": "maps/planets/jupiter-color-4096.webp"
     },
     "sha256": {
-      "lite/jupiter-512.jpg": "6b8bd93bbe5572ab6bf7591524ebe6ed7aebb68d79e2b1c3792f8b2760ac0ada",
-      "lite/jupiter-1024.jpg": "1fb098c44bc44971100a6f311efc375b1813ff194dae073c180c8e3f045afbc8",
-      "jupiter.jpg": "b0f04d005350252636b0e3396fc592548cbd9e9126b269d32d5c6abd4b0e4f2b"
+      "maps/planets/jupiter-color-512.webp": "b0e050bb3bb114f45d2eed6990a7ce395db746cade25160a9916cd0a8c23fad3",
+      "maps/planets/jupiter-color-1080.webp": "6b62ed03fe57854991a599a8857a2793b9ff646fe7a88a065afd830c61b5a9cb",
+      "maps/planets/jupiter-color-2048.webp": "7fb48ea5e04f7b2617cab37b9ceb87a4f35e5256cbbe76b0ea1e2bc11fbe91a0",
+      "maps/planets/jupiter-color-4096.webp": "caa1b0ce25e32ca5c4157c8cd79c9a710f6f979c36eda1d49975473da6260336"
     },
-    "processing": "Versiones web del mismo recurso; color JPEG86–88 o WebP con alfa sin pérdidas, normales reducidas y renormalizadas en WebP sin pérdidas; no se inventan elevaciones."
+    "processing": "Solar System Scope / INOVE, CC BY 4.0. Device variants reduced from the original, never enlarged."
   },
   "saturn.jpg": {
     "role": "color",
@@ -96,16 +98,16 @@
   "uranus.jpg": {
     "role": "color",
     "variants": {
-      "512": "lite/uranus-512.jpg",
-      "1024": "lite/uranus-1024.jpg",
-      "2048": "uranus.jpg"
+      "512": "maps/planets/uranus-color-512.webp",
+      "1080": "maps/planets/uranus-color-1080.webp",
+      "2048": "maps/planets/uranus-color-2048.webp"
     },
     "sha256": {
-      "lite/uranus-512.jpg": "50920ea39e4a9de2364cee5d0c57b2fd86710d94f5f01327e53ef111addfbfc0",
-      "lite/uranus-1024.jpg": "1036e70aedc548ff516d7354e6ed7f339501311f6a875070a08d6fd8ccc0c70a",
-      "uranus.jpg": "d15239d46f82d3ea13d2b260b5b29b2a382f42f2916dae0694d0387b1204a09d"
+      "maps/planets/uranus-color-512.webp": "d44fb01d6217d3510ac121718fe528a92cd084422d1857b65da554ce0ae234e5",
+      "maps/planets/uranus-color-1080.webp": "85faf36f570787bfa3315a84aab24624e8ee72b7b2db61f9421f3f5f9b43559d",
+      "maps/planets/uranus-color-2048.webp": "682d3b7e756bed830aae2d4be747dea9c71c75899ee1129bddba1d6e1bce014c"
     },
-    "processing": "Versiones web del mismo recurso; color JPEG86–88 o WebP con alfa sin pérdidas, normales reducidas y renormalizadas en WebP sin pérdidas; no se inventan elevaciones."
+    "processing": "Solar System Scope / INOVE, CC BY 4.0. Device variants reduced from the original, never enlarged."
   },
   "neptune.jpg": {
     "role": "color",
@@ -570,18 +572,20 @@
   "maps/pluto.jpg": {
     "role": "color",
     "variants": {
-      "512": "lite/maps-pluto-512.jpg",
-      "1024": "lite/maps-pluto-1024.jpg",
-      "2048": "lite/maps-pluto-2048.jpg",
-      "4096": "maps/pluto.jpg"
+      "512": "maps/pluto/pluto-color-512.webp",
+      "1080": "maps/pluto/pluto-color-1080.webp",
+      "2048": "maps/pluto/pluto-color-2048.webp",
+      "4096": "maps/pluto/pluto-color-4096.webp",
+      "5926": "maps/pluto/pluto-color-5926.webp"
     },
     "sha256": {
-      "lite/maps-pluto-512.jpg": "c8cf26df00149252c15aac4c8a7c02ca42e42ce63c7bc4ebfc7178f2b03f7762",
-      "lite/maps-pluto-1024.jpg": "a8887bf6233674d7801b79ad9ac2a0c6af39ce48e583fec477c4a4b3d3a66b9e",
-      "lite/maps-pluto-2048.jpg": "0ba5d0e6e8d8de854154b40c0378e49613657b0e11e5daf57f6a786e391c7676",
-      "maps/pluto.jpg": "291cefad904ee3ea139a23d8feff678ee65513643bcb422903bdcef1ad10d273"
+      "maps/pluto/pluto-color-512.webp": "ad88467e876c81de18c3059e14d6126b9518d03ba81657bd56ae1ecf03230ecc",
+      "maps/pluto/pluto-color-1080.webp": "6d57334a2ab7331dee58c4534fb6d9ea681fb7f8c165f00c893fd27773a8dadb",
+      "maps/pluto/pluto-color-2048.webp": "0a6e76bb36aa3f65a7efcced70ac3384581a21d5b2f29d24ba855bcb248abf42",
+      "maps/pluto/pluto-color-4096.webp": "1da56f58831833a10ee9d8303272d92b737591524d6a7fb33e625bd084c2a565",
+      "maps/pluto/pluto-color-5926.webp": "7842d384300806082c46dd4a8b4f9c39dbdf92b7a701f4f8b994b65fd2fa57ef"
     },
-    "processing": "Versiones web del mismo recurso; color JPEG86–88 o WebP con alfa sin pérdidas, normales reducidas y renormalizadas en WebP sin pérdidas; no se inventan elevaciones."
+    "processing": "NASA/JHUAPL/SwRI Ralph/MVIC global color mosaic, native 5926 x 2963; 180-degree central-meridian shift. Unobserved south shown neutral, without synthetic terrain. Reduced web variants, no upscaling."
   },
   "maps/pluto-normal.png": {
     "role": "normal",
@@ -772,5 +776,23 @@
       "maps/mars-normal.png": "7865e8c65e421116e322fa099cd38b431cd7863cbc277675768f510f850b8e43"
     },
     "processing": "PNG2K de normales original de la versión anterior aHD; derivados1K/512 sin cambiar su origen."
+  },
+  "maps/planets/mars-color.jpg": {
+    "role": "color",
+    "variants": {
+      "512": "maps/planets/mars-color-512.webp",
+      "1080": "maps/planets/mars-color-1080.webp",
+      "2048": "maps/planets/mars-color-2048.webp",
+      "4096": "maps/planets/mars-color-4096.webp",
+      "8192": "maps/planets/mars-color-8192.webp"
+    },
+    "sha256": {
+      "maps/planets/mars-color-512.webp": "060fb0325d2eff8ea2ebaeb89790dfa0a0fe803c6930c600aef60ae49bf693d5",
+      "maps/planets/mars-color-1080.webp": "0f8fb3a64c3d98613ca7aa2556b653e8cad2f1f7be8f2d83a352d772eb6a5887",
+      "maps/planets/mars-color-2048.webp": "4590f8e2f37119d2e1b0b07b01d6254c4a341f62de023577feacccc0a1646132",
+      "maps/planets/mars-color-4096.webp": "6c94995b977c2955719d3352f5f3056eafe81c654485e0b5564fccd2cd9e450d",
+      "maps/planets/mars-color-8192.webp": "b35417f7b19bb0158f476615bdad8c6134596c0974dfc9c1aa6f63c551988379"
+    },
+    "processing": "Solar System Scope / INOVE, CC BY 4.0. Device variants reduced from the original, never enlarged."
   }
 }

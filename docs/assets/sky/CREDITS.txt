@@ -12,50 +12,38 @@ Photographs retain each source image usage terms and credits.
 Photograph usage: https://esahubble.org/copyright/ and NASA source pages. Retain attribution.
 M31: central crop retains the complete galaxy; background transparency and edge feathering, no synthetic structure.
 
+
+Updated integrated galaxy layers (2026-11-30): complete views replace central crops/annotated composites for M33, M101 and Centaurus A.
+Sky background removed; intensity-dependent transparency, soft empty border. Rendered as additive light on curved celestial patches. No generated galactic morphology. ESO material: CC BY 4.0 (https://www.eso.org/public/outreach/copyright/).
+
 Andrómeda · M31
 ESA/Hubble y Digitized Sky Survey 2. Agradecimiento: Davide De Martin (ESA/Hubble).
-https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/
 https://esahubble.org/images/heic1112f/
-https://cdn.esahubble.org/archives/images/screen/heic1112f.jpg
 
 Triángulo · M33
-NASA, ESA, M. Durbin, J. Dalcanton y B. F. Williams (U. Washington).
-https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-33/
-https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-33/
-https://science.nasa.gov/wp-content/uploads/2023/04/heic1901a-jpg.webp?w=1800
+ESO
+https://www.eso.org/public/images/eso1424a/
 
 Remolino · M51
 NASA, ESA, S. Beckwith (STScI) y Hubble Heritage Team (STScI/AURA).
 https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-51/
-https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-51/
-https://science.nasa.gov/wp-content/uploads/2023/04/m51-and-companion_0-jpg.webp?w=1800
 
 Galaxia de Bode · M81
 NASA, ESA y Hubble Heritage Team (STScI/AURA).
 https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-81/
-https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-81/
-https://science.nasa.gov/wp-content/uploads/2023/04/m81-print-jpg.webp?w=1800
 
 Virgo A · M87
 NASA, ESA, Hubble Heritage Team (STScI/AURA); P. Côté y E. Baltz.
 https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-87/
-https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-87/
-https://science.nasa.gov/wp-content/uploads/2023/04/m87-full_jpg-jpg.webp?w=1800
 
 Molinete · M101
-NASA, CSA, ESA, D. Calzetti, C. Clark, K. Kuntz y B. Shappee; procesamiento: Gladys Kober (NASA/Catholic University of America).
-https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-101/
-https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-101/
-https://assets.science.nasa.gov/content/dam/science/missions/hubble/galaxies/spiral/M101_HST_MIRI_V3_flat_FINAL_NewImage.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg?w=1800
+ESA/NASA. Hubble: K. D. Kuntz, F. Bresolin, J. Trauger, J. Mould, Y.-H. Chu. Processing: Davide De Martin. CFHT/J.-C. Cuillandre/Coelum; NOAO/G. Jacoby, B. Bohannan, M. Hanna/AURA/NSF.
+https://esahubble.org/images/heic0602a/
 
 Sombrero · M104
 NASA y Hubble Heritage Team (STScI/AURA).
 https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-104/
-https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-104/
-https://science.nasa.gov/wp-content/uploads/2023/04/sombrero-galaxy-hubble-jpg.webp?w=1800
 
 Centauro A · NGC 5128
-NASA, ESA, Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration; R. O’Connell y WFC3 Scientific Oversight Committee.
-https://esahubble.org/images/heic1110a/
-https://esahubble.org/images/heic1110a/
-https://cdn.esahubble.org/archives/images/publicationjpg/heic1110a.jpg
+ESO
+https://www.eso.org/public/images/eso1221a/

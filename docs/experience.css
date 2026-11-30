@@ -136,6 +136,34 @@
 @media(max-width:400px){.music-player{padding:10px}.music-controls{gap:5px}.music-controls button{font-size:12px}#music-toggle{min-width:94px}}
 
 /* En teléfonos los controles se despliegan sobre el visor solo cuando se necesitan. */
+#focus-sky-shortcuts{display:none;position:relative;align-items:center;gap:5px;flex:none}
+#focus-sky-shortcuts svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+#focus-sky-shortcuts>button{display:grid;place-items:center;width:40px;height:40px;min-width:40px;min-height:40px;padding:8px}
+#focus-sky-shortcuts>button[aria-pressed=true],#focus-sky-shortcuts .sky-enabled{color:var(--accent);border-color:#9868df88}
+#focus-milky-popup{position:absolute;right:0;bottom:calc(100% + 12px);z-index:24;display:grid;gap:7px;width:210px;box-sizing:border-box;padding:12px;background:#111522f5;border:1px solid #645073;border-radius:12px;box-shadow:0 8px 26px #0009}
+#focus-milky-popup[hidden]{display:none!important}
+#focus-milky-popup>span{font-size:13px;color:var(--muted)}
+#focus-milky-popup button{min-height:40px;font-size:13px;padding:8px}
+#focus-milky-popup button[aria-pressed=true]{background:var(--primary)}
+@media(min-width:901px){.scene-card.focus-mode #focus-sky-shortcuts{display:flex}.scene-card.focus-mode.comparing #focus-sky-shortcuts{display:none}}
+#size-comparison button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#size-comparison button:has(svg){display:inline-flex;align-items:center;justify-content:center;gap:7px}
+@media(min-width:901px){
+ .scene-card:not(.comparison-compact) #size-comparison{display:grid;grid-template-columns:minmax(220px,550px) auto minmax(0,1fr) 40px;align-items:center;gap:8px;padding:8px 12px}
+ .scene-card:not(.comparison-compact) #size-comparison .comparison-header{display:contents;float:none;margin:0}
+ .scene-card:not(.comparison-compact) .comparison-header>div{display:none}
+ .scene-card:not(.comparison-compact) #comparison-close{grid-column:4;grid-row:1;min-width:40px;width:40px;min-height:40px;height:40px;padding:8px}
+ .scene-card:not(.comparison-compact) #size-comparison .comparison-selectors{grid-column:1;grid-row:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);max-width:none;width:auto;gap:8px}
+ .scene-card:not(.comparison-compact) #size-comparison .comparison-selectors label{gap:0}
+ .scene-card:not(.comparison-compact) #size-comparison .comparison-selectors select{min-height:40px;height:40px;font-size:13px;padding:6px 9px}
+ .scene-card:not(.comparison-compact) #size-comparison .comparison-toolbar{grid-column:2;grid-row:1;display:flex;flex-wrap:nowrap;gap:6px;margin:0}
+ .scene-card:not(.comparison-compact) #size-comparison .comparison-toolbar button{min-width:40px;width:40px;min-height:40px;height:40px;padding:8px}
+ .scene-card:not(.comparison-compact) #size-comparison .comparison-field-label,.scene-card:not(.comparison-compact) #size-comparison button>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .scene-card:not(.comparison-compact) #comparison-status{grid-column:3;grid-row:1;min-width:0;margin:0;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .scene-card:not(.comparison-compact) #comparison-hint{display:none}
+ .scene-card:not(.comparison-compact) .comparison-zoom{gap:6px;margin-left:0}
+ .scene-card.focus-mode:not(.comparison-compact) .comparison-zoom{display:none}
+}
 #comparison-options-toggle{position:absolute;top:8px;left:8px;z-index:7;min-height:44px;padding:8px 12px;font-size:14px;background:#151927ed;box-shadow:0 3px 12px #0005}
 #comparison-options-toggle[aria-expanded=true]{background:var(--primary)}
 .scene-card.comparison-compact #size-comparison{position:absolute;top:60px;left:8px;z-index:12;width:min(420px,calc(100% - 16px));max-height:calc(100% - 72px);overflow:auto;overscroll-behavior:contain;padding:12px;box-sizing:border-box;border:1px solid #645073;border-radius:12px;background:#111522f5;box-shadow:0 10px 28px #0009}

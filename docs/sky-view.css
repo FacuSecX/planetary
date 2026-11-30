@@ -4,6 +4,10 @@
 .sky-controls input{accent-color:var(--primary);width:17px;height:17px}
 #sky-status{flex-basis:100%;color:var(--muted);font-size:12px}
 #sky-status:empty{display:none}
+#sky-style-control[hidden]{display:none!important}
+#sky-style-control{flex-basis:100%;flex-wrap:wrap;min-width:0;gap:6px 10px}
+#sky-background-style{min-height:44px;max-width:100%;border:1px solid var(--border);border-radius:8px;background:#191b2a;color:var(--text);padding:6px 10px;font:inherit}
+@media(max-width:900px){#sky-background-style{font-size:16px}}
 #sky-stage{position:absolute;inset:0;z-index:4;overflow:hidden;background:#070910}
 #sky-stage[hidden],.sky-info[hidden],#sky-picker[hidden]{display:none!important}
 #sky-stage .sky-canvas{position:absolute;inset:0;display:block;outline-offset:-4px}
@@ -29,7 +33,8 @@
 .sky-info.floating:not([open]){width:max-content;max-width:calc(100% - 235px)}
 .sky-info.floating>summary{font-size:14px;line-height:24px;min-height:44px;box-sizing:border-box;padding:10px 0}
 .sky-info.floating #sky-info-kind{display:none}
-.sky-view #viewport>canvas,.sky-view #viewport>#labels,.sky-view #viewport>#pins{visibility:hidden}
+.scene-card.sky-view:not(.sky-constellations) #viewport>canvas,.sky-view #viewport>#labels,.sky-view #viewport>#pins{visibility:hidden}
+.sky-constellations #sky-stage{background:transparent}
 .workspace.sky-view>.info-card>:not(.sky-info){display:none!important}
 .scene-card.sky-view .flare-settings,.scene-card.sky-view .layers,.scene-card.sky-view #lunar-controls,.scene-card.sky-view #region-filters,.scene-card.sky-view #scene-time-slot,.scene-card.sky-view>.photo-archive,.scene-card.sky-view .flight-bar,.scene-card.sky-view #focus-clock,.scene-card.sky-view #focus-flight,.scene-card.sky-view #focus-search,.scene-card.sky-view #focus-search-toggle,.scene-card.sky-view #touch-flight,.scene-card.sky-view #advanced-time{display:none!important}
 .scene-card.sky-view #focus-settings .sky-controls{border:0;padding:4px 8px}

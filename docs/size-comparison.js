@@ -46,10 +46,11 @@
       dialog.querySelector("#comparison-zoom-out").addEventListener("click", () => this.zoom(1.25));
       dialog.querySelector("#comparison-pan").addEventListener("click", event => {
         this.pan = !this.pan; event.currentTarget.setAttribute("aria-pressed", String(this.pan));
-        event.currentTarget.textContent = this.pan ? "Desplazar: activo" : "Desplazar";
+        event.currentTarget.querySelector("span").textContent = this.pan ? "Desplazar: activo" : "Desplazar";
+        event.currentTarget.title=this.pan?"Desactivar desplazamiento":"Desplazar la cámara";
         this.updateHint(); this.showOptions(false);
       });
-      this.resizeObserver = new ResizeObserver(() => this.resize()); this.resizeObserver.observe(this.host);
+      this.resizeObserver = new ResizeObserver(() => {if(!this.resizeQueued){this.resizeQueued=true;requestAnimationFrame(()=>{this.resizeQueued=false;this.resize();});}}); this.resizeObserver.observe(this.host);
       root.addEventListener("resize", () => this.resize());
       root.addEventListener("blur", () => { this.pointers.clear(); this.motion.reset(); });
       document.addEventListener("visibilitychange", () => { if(document.hidden){this.pointers.clear();this.motion.reset();} });

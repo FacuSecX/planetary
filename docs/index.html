@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#080a10" />
-    <meta name="application-version" content="2.0" />
+    <meta name="application-version" content="2.1" />
     <title>Planetario Solar | FacuSecX</title>
     <meta
       name="description"
@@ -17,26 +17,28 @@
     <script defer src="planet-reference.js?v=11-mars-original"></script>
     <script defer src="Catalog.js?v=11-mars-original"></script>
     <script defer src="body-facts.js?v=11-mars-original"></script>
-    <script defer src="Photos.js?v=12-experience-be779e79a037"></script>
+    <script defer src="Photos.js?v=2.1-f14169014b8d"></script>
     <script defer src="science.js?v=11-mars-original"></script>
-    <script defer src="surfaces.js?v=2.0-11aeea826f96"></script>
-    <script defer src="texture-assets.js?v=2.0-11aeea826f96"></script>
+    <script defer src="surfaces.js?v=2.1-f14169014b8d"></script>
+    <script defer src="texture-assets.js?v=2.1-f14169014b8d"></script>
     <script defer src="lunar-detail.js?v=11-mars-original"></script>
     <script defer src="rendering.js?v=11-mars-original"></script>
     <script defer src="physics.js?v=11-mars-original"></script>
     <script defer src="navigation.js?v=2.0-11aeea826f96"></script>
     <script defer src="compatible-renderer.js?v=2.0-11aeea826f96"></script>
-    <link rel="stylesheet" href="experience.css?v=2.0-11aeea826f96" />
+    <link rel="stylesheet" href="experience.css?v=2.1-f14169014b8d" />
     <script defer src="stellar-data.js?v=2.0-11aeea826f96"></script>
     <script defer src="ambient-music.js?v=2.0-11aeea826f96"></script>
     <script defer src="stellar-presets.js?v=2.0-11aeea826f96"></script>
     <script defer src="stellar-renderer.js?v=2.0-11aeea826f96"></script>
-    <script defer src="size-comparison.js?v=2.0-11aeea826f96"></script>
-    <link rel="stylesheet" href="sky-view.css?v=2.0-11aeea826f96" />
-    <script defer src="sky-catalog.js?v=2.0-11aeea826f96"></script>
-    <script defer src="sky-view.js?v=2.0-11aeea826f96"></script>
-    <script defer src="milky-way.js?v=2.0-11aeea826f96"></script>
-    <script defer src="app.js?v=2.0-11aeea826f96"></script>
+    <script defer src="size-comparison.js?v=2.1-f14169014b8d"></script>
+    <link rel="stylesheet" href="sky-view.css?v=2.1-f14169014b8d" />
+    <script defer src="sky-catalog.js?v=2.1-f14169014b8d"></script>
+    <script defer src="sky-view.js?v=2.1-f14169014b8d"></script>
+    <script defer src="sky-field.js?v=2.1-f14169014b8d"></script>
+    <script defer src="milky-way.js?v=2.1-f14169014b8d"></script>
+    <script defer src="sky-shortcuts.js?v=2.1-f14169014b8d"></script>
+    <script defer src="app.js?v=2.1-f14169014b8d"></script>
   </head>
   <body>
     <header>
@@ -188,6 +190,8 @@
             >
           </div>
           <div id="milky-way-settings" class="milky-way-settings" hidden>
+            <label for="milky-way-style">Estilo del cielo</label>
+            <select id="milky-way-style"><option value="natural">Natural · banda galáctica</option><option value="blue">Azulado · estilo original</option></select>
             <label for="milky-way-quality">Detalle de la Vía Láctea</label>
             <select id="milky-way-quality">
               <option value="auto">Automático</option>
@@ -197,7 +201,7 @@
               <option value="8192">8K</option>
             </select>
             <small id="milky-way-status" role="status"></small>
-            <small>Textura: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope / INOVE</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></small>
+            <small>Natural: <a href="https://svs.gsfc.nasa.gov/4851/" target="_blank" rel="noopener noreferrer">NASA/GSFC/SVS · ESA/Gaia/DPAC</a> · Azulado: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope / INOVE · CC BY 4.0</a></small>
           </div>
           <div class="flare-settings">
             <label for="flare-gain">Intensidad del destello</label
@@ -213,6 +217,7 @@
           <div id="sky-controls" class="sky-controls" role="group" aria-label="Explorar el cielo">
             <label><input id="enable-constellations" type="checkbox" />Habilitar constelaciones</label>
             <label><input id="enable-galaxies" type="checkbox" />Ver galaxias</label>
+            <label id="sky-style-control" hidden>Estilo de la Vía Láctea <select id="sky-background-style"><option value="natural">Natural</option><option value="blue">Azulado</option></select></label>
             <small id="sky-status" role="status"></small>
           </div>
           <details id="experience-settings" class="experience-settings">
@@ -293,6 +298,17 @@
             </button>
             <button id="focus-flight" aria-pressed="false">Volar</button>
             <button id="focus-music-toggle" type="button" aria-label="Controles de música" aria-expanded="false" aria-controls="focus-music" title="Música"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg></button>
+            <div id="focus-sky-shortcuts" role="group" aria-label="Explorar el cielo">
+              <button id="focus-galaxies" type="button" aria-label="Ver galaxias" aria-pressed="false" title="Galaxias"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><ellipse cx="12" cy="12" rx="6" ry="2.5" transform="rotate(-30 12 12)"/><path d="m11 10 2 4"/></svg></button>
+              <button id="focus-constellations" type="button" aria-label="Mostrar constelaciones" aria-pressed="false" title="Constelaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 8 3 7-5-3 14-10 3Z"/><circle cx="4" cy="5" r="1.5"/><circle cx="12" cy="8" r="1.5"/><circle cx="19" cy="3" r="1.5"/><circle cx="16" cy="17" r="1.5"/><circle cx="6" cy="20" r="1.5"/></svg></button>
+              <button id="focus-milky-toggle" type="button" aria-label="Vía Láctea y estilos" aria-expanded="false" aria-controls="focus-milky-popup" title="Vía Láctea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20C4 8 12 14 21 3M3 16c8-2 6-9 18-9M6 21c1-10 8-6 14-17"/><path d="m3 3 1 2-1 2-1-2Zm17 14 1 2-1 2-1-2Z"/></svg></button>
+              <div id="focus-milky-popup" role="group" aria-label="Estilo de la Vía Láctea" hidden>
+                <span>Vía Láctea</span>
+                <button id="focus-milky-natural" type="button" aria-pressed="false">Natural</button>
+                <button id="focus-milky-blue" type="button" aria-pressed="false">Azulado</button>
+                <button id="focus-milky-off" type="button">Ocultar Vía Láctea</button>
+              </div>
+            </div>
             <button
               id="focus-zoom-out"
               aria-label="Alejar en pantalla completa"
@@ -316,11 +332,11 @@
           <section id="size-comparison" aria-labelledby="comparison-title" hidden>
             <div class="comparison-header">
               <div><p class="eyebrow">A ESCALA</p><h2 id="comparison-title">Comparar tamaños</h2></div>
-              <button id="comparison-close" type="button" aria-label="Volver al sistema solar">Volver al sistema solar</button>
+              <button id="comparison-close" type="button" aria-label="Volver al sistema solar" title="Volver al sistema solar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7M7 12h14"/></svg><span>Volver al sistema solar</span></button>
             </div>
             <p class="comparison-note">Cuerpos a escala, uno al lado del otro. Explorá con la cámara libre; las separaciones son ilustrativas.</p>
             <div class="comparison-selectors">
-              <label for="comparison-mode">Comparativa
+              <label for="comparison-mode"><span class="comparison-field-label">Comparativa</span>
                 <select id="comparison-mode">
                   <optgroup label="Sistema solar">
                     <option value="solar">Sol, planetas y Plutón</option>
@@ -336,7 +352,7 @@
                   </optgroup>
                 </select>
               </label>
-              <label for="comparison-body">Elegir un cuerpo<select id="comparison-body"></select></label>
+              <label for="comparison-body"><span class="comparison-field-label">Elegir un cuerpo</span><select id="comparison-body"></select></label>
             </div>
             <div class="comparison-layout">
               <div class="comparison-stage"><div class="comparison-labels" aria-hidden="true"></div></div>
@@ -351,9 +367,9 @@
               </details>
             </div>
             <div class="comparison-toolbar">
-              <button id="comparison-fit" type="button">Ver todos</button>
-              <button id="comparison-focus" type="button">Centrar seleccionado</button>
-              <button id="comparison-pan" type="button" aria-pressed="false">Desplazar</button>
+              <button id="comparison-fit" type="button" aria-label="Ver todos los cuerpos" title="Ver todos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>Ver todos</span></button>
+              <button id="comparison-focus" type="button" aria-label="Centrar el cuerpo seleccionado" title="Centrar seleccionado"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg><span>Centrar seleccionado</span></button>
+              <button id="comparison-pan" type="button" aria-label="Desplazar la cámara" title="Desplazar la cámara" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></svg><span>Desplazar</span></button>
               <div class="comparison-zoom"><button id="comparison-zoom-out" type="button" aria-label="Alejar comparativa">−</button><button id="comparison-zoom-in" type="button" aria-label="Acercar comparativa">+</button></div>
             </div>
             <p id="comparison-hint" class="comparison-hint"></p>

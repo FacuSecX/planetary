@@ -1,7 +1,12 @@
-Stars and Milky Way all-sky equirectangular texture: Solar System Scope / INOVE.
+Deep Star Maps 2020, galactic coordinates (corrected 4 January 2021).
+NASA/Goddard Space Flight Center Scientific Visualization Studio / Ernie Wright. Gaia DR2: ESA/Gaia/DPAC.
+https://svs.gsfc.nasa.gov/4851/
+https://svs.gsfc.nasa.gov/vis/a000000/a004800/a004851/milkyway_2020_8k_gal.exr
+Native 8192 x 4096 diffuse Milky Way, omitting bright Hipparcos/Tycho stars. Linear EXR converted to sRGB; downsampled lossless WebP variants. Exposure adjusted at rendering, no generated galactic structure.
+Point stars rendered separately from HYG v4.1 in celestial coordinates; derived subset CC BY-SA 4.0, existing license in assets/sky/LICENSE-HYG.txt. Source: https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT
+
+Original blue style retained without modification: Solar System Scope / INOVE, CC BY 4.0.
 https://www.solarsystemscope.com/textures/
-Source: https://www.solarsystemscope.com/textures/download/8k_stars_milky_way.jpg
-Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/
-Downloaded 2026-11-30. Original dimensions 8192 x 4096.
-Changes: reduced to device-specific sizes and converted to WebP; no invented structure or enlargement.
-Rendered on a complete camera-centered celestial sphere with restrained brightness; the image is not a foreground billboard.
+https://www.solarsystemscope.com/textures/download/8k_stars_milky_way.jpg
+https://creativecommons.org/licenses/by/4.0/
+Native 8192 x 4096; reduced lossless WebP variants.

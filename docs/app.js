@@ -251,7 +251,7 @@
       pumpTextures();
       return job;
     }
-    const planetProfiles = { earth:["earth.jpg"], saturn:["saturn.jpg","saturn-ring.png"], venus:["venus.jpg","venus-surface.jpg"], neptune:["neptune.jpg"] };
+    const planetProfiles = { earth:["earth.jpg"], saturn:["saturn.jpg","saturn-ring.png"], venus:["venus.jpg","venus-surface.jpg"], neptune:["neptune.jpg"], pluto:["maps/pluto.jpg"], mars:["maps/planets/mars-color.jpg"], jupiter:["jupiter.jpg"], uranus:["uranus.jpg"] };
     const controlledTexture = body => body === "mercury" || !!planetProfiles[body];
     const nativeLimit = body => Math.max(...(planetProfiles[body]||[]).flatMap(file=>Object.keys(window.TextureAssets[file]?.variants||{}).map(Number)),512);
     const textureQuality = { m301: "auto", mars: "auto", mercury: "auto", ...Object.fromEntries(Object.keys(planetProfiles).map(id=>[id,touch?"eco":"standard"])) };
@@ -263,7 +263,7 @@
       if (planetProfiles[body]) {
         const cap = renderer.capabilities.maxTextureSize || 4096;
         const wanted = touch || request === "eco" ? 1080 : request === "high" ? 8192 : 4096;
-        const size = [512,1080,2048,4096,8192].filter(n => n <= Math.min(wanted,cap,nativeLimit(body))).pop() || 512;
+        const size = [512,1080,2048,4096,5926,8192].filter(n => n <= Math.min(wanted,cap,nativeLimit(body))).pop() || 512;
         return { size, normalSize: Math.min(size, touch ? 1080 : size >= 8192 ? 4096 : 2048) };
       }
       return LunarDetail.choose(request, {
@@ -362,7 +362,7 @@
       m.surfaceKey = key;
       const token = m.surfaceToken;
       m.surfaceLoading = true;
-      const qualityLabel = value => value === 1080 ? "1080 px" : `${value / 1024}K`;
+      const qualityLabel = value => value === 1080 ? "1080 px" : value === 5926 ? "5,9K" : `${value / 1024}K`;
       if (detailed && controlledTexture(m.body.id)) {
         $("lunar-status").textContent = `Cargando ${qualityLabel(size)}…`;
         $("lunar-status").dataset.loadedWidth = "0";
@@ -576,12 +576,12 @@
       $("lunar-quality").querySelector('[value="auto"]').textContent = modern ? `Automático · ${touch ? "1080 px" : maximum<4096?"2K":"4K"}` : "Automático";
       const high = $("lunar-quality").querySelector('[value="high"]');
       const full = $("lunar-quality").querySelector('[value="full"]');
-      high.textContent = modern ? b.id === "saturn"?"8K anillos · cuerpo 4K":b.id==="venus"?"8K superficie · atmósfera 4K":"Máximo · 8K" : moon
+      high.textContent = modern ? b.id === "saturn"?"8K anillos · cuerpo 4K":b.id==="venus"?"8K superficie · atmósfera 4K":b.id==="pluto"?"Original · 5,9K":"Máximo · 8K" : moon
         ? "Alto · 8K"
         : touch
           ? "Detalle · 2K"
           : "Detalle · 4K";
-      high.disabled = modern || moon ? touch || cap < 8192 || maximum < 8192 : cap < (touch ? 2048 : 4096);
+      high.disabled = modern || moon ? touch || cap < Math.min(8192,maximum) || maximum <= 4096 : cap < (touch ? 2048 : 4096);
       full.hidden = !moon;
       full.disabled = !moon || touch || cap < 16384;
       $("lunar-quality").value = textureQuality[b.id] || "auto";
@@ -681,7 +681,7 @@
           if (b.id === "m301") {
             mat.normalMapType = T.ObjectSpaceNormalMap;
             mat.normalScale.set(1, 1);
-          } else mat.normalScale.set(b.id === "earth" ? 0.32 : 0.65, b.id === "earth" ? 0.32 : 0.65);
+          } else { const normalGain=b.id === "earth" ? .32 : b.id === "pluto" ? .14 : .65;mat.normalScale.set(normalGain,normalGain); }
           mat.needsUpdate = true;
           Q.textures[b.normal] = "loaded";
         });
@@ -1211,7 +1211,7 @@
         1.08
       );
     }
-    let comparison = null, sky = null, skySavedRate = null, skyOpenedAt = 0;
+    let comparison = null, sky = null, skySavedRate = null, skyOpenedAt = 0, skySavedFov = null, skyShortcuts = null;
     function go(id, overview = false, moonView = false, preserve = false) {
       if (comparison?.active) comparison.close();
       if (sky?.active) sky.close();
@@ -1511,7 +1511,7 @@
       }
     }
     function searchLayout() {
-      const compact = touch || width <= 850;
+      const compact = touch || width <= 1100;
       $("focus-dock").classList.toggle("compact-search", compact);
       $("focus-search-toggle").hidden = !focusActive || !compact;
       if (focusActive) {
@@ -2499,7 +2499,7 @@
     });
     $("scene-time-slot").append(document.querySelector(".time-card"));
     $("advanced-time").open = false;
-    new ResizeObserver(resize).observe(host);
+    new ResizeObserver(()=>requestAnimationFrame(resize)).observe(host);
     resize();
     planetOrbits(start);
     refreshMoons(start);
@@ -2518,6 +2518,7 @@
     Q.select = (id) => go(id);
     Q.getState = () => ({
       selected,
+      visibleBodies:[...models.values()].filter(m=>m.group.visible).map(m=>m.body.id),
       system,
       real,
       freeCamera,
@@ -2642,14 +2643,21 @@
     } });
     const milkyWay = new PlanetaryMilkyWay({scene,camera,renderer,stars:starPoints,mobile:touch});
     sky = new PlanetarySkyView({
+      solar:{scene,camera,compatible:Q.renderer==="compatible",background:()=>milkyWay.getState(),
+        rotate:(dx,dy)=>{goalYaw-=dx*.004;goalPitch=Math.max(-1.565,Math.min(1.565,goalPitch-dy*.004));},
+        zoom:factor=>{camera.fov=Math.max(10,Math.min(100,camera.fov*factor));camera.updateProjectionMatrix();},
+        focus:vector=>{flight=null;freeTarget.copy(camera.position);freeCamera=true;stopFree();goalYaw=Math.atan2(-vector.x,-vector.z);goalPitch=Math.asin(vector.y);},
+        occluders:()=>[...models.values()].filter(m=>m.group.visible&&m.angularRadiusPx>1).map(m=>{const p=m.group.getWorldPosition(new T.Vector3()).project(camera);return {x:(p.x+1)*width/2,y:(1-p.y)*height/2,r:m.angularRadiusPx,visible:p.z>=-1&&p.z<=1};}).filter(p=>p.visible)
+      },
+      onMode:mode=>{milkyWay.update({suspended:mode==="galaxies"});milkyWay.sync();skyShortcuts?.sync();force=true;},
       onOpen: () => {
         if(comparison?.active)comparison.close();
-        skyOpenedAt=performance.now();skySavedRate=clock.rate;clock.setRate(0,skyOpenedAt);
+        skyOpenedAt=performance.now();skySavedRate=clock.rate;skySavedFov=camera.fov;clock.setRate(0,skyOpenedAt);
         stopFree();gesture.points.clear();gesture.multi=false;closeSearch();closeFocusSearch();
       },
       onClose: () => {
         const now=performance.now();if(flight)flight.start+=now-skyOpenedAt;
-        clock.setRate(skySavedRate??clock.rate,now);skySavedRate=null;cameraTime=null;force=true;syncComparisonFlight();
+        clock.setRate(skySavedRate??clock.rate,now);skySavedRate=null;if(skySavedFov!==null){camera.fov=skySavedFov;camera.updateProjectionMatrix();skySavedFov=null;}cameraTime=null;force=true;syncComparisonFlight();
       },
     });
     comparison = new PlanetarySizeComparison({
@@ -2666,13 +2674,14 @@
     }
     $("compare-sizes").onclick = () => comparison.open();
     $("comparison-settings-open").onclick = () => comparison.open();
+    skyShortcuts=new PlanetarySkyShortcuts({sky,beforeOpen:()=>{closeFocusSearch();ambientMusic.showControls(false);$("focus-settings").hidden=true;$("focus-options").setAttribute("aria-expanded","false");}});
     Q.ready = true;
     function frame(now) {
       requestAnimationFrame(frame);
       Q.frames++;
-      milkyWay.update({suspended:comparison.active||sky.active});
+      milkyWay.update({suspended:comparison.active||(sky.active&&!sky.integrated)});
       if (comparison.active) { comparison.frame(now); return; }
-      if (sky.active) { sky.frame(now); return; }
+      if (sky.active&&!sky.integrated) { sky.frame(now); return; }
       if (document.hidden) return;
       let ms = clock.at(now),
         min = Date.UTC(1800, 0, 1),
@@ -2693,7 +2702,8 @@
         refreshMoons(ms);
       if (positions.has(primary()?.id))
         moonLines.position.copy(positions.get(primary().id));
-      moonLines.visible = $("moon-orbits").checked;
+      solarLines.visible = $("orbits").checked&&!sky.active;
+      moonLines.visible = $("moon-orbits").checked&&!sky.active;
       cameraFrame(now);
       milkyWay.update();
       scene.updateMatrixWorld(true);
@@ -2701,6 +2711,7 @@
       labelFrame();
       pinsFrame();
       flareFrame();
+      if(sky.active&&sky.integrated)sky.frame(now);
       renderer.render(scene, camera);
       if (now - lastUi > 200) {
         $("sim-date").textContent = new Intl.DateTimeFormat("es-AR", {

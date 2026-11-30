@@ -666,24 +666,30 @@ window.SurfaceMaps={
   "pluto": {
     "id": "pluto",
     "texture": "maps/pluto.jpg",
-    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/pluto.jpg",
-    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
-    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
-    "credit": "SPDX-FileCopyrightText: 2018 Askaniy Anpilogov\n\nSPDX-License-Identifier: CC-BY-NC-SA-3.0\n",
-    "note": "Mosaico basado en New Horizons/NASA y USGS; resolución y cobertura desiguales.",
+    "source": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/p/l/pluto_color_mapmosaic.jpg",
+    "sourcePage": "https://science.nasa.gov/resource/pluto-global-color-map/",
+    "credit": "Color: NASA/JHUAPL/SwRI, Ralph/MVIC. Normales: Askaniy Anpilogov, CC BY-NC-SA 3.0, derivadas de DEM USGS.",
+    "note": "Mosaico de color observado por New Horizons: detalle desigual entre hemisferios. Las zonas al sur no observadas se muestran neutras; no son errores de carga.",
     "resolution": [
-      4096,
-      2048
+      5926,
+      2963
     ],
     "centerLongitude": 0,
     "normal": "maps/pluto-normal.png",
-    "relief": "Normales derivadas de DEM USGS; sombreado, no desplazamiento geométrico global.",
+    "relief": "Color y relieve fotográfico del mosaico MVIC, con normales USGS suaves; no se inventa terreno donde faltan datos.",
     "derivedFiles": {
-      "maps/pluto.jpg": "291cefad904ee3ea139a23d8feff678ee65513643bcb422903bdcef1ad10d273",
-      "maps/pluto-normal.png": "4c5f71ad1b6358aa2d6011615e9206032ce0cef544c54407c5d805bbf1ed8772"
+      "maps/pluto/pluto-color-512.webp": "ad88467e876c81de18c3059e14d6126b9518d03ba81657bd56ae1ecf03230ecc",
+      "maps/pluto/pluto-color-1080.webp": "6d57334a2ab7331dee58c4534fb6d9ea681fb7f8c165f00c893fd27773a8dadb",
+      "maps/pluto/pluto-color-2048.webp": "0a6e76bb36aa3f65a7efcced70ac3384581a21d5b2f29d24ba855bcb248abf42",
+      "maps/pluto/pluto-color-4096.webp": "1da56f58831833a10ee9d8303272d92b737591524d6a7fb33e625bd084c2a565",
+      "maps/pluto/pluto-color-5926.webp": "7842d384300806082c46dd4a8b4f9c39dbdf92b7a701f4f8b994b65fd2fa57ef"
     },
     "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/pluto-normal.png",
-    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    "processing": "Cambio de meridiano de 180° para alinear el color con las coordenadas del simulador y sus normales. Variantes de 512 a 5926 px sin ampliar la fuente.",
+    "maximumResolution": [
+      5926,
+      2963
+    ]
   },
   "m901": {
     "id": "m901",
@@ -830,30 +836,31 @@ window.SurfaceMaps={
   },
   "mars": {
     "id": "mars",
-    "texture": "mars-original.jpg",
+    "texture": "maps/planets/mars-color.jpg",
     "normal": "maps/mars-normal.png",
-    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mars-normal.png",
-    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "source": "https://www.solarsystemscope.com/textures/download/8k_mars.jpg",
+    "sourcePage": "https://www.solarsystemscope.com/textures/",
     "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
-    "credit": "Solar System Scope/INOVE CC BY 4.0 (color); NASA/USGS y FarGetaNik/Celestia (normales).",
-    "note": "Textura original Solar System Scope anterior a las mejorasHD de Marte. En PC se conserva el archivo2K original sin recomprimir; en móvil se usa una variante1K del mismo mapa.",
+    "credit": "Color: Solar System Scope / INOVE, CC BY 4.0. Normales existentes: Solar System Scope/INOVE CC BY 4.0 (color); NASA/USGS y FarGetaNik/Celestia (normales).",
+    "note": "Mapa de color Solar System Scope, basado en observaciones de NASA; colores realzados por el proveedor. Carga por dispositivo: 1080 px móvil, 4K PC y 8K opcional.",
     "relief": "Normales de DEM USGS procesadas por FarGetaNik; sombreado sin desplazamiento geométrico global.",
     "centerLongitude": 0,
     "derivedFiles": {
-      "maps/mars-normal.png": "7865e8c65e421116e322fa099cd38b431cd7863cbc277675768f510f850b8e43",
-      "mars-original.jpg": "2d187f3e77a98eaa8cea5f4cc722f633c122ef170b9e94ace6b5fb6cbc3f8e01",
-      "lite/mars-original-512.jpg": "af7528daccfbeee418117b51c5ac3dd86da944b6bbb69d036ede141ec92aa0df",
-      "lite/mars-original-1024.jpg": "332d6252eca83af33dae902cd5f714ea6a3b15630fddd776e1979b5a63fd2d59"
+      "maps/planets/mars-color-512.webp": "060fb0325d2eff8ea2ebaeb89790dfa0a0fe803c6930c600aef60ae49bf693d5",
+      "maps/planets/mars-color-1080.webp": "0f8fb3a64c3d98613ca7aa2556b653e8cad2f1f7be8f2d83a352d772eb6a5887",
+      "maps/planets/mars-color-2048.webp": "4590f8e2f37119d2e1b0b07b01d6254c4a341f62de023577feacccc0a1646132",
+      "maps/planets/mars-color-4096.webp": "6c94995b977c2955719d3352f5f3056eafe81c654485e0b5564fccd2cd9e450d",
+      "maps/planets/mars-color-8192.webp": "b35417f7b19bb0158f476615bdad8c6134596c0974dfc9c1aa6f63c551988379"
     },
     "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mars-normal.png",
     "processing": "Restaurado el JPEG2K original y el PNG de normales original, sin modificar sus píxeles. Derivados512/1024 solo para navegación y móvil. Sin mapasHD Viking ni ampliación artificial.",
     "resolution": [
-      2048,
-      1024
+      8192,
+      4096
     ],
     "maximumResolution": [
-      2048,
-      1024
+      8192,
+      4096
     ]
   },
   "saturn": {
@@ -892,5 +899,48 @@ window.SurfaceMaps={
     },
     "processing": "Versiones JPEG/WebP reducidas; sin reescalado hacia arriba ni detalle generado.",
     "note": "El mapa original del proveedor mide 2048×1024: se conserva su resolución real en PC y se reduce a 1080 px en móviles."
+  },
+  "jupiter": {
+    "id": "jupiter",
+    "texture": "jupiter.jpg",
+    "source": "https://www.solarsystemscope.com/textures/download/8k_jupiter.jpg",
+    "sourcePage": "https://www.solarsystemscope.com/textures/",
+    "credit": "Color: Solar System Scope / INOVE, CC BY 4.0.",
+    "resolution": [
+      4096,
+      2048
+    ],
+    "maximumResolution": [
+      4096,
+      2048
+    ],
+    "note": "Mapa de color Solar System Scope basado en observaciones de NASA, con colores realzados por el proveedor. Original máximo 4K; carga de 1080 px en móvil y 4K en PC.",
+    "derivedFiles": {
+      "maps/planets/jupiter-color-512.webp": "b0e050bb3bb114f45d2eed6990a7ce395db746cade25160a9916cd0a8c23fad3",
+      "maps/planets/jupiter-color-1080.webp": "6b62ed03fe57854991a599a8857a2793b9ff646fe7a88a065afd830c61b5a9cb",
+      "maps/planets/jupiter-color-2048.webp": "7fb48ea5e04f7b2617cab37b9ceb87a4f35e5256cbbe76b0ea1e2bc11fbe91a0",
+      "maps/planets/jupiter-color-4096.webp": "caa1b0ce25e32ca5c4157c8cd79c9a710f6f979c36eda1d49975473da6260336"
+    }
+  },
+  "uranus": {
+    "id": "uranus",
+    "texture": "uranus.jpg",
+    "source": "https://www.solarsystemscope.com/textures/download/2k_uranus.jpg",
+    "sourcePage": "https://www.solarsystemscope.com/textures/",
+    "credit": "Color: Solar System Scope / INOVE, CC BY 4.0.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "maximumResolution": [
+      2048,
+      1024
+    ],
+    "note": "Mapa de color Solar System Scope, basado en observaciones de NASA; colores realzados por el proveedor. El mapa original de Urano llega a 2K, sin ampliarlo artificialmente.",
+    "derivedFiles": {
+      "maps/planets/uranus-color-512.webp": "d44fb01d6217d3510ac121718fe528a92cd084422d1857b65da554ce0ae234e5",
+      "maps/planets/uranus-color-1080.webp": "85faf36f570787bfa3315a84aab24624e8ee72b7b2db61f9421f3f5f9b43559d",
+      "maps/planets/uranus-color-2048.webp": "682d3b7e756bed830aae2d4be747dea9c71c75899ee1129bddba1d6e1bce014c"
+    }
   }
 };

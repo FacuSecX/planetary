@@ -1,0 +1,6 @@
+Pluto global color map: NASA/JHUAPL/SwRI, Ralph/MVIC, New Horizons July 2015 flyby.
+https://science.nasa.gov/resource/pluto-global-color-map/
+https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/p/l/pluto_color_mapmosaic.jpg
+Published 20 January 2017. Native 5926 x 2963. No global 8K detail is claimed.
+Changes: 180-degree longitude wrap; unobserved black pixels south of the mapped area replaced with a neutral, featureless color; downsampling and WebP encoding. No synthetic surface detail.
+Existing normal map: Askaniy Anpilogov, CC BY-NC-SA 3.0, derived from USGS DEM; attribution and license retained in the surface catalog.
