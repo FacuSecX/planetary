@@ -1,0 +1,797 @@
+window.SurfaceMaps={
+  "m301": {
+    "id": "m301",
+    "texture": "maps/lunar/color-2048.jpg",
+    "normal": "maps/lunar/normal-object-2048.webp",
+    "normalSpace": "object",
+    "source": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_16k.tif",
+    "sourcePage": "https://svs.gsfc.nasa.gov/4720/",
+    "credit": "NASA Scientific Visualization Studio / Ernie Wright; NASA/GSFC/Arizona State University, LRO LROC WAC and LOLA; NASA/GSFC Lunar Orbiter Laser Altimeter team / David E. Smith",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "maximumResolution": [
+      16384,
+      8192
+    ],
+    "centerLongitude": 0,
+    "revision": "NASA SVS CGI Moon Kit 2019 / LOLA LDEM64 V3.1",
+    "note": "Mosaico lunar NASA LROC con detalle de color hasta 16K (≈666 m/píxel en el ecuador). Normales de altimetría LOLA de hasta 8K; los polos tienen menor detalle fotográfico. Carga progresiva según cámara y dispositivo.",
+    "relief": "Normales en espacio objeto calculadas de LOLA LDEM64 (≈474 m/celda de origen), con métrica esférica y sin exageración; no se deducen alturas del brillo. La malla tiene menor resolución que los mapas.",
+    "dem": {
+      "width": 1440,
+      "height": 720,
+      "file": "maps/lunar/height-4ppd.i16",
+      "encoding": "int16-le",
+      "scaleKm": 0.0005,
+      "units": "km",
+      "referenceRadiusKm": 1737.4,
+      "centerLongitude": 0,
+      "source": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_64.img",
+      "labelSource": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_64.lbl",
+      "referenceFrame": "DE421 Mean Earth/Polar Axis",
+      "minKm": -8.6735,
+      "maxKm": 10.478,
+      "sampling": "Derivado por promedio del DEM64; alturas signed16 ×0,0005 km. Centro0E, norte arriba. Variantes4/8/16px por grado.",
+      "variants": [
+        {
+          "ppd": 4,
+          "file": "maps/lunar/height-4ppd.i16",
+          "predictor": null,
+          "compression": null
+        },
+        {
+          "ppd": 8,
+          "file": "maps/lunar/height-8ppd.i16.gz",
+          "predictor": "row-delta-int16",
+          "compression": "gzip"
+        },
+        {
+          "ppd": 16,
+          "file": "maps/lunar/height-16ppd.i16.gz",
+          "predictor": "row-delta-int16",
+          "compression": "gzip"
+        }
+      ]
+    },
+    "lod": [
+      {
+        "size": 2048,
+        "color": "maps/lunar/color-2048.jpg",
+        "normal": "maps/lunar/normal-object-2048.webp"
+      },
+      {
+        "size": 4096,
+        "color": "maps/lunar/color-4096.jpg",
+        "normal": "maps/lunar/normal-object-4096.webp"
+      },
+      {
+        "size": 8192,
+        "color": "maps/lunar/color-8192.jpg",
+        "normal": "maps/lunar/normal-object-8192.webp"
+      },
+      {
+        "size": 16384,
+        "color": "maps/lunar/color-16384.jpg",
+        "normal": "maps/lunar/normal-object-8192.webp"
+      }
+    ],
+    "derivedFiles": {
+      "maps/lunar/height-4ppd.i16": "bad31310032564cd9022ec115d572fddb47c94207f87d9ec16d9361d9f979f84",
+      "maps/lunar/height-8ppd.i16.gz": "4f2831afbd59088c7f84ee2b50aed7b090027ce19bdce5ce377ea2e04d4b52ed",
+      "maps/lunar/height-16ppd.i16.gz": "30b1e0b57eaa31cf32cec21a8ef7218896d19ea95af08b45ac0b95f307356c19",
+      "maps/lunar/color-16384.jpg": "27b311cdeb2bc1e0eb802d13bf16e5d6c5fd3df962d6d7f0da3173301bbaca66",
+      "maps/lunar/color-8192.jpg": "f3e9ea3fc20a7260d5c41897205645806c70bdeedd97fabc257d74a185a0d9a8",
+      "maps/lunar/color-4096.jpg": "dbcd1c75980af756dce55589c3cce50d84258e037ec370bab70e481c30dfa72f",
+      "maps/lunar/color-2048.jpg": "25df753315b169a6c9baaa20ab2872dfa329b3c28f83beff486063f3cf1fb0e1",
+      "maps/lunar/normal-object-2048.webp": "5c9aa03e0b786dfc8b7c2f021500eaf5549a169aa30e5123b75fa2991421858a",
+      "maps/lunar/normal-object-4096.webp": "d9b4a8eeed7a84b745b4a728b86ce4624b0bd42e327fec45f85fc3485fd5892b",
+      "maps/lunar/normal-object-8192.webp": "194b302cc458489a40504d58f2aa04cfe98e24e3fbcc808216d5458808cc7438"
+    },
+    "processing": "JPEG94 sin enfoque artificial para color; normales WebP sin pérdidas desde DEM64, gradientes en km y distancias esféricas. Relieve real sin exageración. GeometríaLOD y carga por demanda; no se añaden cráteres sintéticos."
+  },
+  "m401": {
+    "id": "m401",
+    "texture": "maps/phobos.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/phobos.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: 2019 Askaniy Anpilogov\nSPDX-FileCopyrightText: Stooke. P., Stooke Small Bodies Maps V3.0. MULTI-SA-MULTI-6-STOOKEMAPS-V3.0. NASA Planetary Data System, 2015\n\nSPDX-License-Identifier: CC-BY-3.0\n",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/phobos.jpg": "4f4263d86863885052e946ab1ab6951d329c623e01426ab6c44268080d1f9a8a"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m402": {
+    "id": "m402",
+    "texture": "maps/deimos.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/deimos.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: Stooke. P., Stooke Small Bodies Maps V3.0. MULTI-SA-MULTI-6-STOOKEMAPS-V3.0. NASA Planetary Data System, 2015.\n\nSPDX-License-Identifier: CC0-1.0\n",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/deimos.jpg": "949c9c1784e2b831e45350011129cb3360074baaa0ebe648ef86e5c78132ffc3"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m501": {
+    "id": "m501",
+    "texture": "maps/io.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/io.png",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: 2024-2025 ItzImcool\nSPDX-FileCopyrightText: NASA/JPL-Caltech/ASI/USGS\nSPDX-FileCopyrightText: NASA / JPL / SwRI / MSSS / Gerald Eichstädt / Jason Perry / John Rogers\nSPDX-FileCopyrightText: 2026 AstroChara\n\nSPDX-License-Identifier: CC-BY-4.0\n",
+    "note": "USGS Voyager/Galileo y reproyecciones Juno; contraste y color procesados.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/io.jpg": "e7ac2d0e344d99bf384086ec105c5b75554256293142c6259b744232d016275f"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m502": {
+    "id": "m502",
+    "texture": "maps/europa.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/europa.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+    "note": "Mosaico Voyager/Galileo procesado por J. van Vliet.",
+    "resolution": [
+      4096,
+      2048
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/europa.jpg": "52a0c8cc4280798f7212abafff83aa524282705c52e20f0c4d30fd655ab9408a"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m503": {
+    "id": "m503",
+    "texture": "maps/ganymede.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/ganymede.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: 2019 Askaniy Anpilogov\nSPDX-FileCopyrightText: NASA/JPL-Caltech/ASI/USGS\nSPDX-FileCopyrightText: NASA/JPL-Caltech/Björn Jónsson\nSPDX-FileCopyrightText: NASA/JPL-Caltech/SwRI/MSSS/Brian Swift\n\nSPDX-License-Identifier: CC-BY-3.0\n",
+    "note": "USGS y Juno; uniones de mosaicos y cobertura variable.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/ganymede.jpg": "203d442220c6cf3419763a5b41e89be8fa3f7993dd805c96dbd2368cff928d60"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m504": {
+    "id": "m504",
+    "texture": "maps/callisto.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/callisto.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/callisto.jpg": "f96f5cb8a4f130695c7a578edb5ba3db92ce7ca2dc559fd25fb627fd39f5211c"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m505": {
+    "id": "m505",
+    "texture": "maps/amalthea.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/lores/amalthea.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: 2024 ItzImcool\n\nSPDX-License-Identifier: CC-BY-4.0\n",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      1024,
+      512
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/amalthea.jpg": "e916b150080dc9eaf3c0d02cd2900ad94734d9524c2233e60c91d727cde3e217"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m516": {
+    "id": "m516",
+    "texture": "maps/metis.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/lores/metis.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: 2024 ItzImcool\n\nSPDX-License-Identifier: CC-BY-4.0\n",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      1024,
+      512
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/metis.jpg": "b575e9465cec5fae059413844a99755b0e1f5c852c72deb3da9e88818069b983"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m514": {
+    "id": "m514",
+    "texture": "maps/thebe.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/lores/thebe.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: 2024 ItzImcool\n\nSPDX-License-Identifier: CC-BY-4.0\n",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      1024,
+      512
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/thebe.jpg": "bea56b3ebecf0bf2e250d6ba9219df56b49fce3cb5dfe389e7712a207edd90a4"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m601": {
+    "id": "m601",
+    "texture": "maps/mimas.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/mimas.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/mimas.jpg": "f8a618ddff1c0eedcb246407c75bb7b5cf9a6f737e79f5584fc0e3690e8a9a0c"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m602": {
+    "id": "m602",
+    "texture": "maps/enceladus.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/enceladus.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/enceladus.jpg": "319651cf6dabde43191053744e479ef83d6c8edc34e77a9cb01a49ff94a4ca38"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m603": {
+    "id": "m603",
+    "texture": "maps/tethys.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/tethys.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "normal": "maps/tethys-normal.png",
+    "relief": "Normales derivadas de modelos de forma de Rob Gaskell; sombreado, no desplazamiento geométrico global.",
+    "derivedFiles": {
+      "maps/tethys.jpg": "7ce0a88b7d26180cef06abac50d63007e4a1f24e28dc78de429ae9abf8be3532",
+      "maps/tethys-normal.png": "dd5aa15dd04c9d4d1ee47573e43492dfa10dbb3e137ded1c3679314a5a5fdb51"
+    },
+    "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/tethys-normal.png",
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m604": {
+    "id": "m604",
+    "texture": "maps/dione.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/dione.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "normal": "maps/dione-normal.png",
+    "relief": "Normales derivadas de modelos de forma de Rob Gaskell; sombreado, no desplazamiento geométrico global.",
+    "derivedFiles": {
+      "maps/dione.jpg": "5406f5cdcd895c3985ffc88008d59221e32ba6c1af2e6f9684dff253ffb16f54",
+      "maps/dione-normal.png": "77af8733c5ef9684c9560ec100968e83c923c74c435c1a49333befc529382793"
+    },
+    "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/dione-normal.png",
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m605": {
+    "id": "m605",
+    "texture": "maps/rhea.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/rhea.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/rhea.jpg": "0318376e03540eac8f96881a123faa70a81efab1cc99ff4b9da893066861ddec"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m606": {
+    "id": "m606",
+    "texture": "maps/titan-iss-ir.jpg",
+    "source": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia22/pia22770/PIA22770.jpg",
+    "sourcePage": "https://science.nasa.gov/photojournal/titan-mosaic-the-surface-under-the-haze/",
+    "revision": "PIA22770 · 2018-12-06",
+    "credit": "NASA/JPL-Caltech/Univ. Arizona · Cassini ISS · PIA22770",
+    "note": "Sin atmósfera: mosaico observacional Cassini ISS a 938 nm, en escala de grises infrarroja. Distingue dunas y mares/lagos polares; no representa color visible ni altitud. Con atmósfera: bruma que oculta el terreno.",
+    "resolution": [
+      4096,
+      2048
+    ],
+    "centerLongitude": 0,
+    "cloudTexture": "maps/titan-clouds.jpg",
+    "derivedFiles": {
+      "maps/titan-iss-ir.jpg": "b34a73fcd7dffe24a69f61eed9b92dc9b7a12e863499437c41120037dc72c66e",
+      "maps/titan-clouds.jpg": "658fa6aaddcc1a81cc775ed50b724e961af6e9141157ab36047fe26cff13afc8"
+    },
+    "processing": "Reescalado de 5760×2880 a 4096×2048. Sin fabricar alturas a partir del brillo. Desplazamiento circular de 180° para centrar 0° E, sin reflejar: registro con la cartografía Cassini anterior (correlación de albedo 0,721 frente a −0,021 sin desplazar).",
+    "projectionSource": "https://docs.planetary-coverage.org/stable/maps/index.html"
+  },
+  "m607": {
+    "id": "m607",
+    "texture": "maps/hyperion.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/hyperion.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: 2024, 2026 ItzImcool\n\nSPDX-License-Identifier: CC-BY-4.0\n",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/hyperion.jpg": "22f0308048484105a9a548c339355390483ddf3725af04aaa4c5e6eb3a2125cb"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m608": {
+    "id": "m608",
+    "texture": "maps/iapetus.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/iapetus.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/iapetus.jpg": "c81006521f3848bc5da1e4f8a08ede116f2a5d414d28305250a63942d4b6aadb"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m609": {
+    "id": "m609",
+    "texture": "maps/phoebe.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/phoebe.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/phoebe.jpg": "7d8a101a124eb0a4eeb314dcee26f2bd90fead231f7e9f27a14fbab76695bc62"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m610": {
+    "id": "m610",
+    "texture": "maps/janus.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/lores/janus.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      512,
+      256
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/janus.jpg": "b1e74328edd1d2c3f15db48b0cdf7fe4d214ae6299c79ddea81dc0e5de6c8b7d"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m611": {
+    "id": "m611",
+    "texture": "maps/epimetheus.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/lores/epimetheus.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      1024,
+      512
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/epimetheus.jpg": "4b8ac58ef802a0d05d5adfe059fd81807d92214987fe25350d5cf93eadbe1313"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m616": {
+    "id": "m616",
+    "texture": "maps/prometheus.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/lores/prometheus.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      512,
+      256
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/prometheus.jpg": "d9dd9fefe61f3b8b93a236f18211cf793da8a8fa537fff6a2b3fbdcdf4096283"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m701": {
+    "id": "m701",
+    "texture": "maps/ariel.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/ariel.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: 2024-2026 ItzImcool\nSPDX-FileCopyrightText: 2020 Paul Schenk\nSPDX-FileCopyrightText: NASA / JPL / Ted Stryk\n\nSPDX-License-Identifier: CC-BY-SA-4.0\n",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/ariel.jpg": "734771ed7ad9237c8df049f9a48f2ad23dc2d26b316a12f02c51c68a710679b8"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m702": {
+    "id": "m702",
+    "texture": "maps/umbriel.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/umbriel.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: 2025-2026 ItzImcool\nSPDX-FileCopyrightText: 2020 Paul Schenk\nSPDX-FileCopyrightText: 2006 Phil Stooke\nSPDX-FileCopyrightText: NASA / JPL / Ted Stryk\n\nSPDX-License-Identifier: CC-BY-SA-4.0\n",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/umbriel.jpg": "43568f43027d69cf761dcd7edc70398ed6d4fffed53c821ecefced5b138a0d16"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m703": {
+    "id": "m703",
+    "texture": "maps/titania.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/titania.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: 2025-2026 ItzImcool\nSPDX-FileCopyrightText: 2020 Paul Schenk\nSPDX-FileCopyrightText: NASA / JPL / Ted Stryk\n\nSPDX-License-Identifier: CC-BY-SA-4.0\n",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/titania.jpg": "3a29f7f85fbe51cd0caf880615dfe61cde140bdf98a92724660d9ba47d64b973"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m704": {
+    "id": "m704",
+    "texture": "maps/oberon.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/oberon.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: 2025-2026 ItzImcool\nSPDX-FileCopyrightText: 2020 Paul Schenk\nSPDX-FileCopyrightText: NASA / JPL / Ted Stryk\n\nSPDX-License-Identifier: CC-BY-SA-4.0\n",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/oberon.jpg": "d42ef67882b5fabd5e96d0d2683bba5ba6424481da23094eddfdbd9d676aab32"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m705": {
+    "id": "m705",
+    "texture": "maps/miranda.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/miranda.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: 2025-2026 ItzImcool\nSPDX-FileCopyrightText: 2020 Paul Schenk\nSPDX-FileCopyrightText: NASA / JPL / Ted Stryk\n\nSPDX-License-Identifier: CC-BY-SA-4.0\n",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/miranda.jpg": "2eccfa3cab67b85f189290366c0a8810a0d7cdb8bbe106e6195d00ecb4e0091a"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m715": {
+    "id": "m715",
+    "texture": "maps/puck.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/puck.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: 2018 Askaniy Anpilogov\nSPDX-FileCopyrightText: 2004 Evan Davis\n\nSPDX-License-Identifier: CC-BY-3.0\n",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/puck.jpg": "db186ee911139b7e8fb151498e634aba4ca131296647ea5d6f401bc453a464ee"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m801": {
+    "id": "m801",
+    "texture": "maps/triton.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/triton.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: 2018 Askaniy Anpilogov\nSPDX-FileCopyrightText: NASA/JPL-Caltech/ASI/USGS\n\nSPDX-License-Identifier: CC-BY-3.0\n",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/triton.jpg": "d07497f732e5d0d9d213c0a0e2097e3f38426bf8d6cc6b7c5a60ece77daf8bbf"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m808": {
+    "id": "m808",
+    "texture": "maps/proteus.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/lores/proteus.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      1024,
+      512
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/proteus.jpg": "67a7e9cb6894a4df2e2a5a789092cb1ce09e7cefcdfb5bd78948b8bc93777641"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m807": {
+    "id": "m807",
+    "texture": "maps/larissa.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/lores/larissa.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      1024,
+      512
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/larissa.jpg": "53dcf45b07f7450ac65ac59fdcd582ab41354851a8c257ca0a185a47c62282b4"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "pluto": {
+    "id": "pluto",
+    "texture": "maps/pluto.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/pluto.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: 2018 Askaniy Anpilogov\n\nSPDX-License-Identifier: CC-BY-NC-SA-3.0\n",
+    "note": "Mosaico basado en New Horizons/NASA y USGS; resolución y cobertura desiguales.",
+    "resolution": [
+      4096,
+      2048
+    ],
+    "centerLongitude": 0,
+    "normal": "maps/pluto-normal.png",
+    "relief": "Normales derivadas de DEM USGS; sombreado, no desplazamiento geométrico global.",
+    "derivedFiles": {
+      "maps/pluto.jpg": "291cefad904ee3ea139a23d8feff678ee65513643bcb422903bdcef1ad10d273",
+      "maps/pluto-normal.png": "4c5f71ad1b6358aa2d6011615e9206032ce0cef544c54407c5d805bbf1ed8772"
+    },
+    "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/pluto-normal.png",
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m901": {
+    "id": "m901",
+    "texture": "maps/charon.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/charon.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: 2018 Askaniy Anpilogov\n\nSPDX-License-Identifier: CC-BY-NC-SA-3.0\n",
+    "note": "Mosaico New Horizons/USGS; áreas no observadas completadas con cartografía de menor resolución.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "normal": "maps/charon-normal.png",
+    "relief": "Normales derivadas de DEM USGS; sombreado, no desplazamiento geométrico global.",
+    "derivedFiles": {
+      "maps/charon.jpg": "2f8c0c20a30acfb84ca2bcbaff0d40341f2a19fd7b4fa4efd7b42970f9a70524",
+      "maps/charon-normal.png": "27fac51aa35f7ab0f67c04e8d665f812df74bc4498e0354adb4bcee11fbcb4bf"
+    },
+    "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/charon-normal.png",
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m902": {
+    "id": "m902",
+    "texture": "maps/nix.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/nix.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: 2022 Askaniy Anpilogov\n\nSPDX-License-Identifier: CC-BY-3.0\n",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/nix.jpg": "bfedf7619627b8899333ba51e22348abcd7e9722b16ee9da56d6986c960bd2dd"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "m903": {
+    "id": "m903",
+    "texture": "maps/hydra.jpg",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/lores/hydra.jpg",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "SPDX-FileCopyrightText: 2022 Askaniy Anpilogov\n\nSPDX-License-Identifier: CC-BY-3.0\n",
+    "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+    "resolution": [
+      1024,
+      512
+    ],
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "maps/hydra.jpg": "341a4be07bfeef4a10977202e4f23718a595756da0d54bc485827a434a1f2256"
+    },
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "earth": {
+    "id": "earth",
+    "texture": "earth.jpg",
+    "normal": "maps/earth-normal.png",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/earth-normal.png",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Solar System Scope/INOVE CC BY 4.0 (color); NASA/USGS y FarGetaNik/Celestia (normales).",
+    "note": "Mapa cromático Solar System Scope; color y detalles procesados para visualización.",
+    "relief": "Normales de NASA Blue Marble/BMNG procesadas por FarGetaNik; sombreado sin desplazamiento geométrico global.",
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "earth.jpg": "767ee1dc6eb3802699bfccf6f264880f8acd0b80de3191cd24984fe279b07b7c",
+      "maps/earth-normal.png": "c46e467cf67faefac7049bb39ff22c698c67b381ac202c10fa4caaa518b06828"
+    },
+    "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/earth-normal.png",
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "mercury": {
+    "id": "mercury",
+    "texture": "mercury.jpg",
+    "normal": "maps/mercury-normal.png",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mercury-normal.png",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Solar System Scope/INOVE CC BY 4.0 (color); NASA/USGS y FarGetaNik/Celestia (normales).",
+    "note": "Mapa cromático Solar System Scope; color y detalles procesados para visualización.",
+    "relief": "Normales de DEM USGS procesadas por FarGetaNik; sombreado sin desplazamiento geométrico global.",
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "mercury.jpg": "5a5c80607f643496bac9a631e71957def35ed788895f18b678ac849c2b38e48a",
+      "maps/mercury-normal.png": "408d1c68cefb04dd50cb3b5f6aff2ded3a8484175038d694fc0bb34f428d6e38"
+    },
+    "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mercury-normal.png",
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "venus": {
+    "id": "venus",
+    "texture": "venus.jpg",
+    "normal": "maps/venus-normal.png",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/venus-normal.png",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Solar System Scope/INOVE CC BY 4.0 (color); NASA/USGS y FarGetaNik/Celestia (normales).",
+    "note": "Mapa cromático Solar System Scope; color y detalles procesados para visualización.",
+    "relief": "Normales de DEM USGS procesadas por FarGetaNik; sombreado sin desplazamiento geométrico global.",
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "venus.jpg": "225012ad4911730605c4e189ca2a3bf674fce50cc48aab4102b936b47d6991ac",
+      "maps/venus-normal.png": "5a5d4356b0eeb71154da611c98e4193858b21f1f504b0e2113f0d992821cad27"
+    },
+    "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/venus-normal.png",
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  },
+  "mars": {
+    "id": "mars",
+    "texture": "mars.jpg",
+    "normal": "maps/mars-normal.png",
+    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mars-normal.png",
+    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+    "credit": "Solar System Scope/INOVE CC BY 4.0 (color); NASA/USGS y FarGetaNik/Celestia (normales).",
+    "note": "Mapa cromático Solar System Scope; color y detalles procesados para visualización.",
+    "relief": "Normales de DEM USGS procesadas por FarGetaNik; sombreado sin desplazamiento geométrico global.",
+    "centerLongitude": 0,
+    "derivedFiles": {
+      "mars.jpg": "2d187f3e77a98eaa8cea5f4cc722f633c122ef170b9e94ace6b5fb6cbc3f8e01",
+      "maps/mars-normal.png": "7865e8c65e421116e322fa099cd38b431cd7863cbc277675768f510f850b8e43"
+    },
+    "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mars-normal.png",
+    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+  }
+};

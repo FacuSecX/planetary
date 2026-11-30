@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#080a10" />
+    <title>Planetario Solar | FacuSecX</title>
+    <meta
+      name="description"
+      content="Explorá planetas y lunas en 3D con un reloj simulado compartido, fotografías históricas y datos NASA/JPL."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="vendor/three.min.js"></script>
+    <script defer src="vendor/astronomy.min.js"></script>
+    <script defer src="data.js"></script>
+    <script defer src="planet-reference.js"></script>
+    <script defer src="Catalog.js"></script>
+    <script defer src="body-facts.js"></script>
+    <script defer src="Photos.js"></script>
+    <script defer src="science.js"></script>
+    <script defer src="surfaces.js"></script>
+    <script defer src="lunar-detail.js"></script>
+    <script defer src="rendering.js"></script>
+    <script defer src="physics.js"></script>
+    <script defer src="navigation.js"></script>
+    <script defer src="compatible-renderer.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"
+        ><span class="brand-icon">◎</span
+        ><span
+          >Facu<span class="accent">SecX</span
+          ><small>PLANETARIO SOLAR</small></span
+        ></a
+      >
+      <div>
+        <a href="https://facusecx.github.io/" target="_blank" rel="noopener"
+          >Portafolio</a
+        ><button id="help">Cómo navegar</button>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">UN VIAJE POR NUESTRO VECINDARIO CÓSMICO</p>
+          <h1>Explorá el <span>Sistema Solar.</span></h1>
+          <p>Elegí un destino. Mové la cámara. Viajá en el tiempo.</p>
+        </div>
+        <p id="catalog-count" class="catalog-count">Preparando catálogo…</p>
+      </section>
+      <div class="toolbar">
+        <form id="search-form" role="search" autocomplete="off">
+          <label class="sr-only" for="search">Buscar planeta o luna</label
+          ><span aria-hidden="true">⌕</span
+          ><input
+            id="search"
+            type="search"
+            placeholder="Buscá un planeta o una luna…"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="suggestions"
+          /><button class="primary">Buscar</button>
+          <div id="suggestions" role="listbox" hidden></div>
+        </form>
+        <div class="view-buttons">
+          <button id="overview" class="active">Sistema solar</button
+          ><button id="moon-system">Sistema de lunas</button>
+        </div>
+      </div>
+      <div class="workspace">
+        <section class="scene-card" id="scene-card">
+          <div class="scene-top">
+            <span id="view-label">VISTA GENERAL</span
+            ><span id="scale-label">DISTANCIAS REALES</span
+            ><button
+              id="fullscreen"
+              aria-label="Pantalla completa"
+              title="Pantalla completa"
+            >
+              ⛶
+            </button>
+          </div>
+          <div id="viewport">
+            <canvas id="solar-flare" aria-hidden="true"></canvas>
+            <div id="labels"></div>
+            <div id="pins"></div>
+            <div id="boot">
+              <div class="loader"></div>
+              <strong>Preparando el viaje</strong>
+              <p id="boot-message">Cargando el explorador 3D…</p>
+            </div>
+            <div id="touch-flight" hidden>
+              <div
+                id="flight-stick"
+                role="slider"
+                tabindex="0"
+                aria-label="Desplazar cámara: arrastrar hacia adelante, atrás o a los lados"
+                aria-valuemin="-1"
+                aria-valuemax="1"
+                aria-valuenow="0"
+              >
+                <span></span>
+              </div>
+              <div class="touch-height">
+                <button data-fly="up" aria-label="Ascender">↥</button
+                ><button data-fly="down" aria-label="Descender">↧</button>
+              </div>
+            </div>
+            <div id="scene-error" role="alert" hidden></div>
+          </div>
+          <div class="flight-bar">
+            <button id="free-camera" aria-pressed="false">Volar libre</button
+            ><span id="camera-distance"></span>
+            <div id="flight-controls" hidden>
+              <label
+                >Vuelo
+                <select id="flight-speed" aria-label="Velocidad de vuelo">
+                  <option value="0.3">Lento</option>
+                  <option value="1" selected>Normal</option>
+                  <option value="3">Rápido</option>
+                </select></label
+              >
+              <button data-fly="left" aria-label="Volar a la izquierda">
+                ←</button
+              ><button data-fly="forward" aria-label="Volar hacia adelante">
+                ↑</button
+              ><button data-fly="back" aria-label="Volar hacia atrás">↓</button
+              ><button data-fly="right" aria-label="Volar a la derecha">
+                →</button
+              ><button data-fly="up" aria-label="Ascender">↥</button
+              ><button data-fly="down" aria-label="Descender">↧</button>
+            </div>
+          </div>
+          <div class="scene-bottom">
+            <small id="gesture-hint"
+              >Arrastrá para orbitar · rueda para acercarte</small
+            >
+            <div>
+              <button id="zoom-out" aria-label="Alejar cámara">−</button
+              ><button id="zoom-in" aria-label="Acercar cámara">+</button
+              ><button id="reset-camera" aria-label="Restablecer cámara">
+                ◎
+              </button>
+            </div>
+          </div>
+          <div class="layers">
+            <label><input id="orbits" type="checkbox" checked />Órbitas</label
+            ><label
+              ><input id="moon-orbits" type="checkbox" checked />Lunas</label
+            ><label><input id="all-moons" type="checkbox" />Lunas menores</label
+            ><label><input id="names" type="checkbox" checked />Nombres</label
+            ><label
+              ><input
+                id="atmospheres"
+                type="checkbox"
+                checked
+              />Atmósferas</label
+            ><label
+              ><input id="flare" type="checkbox" checked />Destello solar</label
+            ><label
+              ><input id="photos" type="checkbox" />Fotografías reales</label
+            ><label
+              ><input id="regions" type="checkbox" />Marcar regiones</label
+            >
+          </div>
+          <div class="flare-settings">
+            <label for="flare-gain">Intensidad del destello</label
+            ><input
+              id="flare-gain"
+              type="range"
+              min="0"
+              max="2"
+              step="0.1"
+              value="1"
+            /><output id="flare-gain-value" for="flare-gain">100 %</output>
+          </div>
+          <div id="lunar-controls" class="lunar-controls" hidden>
+            <label for="lunar-quality">Detalle lunar</label
+            ><select id="lunar-quality">
+              <option value="auto">Automático</option>
+              <option value="high">Alto · 8K</option>
+              <option value="full">Máximo · 16K</option></select
+            ><span id="lunar-status" role="status"></span>
+          </div>
+          <div id="region-filters" class="region-filters" hidden>
+            <span>Regiones</span
+            ><label
+              ><input
+                type="checkbox"
+                data-region="crater"
+                checked
+              />Cráteres</label
+            ><label
+              ><input
+                type="checkbox"
+                data-region="mountain"
+                checked
+              />Montañas</label
+            ><label
+              ><input
+                type="checkbox"
+                data-region="valley"
+                checked
+              />Valles</label
+            ><label><input type="checkbox" data-region="plain" />Llanuras</label
+            ><label><input type="checkbox" data-region="other" />Otras</label
+            ><small id="region-status" role="status"></small>
+          </div>
+          <div id="scene-time-slot"></div>
+          <div id="focus-settings" hidden></div>
+          <div id="focus-dock" hidden>
+            <div id="focus-search" hidden></div>
+            <div id="focus-clock"></div>
+            <button
+              id="focus-search-toggle"
+              aria-label="Buscar destino"
+              aria-expanded="false"
+              aria-controls="focus-search"
+              hidden
+            >
+              ⌕<span>Buscar</span>
+            </button>
+            <button id="focus-flight" aria-pressed="false">Volar</button>
+            <button
+              id="focus-zoom-out"
+              aria-label="Alejar en pantalla completa"
+            >
+              −
+            </button>
+            <button
+              id="focus-zoom-in"
+              aria-label="Acercar en pantalla completa"
+            >
+              +
+            </button>
+            <button
+              id="focus-options"
+              aria-expanded="false"
+              aria-controls="focus-settings"
+            >
+              Ajustes
+            </button>
+          </div>
+          <details class="photo-archive">
+            <summary>Fotos y misiones <span id="photo-count"></span></summary>
+            <p id="photo-empty" class="note"></p>
+            <div id="photo-gallery"></div>
+            <a id="photo-archive-source" target="_blank" rel="noopener"
+              >Explorar archivo oficial de imágenes</a
+            >
+          </details>
+        </section>
+        <aside class="info-card">
+          <div class="info-title">
+            <span id="body-type" class="eyebrow">ESTRELLA</span
+            ><span id="body-swatch"></span>
+          </div>
+          <h2 id="body-name">Sol</h2>
+          <p id="body-description"></p>
+          <div id="body-badges" class="badges"></div>
+          <dl class="facts">
+            <div>
+              <dt>Radio medio</dt>
+              <dd id="fact-radius"></dd>
+            </div>
+            <div>
+              <dt>Rotación sideral</dt>
+              <dd id="fact-rotation"></dd>
+            </div>
+            <div>
+              <dt>Período orbital</dt>
+              <dd id="fact-period"></dd>
+            </div>
+            <div>
+              <dt>Día solar medio</dt>
+              <dd id="fact-solar-day"></dd>
+            </div>
+            <div>
+              <dt>Temperatura</dt>
+              <dd id="fact-temperature"></dd>
+            </div>
+            <div class="full">
+              <dt>Presión</dt>
+              <dd id="fact-pressure"></dd>
+            </div>
+          </dl>
+          <details>
+            <summary>Datos físicos y orbitales</summary>
+            <dl id="extended-facts" class="facts"></dl>
+            <p id="data-notes" class="note"></p>
+            <div id="fact-sources" class="fact-sources"></div>
+          </details>
+          <details open>
+            <summary>Condiciones para la vida</summary>
+            <strong id="life-status"></strong>
+            <p id="life-description"></p>
+            <a id="life-source" target="_blank" rel="noopener"
+              >Evidencia y contexto científico</a
+            >
+          </details>
+          <details open>
+            <summary>Composición y atmósfera</summary>
+            <p id="fact-composition"></p>
+            <p id="fact-atmosphere"></p>
+            <div id="atmosphere-visible">
+              <span class="spectrum-swatch"></span
+              ><small id="atmosphere-spectrum"></small>
+            </div>
+          </details>
+          <details>
+            <summary>Lunas de este sistema</summary>
+            <div id="moon-list"></div>
+          </details>
+          <details>
+            <summary>Superficie y relieve</summary>
+            <p id="surface-note"></p>
+            <a id="surface-source" target="_blank" rel="noopener"
+              >Fuente del mapa</a
+            >
+          </details>
+          <a id="body-source" target="_blank" rel="noopener"
+            >Consultar fuente científica</a
+          >
+          <p id="model-note" class="note"></p>
+        </aside>
+      </div>
+      <section class="time-card">
+        <div class="time-readout">
+          <span class="eyebrow">TIEMPO SIMULADO · UTC</span
+          ><time id="sim-date"></time><small id="elapsed"></small>
+        </div>
+        <div class="time-controls">
+          <button id="reverse" aria-label="Invertir dirección del tiempo">
+            ±</button
+          ><button id="pause" class="primary">Pausar</button
+          ><label
+            >Velocidad<select id="speed">
+              <option value="1">Tiempo real</option>
+              <option value="60">1 minuto/s</option>
+              <option value="3600" selected>1 hora/s</option>
+              <option value="86400">1 día/s</option>
+              <option value="604800">1 semana/s</option>
+              <option value="2592000">30 días/s</option>
+              <option value="31557600">1 año/s</option>
+            </select></label
+          ><button id="now">Ahora</button>
+        </div>
+        <details id="advanced-time" open>
+          <summary>Fecha y escala</summary>
+          <div class="date-controls">
+            <label for="date-input">Fecha UTC</label
+            ><input
+              id="date-input"
+              type="datetime-local"
+              min="1800-01-01T00:00"
+              max="2050-12-31T23:59"
+            /><button id="set-date">Aplicar</button
+            ><label class="scale-control"
+              >Escala<select id="scale">
+                <option value="real" selected>
+                  Distancias y tamaños reales
+                </option>
+                <option value="adapted">
+                  Para navegar · distancias reducidas
+                </option>
+              </select></label
+            >
+          </div>
+        </details>
+      </section>
+      <section class="destinations">
+        <p class="eyebrow">TU PRÓXIMO DESTINO</p>
+        <div id="destinations"></div>
+      </section>
+      <details class="method">
+        <summary>Cómo funciona · precisión, fuentes y créditos</summary>
+        <p>
+          Todos los cuerpos usan un reloj común. Planetas, Luna y lunas
+          galileanas se calculan con Astronomy Engine. Las otras órbitas usan
+          elementos medios JPL congelados en su época: son aproximaciones sin
+          perturbaciones ni precesión completa. Intervalo de navegación de esta
+          versión: 1800–2050.
+        </p>
+        <p>
+          Distancias y tamaños reales se activan al abrir. «Para navegar» reduce
+          separaciones y agranda cuerpos. La luz reflejada varía según distancia
+          al Sol, distancia a la cámara y fase, con exposición visual para
+          pantalla; no es fotometría calibrada. El destello es un efecto óptico
+          de cámara. Las lunas sin elementos suficientes tienen ficha, pero no
+          una posición inventada. Las superficies sin mapa están identificadas
+          como ilustrativas.
+        </p>
+        <p>
+          Los mapas planetarios Solar System Scope/INOVE (CC BY 4.0) usan
+          imágenes NASA con ajustes de color y relleno de algunos huecos. Los
+          mapas de lunas y Plutón proceden de mosaicos observacionales
+          distribuidos por Celestia, con fuentes NASA/JPL/USGS y créditos
+          individuales. La Luna incorpora altimetría LOLA para el relieve
+          geométrico. Los demás mapas de normales usan DEM o modelos de forma
+          donde existen datos; cada ficha distingue el mapa de superficie del
+          relieve instalado.
+        </p>
+        <p>
+          El archivo reúne fotografías de misiones orbitales, sobrevuelos y
+          superficie. Los iconos distinguen rover/sonda de superficie y nave
+          orbital. Las ubicaciones aproximadas se identifican en cada ficha; los
+          iconos orbitales sin vector documentado son referencias visuales, no
+          una reconstrucción de la trayectoria. Las coordenadas del terreno
+          fotografiado no se presentan como posición de la nave. Las fechas
+          históricas permanecen fijas al mover el reloj.
+        </p>
+        <p>
+          Regiones IAU/USGS de cuerpos con nomenclatura instalada, filtrables
+          por categoría, con coordenadas planetocéntricas y longitud este de
+          IAU/USGS. Se limita el número de nombres visibles para mantener la
+          legibilidad.
+        </p>
+        <p>
+          <a
+            href="https://ssd.jpl.nasa.gov/sats/elem/"
+            target="_blank"
+            rel="noopener"
+            >Elementos JPL</a
+          >
+          ·
+          <a
+            href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+            target="_blank"
+            rel="noopener"
+            >NASA NSSDC</a
+          >
+          ·
+          <a
+            href="https://github.com/cosinekitty/astronomy"
+            target="_blank"
+            rel="noopener"
+            >Astronomy Engine · MIT</a
+          >
+          ·
+          <a href="https://threejs.org/" target="_blank" rel="noopener"
+            >Three.js · MIT</a
+          >
+          ·
+          <a
+            href="https://www.solarsystemscope.com/textures/"
+            target="_blank"
+            rel="noopener"
+            >Texturas · CC BY 4.0</a
+          >
+          ·
+          <a
+            href="https://svs.gsfc.nasa.gov/4720/"
+            target="_blank"
+            rel="noopener"
+            >NASA/LRO</a
+          >
+          ·
+          <a
+            href="https://planetarynames.wr.usgs.gov/"
+            target="_blank"
+            rel="noopener"
+            >IAU/USGS</a
+          >
+        </p>
+      </details>
+      <footer>
+        <span>FacuSecX · Planetario Solar</span
+        ><a href="https://facusecx.github.io/">Portafolio</a>
+      </footer>
+    </main>
+    <dialog id="help-dialog">
+      <button data-close class="close" aria-label="Cerrar">×</button>
+      <p class="eyebrow">EL ESPACIO, A TU RITMO</p>
+      <h2>La cámara es tu punto de vista.</h2>
+      <p>
+        PC: arrastrá para orbitar y usá la rueda para acercarte. Celular: un
+        dedo mueve la cámara; dos dedos controlan el zoom.
+      </p>
+      <p>
+        Tocá un planeta o elegí un destino en el buscador. Podés girar por
+        encima y por debajo del cuerpo. El movimiento de cámara es independiente
+        de su rotación. «Volar libre» permite desplazarte con W/A/S/D y R/F, o
+        manteniendo las flechas. En celular, el mando de la esquina izquierda
+        permite avanzar, retroceder y moverse de lado; los botones de la derecha
+        cambian la altura. El resto de la pantalla permite mirar con un dedo y
+        avanzar o retroceder con la pinza. «Centrar» vuelve al cuerpo
+        seleccionado.
+      </p>
+      <p>
+        Pausar detiene el tiempo de todos los cuerpos; la cámara sigue
+        disponible. Las velocidades y fechas usan UTC para evitar ambigüedades.
+      </p>
+      <p>
+        En pantalla completa, el buscador queda en la barra inferior; en celular
+        tocá ⌕ para desplegarlo. Se cierra al elegir un destino. La intensidad
+        del destello se ajusta en las capas o en «Ajustes» al usar pantalla
+        completa.
+      </p>
+      <p>
+        En tamaños y distancias reales, los planetas se ven muy pequeños desde
+        la vista general: es el comportamiento esperado.
+      </p>
+    </dialog>
+    <dialog id="photo-dialog">
+      <button data-close class="close" aria-label="Cerrar fotografía">×</button>
+      <p id="photo-kind" class="eyebrow"></p>
+      <h2 id="photo-title"></h2>
+      <img id="photo-image" alt="" />
+      <p id="photo-caption"></p>
+      <p id="photo-accuracy" class="note"></p>
+      <div class="photo-actions">
+        <a id="photo-source" target="_blank" rel="noopener">Fuente original</a
+        ><button id="photo-time">Ver escena en su fecha</button>
+      </div>
+    </dialog>
+    <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+  </body>
+</html>

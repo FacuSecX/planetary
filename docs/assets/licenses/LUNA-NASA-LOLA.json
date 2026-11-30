@@ -1,0 +1,124 @@
+{
+  "credits": {
+    "color": {
+      "sourcePage": "https://svs.gsfc.nasa.gov/4720/",
+      "downloadUrl": "http://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_16k.tif",
+      "canonicalHttpsUrl": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_16k.tif",
+      "release": "2019-09-06",
+      "variant": "2019 24-bit RGB; original map 27360x13680, official derivative16384x8192",
+      "credit": "NASA Scientific Visualization Studio / Ernie Wright; NASA/GSFC/Arizona State University, LRO LROC WAC and LOLA",
+      "centerLongitude": 0,
+      "projection": "Equirectangular, north-up",
+      "mappingNotes": "643nm red,566nm green,415nm blue; exposure and white balance adjusted by NASA for approximate visual appearance. Color coverage70N–70S, poles filled with lower-resolution LOLA laser albedo. Tiny high-latitude data gaps inpainted by NASA. Optimized for visualization, not unmodified quantitative reflectance."
+    },
+    "dem": {
+      "sourcePage": "https://pds-geosciences.wustl.edu/missions/lro/lola.htm",
+      "product": "LDEM_64 V3.1",
+      "credit": "NASA/GSFC Lunar Orbiter Laser Altimeter team / David E. Smith",
+      "referenceFrame": "DE421 Mean Earth/Polar Axis",
+      "sampling": "Pixel registered,64pixels/degree,473.802m/pixelatEquator",
+      "qualityNotes": "2019 released grid uses observations through2016-11-29. Some cell values interpolate the sparsealtimetertracks;45deg latitude band seams mayoccur. Thisisobservational shape data,not photometric brightness. Geometry needs physical units; normalsevaluategradienton sphericalmetric."
+    },
+    "license": {
+      "source": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "summary": "NASA media and 3D texture/polygon data generally are not subject to US copyright; informational or educational website use is allowed subject to NASA guidelines, source attribution, no implied endorsement, and exceptions for marked third-party content. Do not imply NASA endorsement or treat NASA insignia as a free logo license."
+    }
+  },
+  "assets": {
+    "height-4ppd.i16": {
+      "width": 1440,
+      "height": 720,
+      "encoding": "int16-le",
+      "scaleKm": 0.0005,
+      "compression": null,
+      "bytes": 2073600,
+      "minKm": -8.6735,
+      "maxKm": 10.478,
+      "source": "LDEM64",
+      "centerLongitude": 0,
+      "referenceRadiusKm": 1737.4,
+      "sha256": "bad31310032564cd9022ec115d572fddb47c94207f87d9ec16d9361d9f979f84"
+    },
+    "height-8ppd.i16.gz": {
+      "width": 2880,
+      "height": 1440,
+      "encoding": "int16-le",
+      "scaleKm": 0.0005,
+      "compression": "gzip",
+      "bytes": 6348055,
+      "minKm": -8.8035,
+      "maxKm": 10.63,
+      "source": "LDEM64",
+      "centerLongitude": 0,
+      "referenceRadiusKm": 1737.4,
+      "sha256": "4f2831afbd59088c7f84ee2b50aed7b090027ce19bdce5ce377ea2e04d4b52ed",
+      "predictor": "row-delta-int16"
+    },
+    "height-16ppd.i16.gz": {
+      "width": 5760,
+      "height": 2880,
+      "encoding": "int16-le",
+      "scaleKm": 0.0005,
+      "compression": "gzip",
+      "bytes": 23862899,
+      "minKm": -9.0535,
+      "maxKm": 10.711,
+      "source": "LDEM64",
+      "centerLongitude": 0,
+      "referenceRadiusKm": 1737.4,
+      "sha256": "30b1e0b57eaa31cf32cec21a8ef7218896d19ea95af08b45ac0b95f307356c19",
+      "predictor": "row-delta-int16"
+    },
+    "color-16384.jpg": {
+      "bytes": 36819216,
+      "sha256": "27b311cdeb2bc1e0eb802d13bf16e5d6c5fd3df962d6d7f0da3173301bbaca66"
+    },
+    "color-8192.jpg": {
+      "bytes": 9585099,
+      "sha256": "f3e9ea3fc20a7260d5c41897205645806c70bdeedd97fabc257d74a185a0d9a8"
+    },
+    "color-4096.jpg": {
+      "bytes": 2540559,
+      "sha256": "dbcd1c75980af756dce55589c3cce50d84258e037ec370bab70e481c30dfa72f"
+    },
+    "color-2048.jpg": {
+      "bytes": 665617,
+      "sha256": "25df753315b169a6c9baaa20ab2872dfa329b3c28f83beff486063f3cf1fb0e1"
+    },
+    "normal-object-2048.webp": {
+      "width": 2048,
+      "height": 1024,
+      "bytes": 2419362,
+      "normalSpace": "object",
+      "input": "NASA LOLA LDEM64",
+      "heightScaleKm": 0.0005,
+      "exaggeration": 1,
+      "centerLongitude": 0,
+      "sha256": "5c9aa03e0b786dfc8b7c2f021500eaf5549a169aa30e5123b75fa2991421858a"
+    },
+    "normal-object-4096.webp": {
+      "width": 4096,
+      "height": 2048,
+      "bytes": 9873520,
+      "normalSpace": "object",
+      "input": "NASA LOLA LDEM64",
+      "heightScaleKm": 0.0005,
+      "exaggeration": 1,
+      "centerLongitude": 0,
+      "sha256": "d9b4a8eeed7a84b745b4a728b86ce4624b0bd42e327fec45f85fc3485fd5892b"
+    },
+    "normal-object-8192.webp": {
+      "width": 8192,
+      "height": 4096,
+      "bytes": 38599322,
+      "normalSpace": "object",
+      "input": "NASA LOLA LDEM64",
+      "heightScaleKm": 0.0005,
+      "exaggeration": 1,
+      "centerLongitude": 0,
+      "sha256": "194b302cc458489a40504d58f2aa04cfe98e24e3fbcc808216d5458808cc7438"
+    }
+  },
+  "originalColorSHA256": "dbff4356479764d89f9fd7722140043eddbc2cafbad4dec5950858e2df77ac54",
+  "originalDEMSHA256": "1c4958699d4cffd7e777d51421b6044bba300aa0bef286a544309efb082cdbd6"
+}

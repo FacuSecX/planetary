@@ -1,0 +1,65 @@
+[
+  {
+    "id": "mercury",
+    "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+    "periodDays": 87.969,
+    "rotationHours": 1407.6,
+    "solarDayHours": 4222.6
+  },
+  {
+    "id": "venus",
+    "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+    "periodDays": 224.701,
+    "rotationHours": -5832.6,
+    "solarDayHours": 2802.0
+  },
+  {
+    "id": "earth",
+    "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+    "periodDays": 365.256,
+    "rotationHours": 23.9345,
+    "solarDayHours": 24.0
+  },
+  {
+    "id": "mars",
+    "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+    "periodDays": 686.98,
+    "rotationHours": 24.6229,
+    "solarDayHours": 24.6597
+  },
+  {
+    "id": "jupiter",
+    "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+    "periodDays": 4332.589,
+    "rotationHours": 9.925,
+    "solarDayHours": 9.9259
+  },
+  {
+    "id": "saturn",
+    "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+    "periodDays": 10755.699,
+    "rotationHours": 10.656,
+    "solarDayHours": 10.656
+  },
+  {
+    "id": "uranus",
+    "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+    "periodDays": 30685.4,
+    "rotationHours": -17.24,
+    "solarDayHours": 17.24
+  },
+  {
+    "id": "neptune",
+    "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+    "periodDays": 60189.018,
+    "rotationHours": 16.11,
+    "solarDayHours": 16.11
+  },
+  {
+    "id": "pluto",
+    "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html",
+    "periodDays": 90560.0,
+    "rotationHours": -153.2928,
+    "solarDayHours": 153.282
+  }
+]

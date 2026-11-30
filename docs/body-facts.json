@@ -1,0 +1,2518 @@
+{
+  "reviewedAt": "2026-11-30",
+  "bodies": {
+    "m301": {
+      "radius": 1737.4,
+      "gmKm3s2": 4902.8,
+      "densityGcm3": 3.344,
+      "physicalUncertainty": {
+        "radiusKm": 0.1,
+        "gmKm3s2": 0.001,
+        "densityGcm3": 0.001
+      },
+      "physicalReference": {
+        "gm": "DE440",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/moon/facts/",
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/moon/facts/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/moon/facts/"
+        ],
+        "temperature": [
+          "https://science.nasa.gov/moon/facts/"
+        ],
+        "pressure": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        ],
+        "atmosphere": [
+          "https://science.nasa.gov/moon/facts/"
+        ],
+        "atmosphereKind": [
+          "https://science.nasa.gov/moon/facts/"
+        ],
+        "solarDayHours": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        ]
+      },
+      "description": "Mundo rocoso con mares basálticos, tierras altas craterizadas y una corteza cubierta de regolito. Su orientación presenta libración, aunque muestra aproximadamente la misma cara hacia la Tierra.",
+      "composition": "Corteza y manto de silicatos; núcleo pequeño con hierro. Los mares oscuros son llanuras basálticas.",
+      "temperature": "≈ −173 a +127 °C · noche y pleno Sol; las sombras polares permanentes pueden ser más frías.",
+      "pressure": "≈ 3 × 10⁻¹⁵ bar · referencia nocturna de la exosfera; no es una presión meteorológica uniforme.",
+      "atmosphere": "Exosfera extremadamente tenue; incluye helio, neón y argón. No distribuye el calor como la atmósfera terrestre.",
+      "atmosphereKind": "exosphere",
+      "solarDayHours": 708.7,
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m401": {
+      "radius": 11.08,
+      "gmKm3s2": 0.0007087,
+      "densityGcm3": 1.872,
+      "physicalUncertainty": {
+        "radiusKm": 0.04,
+        "gmKm3s2": 6e-07,
+        "densityGcm3": 0.076
+      },
+      "physicalReference": {
+        "gm": "MAR097",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/mars/moons/phobos/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/mars/moons/phobos/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/mars/moons/phobos/"
+        ],
+        "temperature": [
+          "https://science.nasa.gov/mars/moons/phobos/"
+        ],
+        "atmosphere": [
+          "https://science.nasa.gov/mars/moons/phobos/"
+        ],
+        "atmosphereKind": [
+          "https://science.nasa.gov/mars/moons/phobos/"
+        ]
+      },
+      "description": "Luna interior de Marte, irregular y surcada por el gran cráter Stickney y extensos surcos. Su suelo está cubierto por regolito fino.",
+      "composition": "Material oscuro parecido al de asteroides de tipo C; su composición y origen exactos siguen en estudio.",
+      "temperature": "≈ −112 a −4 °C · valores medidos en las caras nocturna e iluminada.",
+      "atmosphere": "No posee una atmósfera apreciable según la ficha NASA.",
+      "atmosphereKind": "none",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "pressure"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m402": {
+      "radius": 6.2,
+      "gmKm3s2": 9.62e-05,
+      "densityGcm3": 1.471,
+      "physicalUncertainty": {
+        "radiusKm": 0.24,
+        "gmKm3s2": 2.8e-06,
+        "densityGcm3": 0.166
+      },
+      "physicalReference": {
+        "gm": "MAR097",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/mars/moons/deimos/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/mars/moons/deimos/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/mars/moons/deimos/"
+        ]
+      },
+      "description": "Luna exterior de Marte, pequeña e irregular. El regolito suaviza el aspecto de muchos de sus cráteres.",
+      "composition": "Material superficial oscuro, semejante al de asteroides de tipo C; clasificación observacional, no una muestra analizada.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "atmosphere"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m501": {
+      "radius": 1821.49,
+      "gmKm3s2": 5959.91547,
+      "densityGcm3": 3.5276,
+      "physicalUncertainty": {
+        "radiusKm": 0.5,
+        "gmKm3s2": 0.00135,
+        "densityGcm3": 0.0029
+      },
+      "physicalReference": {
+        "gm": "JUP365",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/"
+        ],
+        "atmosphere": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/"
+        ],
+        "atmosphereKind": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/"
+        ],
+        "temperature": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/"
+        ]
+      },
+      "description": "Mundo rocoso de intensa actividad volcánica, alimentada por el calentamiento de marea de Júpiter y las resonancias con otras lunas.",
+      "composition": "Silicatos, depósitos de azufre y compuestos azufrados; el interior incluye un núcleo metálico según modelos.",
+      "atmosphere": "Atmósfera muy tenue y variable, dominada por dióxido de azufre.",
+      "atmosphereKind": "tenuous",
+      "temperature": "Muy variable: terreno frío y focos volcánicos calientes; no se asigna una temperatura única a toda la superficie.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "pressure"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres.",
+        "La estructura o composición interior indicada es una interpretación de observaciones, no un muestreo directo."
+      ]
+    },
+    "m502": {
+      "radius": 1560.8,
+      "gmKm3s2": 3202.7121,
+      "densityGcm3": 3.013,
+      "physicalUncertainty": {
+        "radiusKm": 0.3,
+        "gmKm3s2": 0.00181,
+        "densityGcm3": 0.0017
+      },
+      "physicalReference": {
+        "gm": "JUP365",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/",
+        "https://www.jpl.nasa.gov/press-kits/europa-clipper/quick-facts/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/"
+        ],
+        "atmosphere": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/"
+        ],
+        "atmosphereKind": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/"
+        ],
+        "temperature": [
+          "https://www.jpl.nasa.gov/press-kits/europa-clipper/quick-facts/"
+        ]
+      },
+      "description": "Superficie de hielo cruzada por fracturas y bandas. Las mediciones magnéticas y geológicas aportan evidencia de un océano salado bajo la corteza.",
+      "composition": "Capa exterior de hielo de agua, océano interior inferido y un interior rocoso y metálico.",
+      "atmosphere": "Exosfera muy tenue con oxígeno; también se ha detectado vapor de agua.",
+      "atmosphereKind": "exosphere",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "pressure"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres.",
+        "La estructura o composición interior indicada es una interpretación de observaciones, no un muestreo directo."
+      ],
+      "temperature": "≈ −223 a −133 °C · intervalo superficial publicado para Europa Clipper."
+    },
+    "m503": {
+      "radius": 2631.2,
+      "gmKm3s2": 9887.83275,
+      "densityGcm3": 1.9416,
+      "physicalUncertainty": {
+        "radiusKm": 1.7,
+        "gmKm3s2": 0.00247,
+        "densityGcm3": 0.0038
+      },
+      "physicalReference": {
+        "gm": "JUP365",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+        ],
+        "atmosphere": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+        ],
+        "atmosphereKind": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+        ],
+        "temperature": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+        ]
+      },
+      "description": "La mayor luna del sistema solar. Combina terrenos antiguos craterizados con regiones estriadas y posee un campo magnético propio.",
+      "composition": "Núcleo metálico, manto rocoso y capas de hielo y agua; la estructura interna se infiere de mediciones geofísicas.",
+      "atmosphere": "Exosfera tenue con oxígeno; no retiene calor como una atmósfera densa.",
+      "atmosphereKind": "exosphere",
+      "temperature": "≈ −183 a −113 °C · intervalo diurno publicado por NASA (90–160 K).",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "pressure"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m504": {
+      "radius": 2410.3,
+      "gmKm3s2": 7179.2834,
+      "densityGcm3": 1.834,
+      "physicalUncertainty": {
+        "radiusKm": 1.5,
+        "gmKm3s2": 0.00324,
+        "densityGcm3": 0.0034
+      },
+      "physicalReference": {
+        "gm": "JUP365",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/jupiter/jupiter-moons/callisto/facts/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/callisto/facts/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/callisto/facts/"
+        ],
+        "atmosphere": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/callisto/facts/"
+        ],
+        "atmosphereKind": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/callisto/facts/"
+        ]
+      },
+      "description": "Mundo muy craterizado y geológicamente antiguo. Los datos de Galileo permiten la posibilidad de un océano salado profundo, sin confirmarlo mediante acceso directo.",
+      "composition": "Hielo, roca y material metálico; la distribución interior y la existencia de un océano siguen siendo objeto de modelos.",
+      "atmosphere": "Exosfera extremadamente tenue con dióxido de carbono; también se han identificado oxígeno e hidrógeno.",
+      "atmosphereKind": "exosphere",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres.",
+        "La estructura o composición interior indicada es una interpretación de observaciones, no un muestreo directo."
+      ]
+    },
+    "m505": {
+      "radius": 83.5,
+      "gmKm3s2": 0.16456,
+      "densityGcm3": 1.0111,
+      "physicalUncertainty": {
+        "radiusKm": 3.0,
+        "gmKm3s2": 0.00867,
+        "densityGcm3": 0.1213
+      },
+      "physicalReference": {
+        "gm": "JUP365",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/jupiter/jupiter-moons/amalthea/",
+        "https://ntrs.nasa.gov/citations/20050182745"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/amalthea/"
+        ],
+        "composition": [
+          "https://ntrs.nasa.gov/citations/20050182745"
+        ],
+        "rotationBehavior": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/amalthea/"
+        ]
+      },
+      "description": "Pequeña luna rojiza e irregular del interior del sistema de Júpiter, asociada al suministro de polvo a sus anillos.",
+      "composition": "Su baja densidad apunta a un cuerpo muy poroso y posiblemente rico en hielo; no se conoce con precisión la mezcla interna.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "atmosphere"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres.",
+        "La estructura o composición interior indicada es una interpretación de observaciones, no un muestreo directo."
+      ],
+      "rotationBehavior": "NASA describe rotación síncrona: presenta aproximadamente la misma cara a Júpiter.",
+      "lockedEvidence": true
+    },
+    "m514": {
+      "radius": 49.3,
+      "gmKm3s2": 0.03015,
+      "densityGcm3": 0.9,
+      "physicalUncertainty": {
+        "radiusKm": 4.0,
+        "gmKm3s2": 0.0125,
+        "densityGcm3": 0.4327
+      },
+      "physicalReference": {
+        "gm": "JUP365",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/jupiter/jupiter-moons/thebe/",
+        "https://science.nasa.gov/jupiter/jupiter-moons/amalthea/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/thebe/"
+        ],
+        "rotationBehavior": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/amalthea/"
+        ]
+      },
+      "description": "Luna interior irregular, fotografiada por Voyager y Galileo. Se relaciona con el anillo difuso exterior de Júpiter.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "composition",
+        "atmosphere"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ],
+      "rotationBehavior": "NASA describe rotación síncrona: presenta aproximadamente la misma cara a Júpiter.",
+      "lockedEvidence": true
+    },
+    "m515": {
+      "radius": 8.2,
+      "gmKm3s2": 0.00014,
+      "densityGcm3": 0.9018,
+      "physicalUncertainty": {
+        "radiusKm": 4.0,
+        "gmKm3s2": 0.0002,
+        "densityGcm3": 1.8507
+      },
+      "physicalReference": {
+        "gm": "JUP365",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ]
+      },
+      "densityGcm3Quality": "muy incierto: sigma igual o mayor que el valor",
+      "gmKm3s2Quality": "muy incierto: sigma igual o mayor que el valor",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "composition",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m516": {
+      "radius": 21.5,
+      "gmKm3s2": 0.0025,
+      "densityGcm3": 0.9002,
+      "physicalUncertainty": {
+        "radiusKm": 4.0,
+        "gmKm3s2": 0.0016,
+        "densityGcm3": 0.7642
+      },
+      "physicalReference": {
+        "gm": "JUP365",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/jupiter/jupiter-moons/metis/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/jupiter/jupiter-moons/metis/"
+        ]
+      },
+      "description": "Una de las lunas más interiores de Júpiter. Su pequeño cuerpo irregular contribuye material al sistema de anillos.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "composition",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m506": {
+      "radius": 85.0,
+      "gmKm3s2": 0.15155,
+      "densityGcm3": 0.8827,
+      "physicalUncertainty": {
+        "radiusKm": 10.0,
+        "gmKm3s2": 0.05763,
+        "densityGcm3": 0.458
+      },
+      "physicalReference": {
+        "gm": "JUP344",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ]
+      },
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "composition",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m601": {
+      "radius": 198.2,
+      "gmKm3s2": 2.50349,
+      "densityGcm3": 1.1501,
+      "physicalUncertainty": {
+        "radiusKm": 0.4,
+        "gmKm3s2": 0.00014,
+        "densityGcm3": 0.007
+      },
+      "physicalReference": {
+        "gm": "SAT441",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/saturn/moons/mimas/",
+        "https://www.usgs.gov/publications/evolution-a-young-ocean-within-mimas"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/saturn/moons/mimas/",
+          "https://www.usgs.gov/publications/evolution-a-young-ocean-within-mimas"
+        ],
+        "composition": [
+          "https://science.nasa.gov/saturn/moons/mimas/"
+        ]
+      },
+      "description": "Luna helada dominada por el cráter Herschel. El análisis del movimiento observado por Cassini respalda un océano interior joven bajo una corteza muy craterizada.",
+      "composition": "Superficie dominada por hielo de agua; el reparto de roca y hielo en el interior depende de modelos.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "atmosphere"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres.",
+        "La estructura o composición interior indicada es una interpretación de observaciones, no un muestreo directo."
+      ]
+    },
+    "m602": {
+      "radius": 252.1,
+      "gmKm3s2": 7.21037,
+      "densityGcm3": 1.6097,
+      "physicalUncertainty": {
+        "radiusKm": 0.2,
+        "gmKm3s2": 9e-05,
+        "densityGcm3": 0.0038
+      },
+      "physicalReference": {
+        "gm": "SAT441",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/saturn/moons/enceladus/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/saturn/moons/enceladus/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/saturn/moons/enceladus/"
+        ],
+        "temperature": [
+          "https://science.nasa.gov/saturn/moons/enceladus/"
+        ],
+        "atmosphere": [
+          "https://science.nasa.gov/saturn/moons/enceladus/"
+        ],
+        "atmosphereKind": [
+          "https://science.nasa.gov/saturn/moons/enceladus/"
+        ]
+      },
+      "description": "Luna helada con océano global bajo la corteza. Sus fracturas polares expulsan vapor y partículas que alimentan el anillo E de Saturno.",
+      "composition": "Corteza de hielo, océano salado y núcleo rocoso; Cassini detectó sales y compuestos orgánicos en los penachos.",
+      "temperature": "≈ −201 °C · referencia superficial; las fracturas activas del polo sur son más cálidas.",
+      "atmosphere": "Envoltura muy tenue y variable asociada a penachos de vapor de agua y partículas de hielo.",
+      "atmosphereKind": "plume",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "pressure"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m603": {
+      "radius": 531.1,
+      "gmKm3s2": 41.21353,
+      "densityGcm3": 0.984,
+      "physicalUncertainty": {
+        "radiusKm": 0.6,
+        "gmKm3s2": 0.00031,
+        "densityGcm3": 0.0033
+      },
+      "physicalReference": {
+        "gm": "SAT441",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/saturn/moons/tethys/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/saturn/moons/tethys/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/saturn/moons/tethys/"
+        ],
+        "temperature": [
+          "https://science.nasa.gov/saturn/moons/tethys/"
+        ]
+      },
+      "description": "Mundo de hielo con el gran cráter Odysseus y el extenso sistema de fracturas Ithaca Chasma.",
+      "composition": "Predomina el hielo de agua; la baja densidad indica una fracción de roca pequeña.",
+      "temperature": "≈ −187 °C · media superficial publicada por NASA.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "pressure",
+        "atmosphere"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m604": {
+      "radius": 561.4,
+      "gmKm3s2": 73.11607,
+      "densityGcm3": 1.4781,
+      "physicalUncertainty": {
+        "radiusKm": 0.4,
+        "gmKm3s2": 5e-05,
+        "densityGcm3": 0.0032
+      },
+      "physicalReference": {
+        "gm": "SAT441",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/saturn/moons/dione/",
+        "https://www.jpl.nasa.gov/news/cassini-detects-hint-of-fresh-air-at-dione/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/saturn/moons/dione/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/saturn/moons/dione/"
+        ],
+        "temperature": [
+          "https://science.nasa.gov/saturn/moons/dione/"
+        ],
+        "atmosphere": [
+          "https://www.jpl.nasa.gov/news/cassini-detects-hint-of-fresh-air-at-dione/"
+        ],
+        "atmosphereKind": [
+          "https://science.nasa.gov/saturn/moons/dione/"
+        ]
+      },
+      "description": "Luna de hielo con terrenos craterizados y grandes escarpes brillantes de origen tectónico.",
+      "composition": "Hielo de agua y un interior rocoso importante, inferido de su densidad.",
+      "temperature": "≈ −186 °C · media superficial publicada por NASA.",
+      "atmosphere": "Exosfera extremadamente tenue: Cassini detectó iones de oxígeno molecular.",
+      "atmosphereKind": "exosphere",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "pressure"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres.",
+        "La estructura o composición interior indicada es una interpretación de observaciones, no un muestreo directo."
+      ]
+    },
+    "m605": {
+      "radius": 763.5,
+      "gmKm3s2": 153.94175,
+      "densityGcm3": 1.2372,
+      "physicalUncertainty": {
+        "radiusKm": 0.6,
+        "gmKm3s2": 0.00041,
+        "densityGcm3": 0.0029
+      },
+      "physicalReference": {
+        "gm": "SAT441",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/saturn/moons/rhea/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/saturn/moons/rhea/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/saturn/moons/rhea/"
+        ],
+        "temperature": [
+          "https://science.nasa.gov/saturn/moons/rhea/"
+        ],
+        "atmosphere": [
+          "https://science.nasa.gov/saturn/moons/rhea/"
+        ],
+        "atmosphereKind": [
+          "https://science.nasa.gov/saturn/moons/rhea/"
+        ]
+      },
+      "description": "Segunda luna más grande de Saturno, con una superficie de hielo muy craterizada y extensos terrenos brillantes.",
+      "composition": "Hielo de agua y material rocoso; su estructura interior no se conoce con precisión.",
+      "temperature": "≈ −220 a −174 °C · zonas sombreadas e iluminadas.",
+      "atmosphere": "Exosfera muy tenue de oxígeno y dióxido de carbono, detectada por Cassini.",
+      "atmosphereKind": "exosphere",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "pressure"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m606": {
+      "radius": 2574.76,
+      "gmKm3s2": 8978.1371,
+      "densityGcm3": 1.8814,
+      "physicalUncertainty": {
+        "radiusKm": 0.02,
+        "gmKm3s2": 0.00025,
+        "densityGcm3": 0.0001
+      },
+      "physicalReference": {
+        "gm": "SAT441",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/saturn/moons/titan/facts/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/saturn/moons/titan/facts/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/saturn/moons/titan/facts/"
+        ],
+        "temperature": [
+          "https://science.nasa.gov/saturn/moons/titan/facts/"
+        ],
+        "pressure": [
+          "https://science.nasa.gov/saturn/moons/titan/facts/"
+        ],
+        "atmosphere": [
+          "https://science.nasa.gov/saturn/moons/titan/facts/"
+        ],
+        "atmosphereKind": [
+          "https://science.nasa.gov/saturn/moons/titan/facts/"
+        ]
+      },
+      "description": "Luna con una atmósfera densa, bruma orgánica y lagos y mares de metano y etano. Cassini y Huygens estudiaron su ciclo de líquidos y su superficie.",
+      "composition": "Roca y hielo de agua; dunas y líquidos de hidrocarburos en la superficie.",
+      "temperature": "≈ −179 °C · superficie.",
+      "pressure": "≈ 1,5 bar · superficie; depende de la altitud.",
+      "atmosphere": "Principalmente nitrógeno, con metano y bruma de compuestos orgánicos.",
+      "atmosphereKind": "dense",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m607": {
+      "radius": 135.0,
+      "gmKm3s2": 0.37049,
+      "densityGcm3": 0.5386,
+      "physicalUncertainty": {
+        "radiusKm": 4.0,
+        "gmKm3s2": 5e-05,
+        "densityGcm3": 0.0479
+      },
+      "physicalReference": {
+        "gm": "SAT441",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/saturn/moons/hyperion/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/saturn/moons/hyperion/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/saturn/moons/hyperion/"
+        ],
+        "temperature": [
+          "https://science.nasa.gov/saturn/moons/hyperion/"
+        ],
+        "rotation": [
+          "https://science.nasa.gov/saturn/moons/hyperion/"
+        ],
+        "rotationBehavior": [
+          "https://science.nasa.gov/saturn/moons/hyperion/"
+        ]
+      },
+      "description": "Luna irregular, muy porosa y de rotación caótica. Sus profundos cráteres le dan un aspecto esponjoso.",
+      "composition": "Hielo de agua con materiales oscuros; la baja densidad implica gran porosidad.",
+      "temperature": "≈ −180 °C · referencia media aproximada publicada por NASA.",
+      "rotation": null,
+      "rotationBehavior": "Caótica; no se adopta un giro uniforme.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "pressure",
+        "atmosphere"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m608": {
+      "radius": 734.3,
+      "gmKm3s2": 120.51511,
+      "densityGcm3": 1.0887,
+      "physicalUncertainty": {
+        "radiusKm": 2.8,
+        "gmKm3s2": 0.00242,
+        "densityGcm3": 0.0125
+      },
+      "physicalReference": {
+        "gm": "SAT441",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/saturn/moons/iapetus/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/saturn/moons/iapetus/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/saturn/moons/iapetus/"
+        ]
+      },
+      "description": "Luna de dos hemisferios de brillo muy diferente y una cresta ecuatorial destacada. El hielo y el material oscuro responden de forma distinta al calentamiento solar.",
+      "composition": "Predomina el hielo de agua con material oscuro superficial y una fracción rocosa inferida de su densidad.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "atmosphere"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres.",
+        "La estructura o composición interior indicada es una interpretación de observaciones, no un muestreo directo."
+      ]
+    },
+    "m609": {
+      "radius": 106.5,
+      "gmKm3s2": 0.55479,
+      "densityGcm3": 1.6428,
+      "physicalUncertainty": {
+        "radiusKm": 0.7,
+        "gmKm3s2": 0.00108,
+        "densityGcm3": 0.0326
+      },
+      "physicalReference": {
+        "gm": "SAT441",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/saturn/moons/phoebe/",
+        "https://science.nasa.gov/resource/phoebes-mineral-distribution/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/saturn/moons/phoebe/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/resource/phoebes-mineral-distribution/"
+        ]
+      },
+      "description": "Luna exterior de órbita retrógrada; sus propiedades indican que fue capturada desde otra región del sistema solar.",
+      "composition": "Mezcla de roca y hielo. Se han observado hielo de agua, dióxido de carbono y minerales con hierro en la superficie.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "atmosphere"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m610": {
+      "radius": 89.2,
+      "gmKm3s2": 0.12662,
+      "densityGcm3": 0.6381,
+      "physicalUncertainty": {
+        "radiusKm": 0.8,
+        "gmKm3s2": 7e-05,
+        "densityGcm3": 0.0172
+      },
+      "physicalReference": {
+        "gm": "SAT415",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/saturn/moons/janus/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/saturn/moons/janus/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/saturn/moons/janus/"
+        ],
+        "temperature": [
+          "https://science.nasa.gov/saturn/moons/janus/"
+        ]
+      },
+      "description": "Luna irregular que comparte una configuración coorbital con Epimeteo; ambas intercambian periódicamente sus posiciones orbitales relativas.",
+      "composition": "Cuerpo de baja densidad, probablemente un agregado poroso rico en hielo de agua.",
+      "temperature": "≈ −195 °C · referencia superficial aproximada.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "pressure",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres.",
+        "La estructura o composición interior indicada es una interpretación de observaciones, no un muestreo directo."
+      ]
+    },
+    "m611": {
+      "radius": 58.2,
+      "gmKm3s2": 0.03514,
+      "densityGcm3": 0.6375,
+      "physicalUncertainty": {
+        "radiusKm": 1.2,
+        "gmKm3s2": 2e-05,
+        "densityGcm3": 0.0394
+      },
+      "physicalReference": {
+        "gm": "SAT415",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/saturn/moons/epimetheus/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/saturn/moons/epimetheus/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/saturn/moons/epimetheus/"
+        ],
+        "temperature": [
+          "https://science.nasa.gov/saturn/moons/epimetheus/"
+        ]
+      },
+      "description": "Luna irregular que comparte una configuración coorbital con Jano; sus encuentros provocan intercambios de las órbitas interior y exterior.",
+      "composition": "Cuerpo poroso y de baja densidad; la superficie es rica en hielo de agua.",
+      "temperature": "≈ −195 °C · referencia superficial aproximada.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "pressure",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m612": {
+      "radius": 18.0,
+      "gmKm3s2": 0.00048,
+      "densityGcm3": 0.2918,
+      "physicalUncertainty": {
+        "radiusKm": 0.4,
+        "gmKm3s2": 2e-05,
+        "densityGcm3": 0.0217
+      },
+      "physicalReference": {
+        "gm": "SAT441",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ]
+      },
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "composition",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m615": {
+      "radius": 15.1,
+      "gmKm3s2": 0.00037,
+      "densityGcm3": 0.385,
+      "physicalUncertainty": {
+        "radiusKm": 0.8,
+        "gmKm3s2": 1e-05,
+        "densityGcm3": 0.0613
+      },
+      "physicalReference": {
+        "gm": "SAT415",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ]
+      },
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "composition",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m616": {
+      "radius": 43.1,
+      "gmKm3s2": 0.01071,
+      "densityGcm3": 0.4784,
+      "physicalUncertainty": {
+        "radiusKm": 1.2,
+        "gmKm3s2": 1e-05,
+        "densityGcm3": 0.04
+      },
+      "physicalReference": {
+        "gm": "SAT415",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/saturn/moons/prometheus/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/saturn/moons/prometheus/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/saturn/moons/prometheus/"
+        ]
+      },
+      "description": "Pequeña luna irregular que modela el borde interior del anillo F de Saturno mediante su gravedad.",
+      "composition": "La baja densidad es compatible con un agregado poroso de material helado.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres.",
+        "La estructura o composición interior indicada es una interpretación de observaciones, no un muestreo directo."
+      ]
+    },
+    "m617": {
+      "radius": 40.6,
+      "gmKm3s2": 0.00926,
+      "densityGcm3": 0.4948,
+      "physicalUncertainty": {
+        "radiusKm": 1.5,
+        "gmKm3s2": 2e-05,
+        "densityGcm3": 0.0549
+      },
+      "physicalReference": {
+        "gm": "SAT415",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ]
+      },
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "composition",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m618": {
+      "radius": 14.0,
+      "gmKm3s2": 0.00028,
+      "densityGcm3": 0.365,
+      "physicalUncertainty": {
+        "radiusKm": 1.2,
+        "gmKm3s2": 0.00014,
+        "densityGcm3": 0.2052
+      },
+      "physicalReference": {
+        "gm": "SAT415",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ]
+      },
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "composition",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m701": {
+      "radius": 578.9,
+      "gmKm3s2": 83.5,
+      "densityGcm3": 1.539,
+      "physicalUncertainty": {
+        "radiusKm": 0.6,
+        "gmKm3s2": 1.4,
+        "densityGcm3": 0.026
+      },
+      "physicalReference": {
+        "gm": "URA111",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/uranus/moons/ariel/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/uranus/moons/ariel/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/uranus/moons/ariel/"
+        ]
+      },
+      "description": "Luna helada con valles de falla y terrenos relativamente jóvenes; muestra indicios de actividad geológica pasada.",
+      "composition": "Modelos para las grandes lunas de Urano: mezcla de hielo de agua y roca silicatada; no hay muestras directas del interior.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "atmosphere"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres.",
+        "La estructura o composición interior indicada es una interpretación de observaciones, no un muestreo directo."
+      ]
+    },
+    "m702": {
+      "radius": 584.7,
+      "gmKm3s2": 85.1,
+      "densityGcm3": 1.523,
+      "physicalUncertainty": {
+        "radiusKm": 2.8,
+        "gmKm3s2": 1.9,
+        "densityGcm3": 0.041
+      },
+      "physicalReference": {
+        "gm": "URA111",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/uranus/moons/umbriel/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/uranus/moons/umbriel/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/uranus/moons/ariel/"
+        ]
+      },
+      "description": "Una de las grandes lunas más oscuras de Urano, con una superficie antigua y abundantes cráteres.",
+      "composition": "Modelos para las grandes lunas de Urano: mezcla de hielo de agua y roca silicatada; no hay muestras directas del interior.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "atmosphere"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres.",
+        "La estructura o composición interior indicada es una interpretación de observaciones, no un muestreo directo."
+      ]
+    },
+    "m703": {
+      "radius": 788.9,
+      "gmKm3s2": 226.9,
+      "densityGcm3": 1.653,
+      "physicalUncertainty": {
+        "radiusKm": 1.8,
+        "gmKm3s2": 4.1,
+        "densityGcm3": 0.032
+      },
+      "physicalReference": {
+        "gm": "URA111",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/uranus/moons/titania/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/uranus/moons/titania/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/uranus/moons/ariel/"
+        ]
+      },
+      "description": "La mayor luna de Urano, atravesada por extensos valles de falla que registran deformación de su corteza.",
+      "composition": "Modelos para las grandes lunas de Urano: mezcla de hielo de agua y roca silicatada; no hay muestras directas del interior.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "atmosphere"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres.",
+        "La estructura o composición interior indicada es una interpretación de observaciones, no un muestreo directo."
+      ]
+    },
+    "m704": {
+      "radius": 761.4,
+      "gmKm3s2": 205.3,
+      "densityGcm3": 1.664,
+      "physicalUncertainty": {
+        "radiusKm": 2.6,
+        "gmKm3s2": 5.8,
+        "densityGcm3": 0.05
+      },
+      "physicalReference": {
+        "gm": "URA111",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/uranus/moons/oberon/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/uranus/moons/oberon/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/uranus/moons/oberon/"
+        ]
+      },
+      "description": "Segunda luna más grande de Urano, con terrenos muy craterizados y grandes relieves observados por Voyager 2.",
+      "composition": "Modelos para las grandes lunas de Urano: mezcla de hielo de agua y roca silicatada; no hay muestras directas del interior.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "atmosphere"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres.",
+        "La estructura o composición interior indicada es una interpretación de observaciones, no un muestreo directo."
+      ]
+    },
+    "m705": {
+      "radius": 235.8,
+      "gmKm3s2": 4.3,
+      "densityGcm3": 1.178,
+      "physicalUncertainty": {
+        "radiusKm": 0.7,
+        "gmKm3s2": 0.2,
+        "densityGcm3": 0.053
+      },
+      "physicalReference": {
+        "gm": "URA111",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/uranus/moons/miranda/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/uranus/moons/miranda/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/uranus/moons/miranda/"
+        ]
+      },
+      "description": "Pequeña luna con enormes escarpes y regiones llamadas coronas, que revelan una historia geológica compleja.",
+      "composition": "Modelos para las grandes lunas de Urano: mezcla de hielo de agua y roca silicatada; no hay muestras directas del interior.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "atmosphere"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres.",
+        "La estructura o composición interior indicada es una interpretación de observaciones, no un muestreo directo."
+      ]
+    },
+    "m801": {
+      "radius": 1352.6,
+      "gmKm3s2": 1428.49546,
+      "densityGcm3": 2.0649,
+      "physicalUncertainty": {
+        "radiusKm": 2.4,
+        "gmKm3s2": 0.61603,
+        "densityGcm3": 0.011
+      },
+      "physicalReference": {
+        "gm": "NEP097",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/neptune/moons/triton/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/neptune/moons/triton/"
+        ],
+        "composition": [
+          "https://science.nasa.gov/neptune/moons/triton/"
+        ],
+        "temperature": [
+          "https://science.nasa.gov/neptune/moons/triton/"
+        ],
+        "atmosphere": [
+          "https://science.nasa.gov/neptune/moons/triton/"
+        ],
+        "atmosphereKind": [
+          "https://science.nasa.gov/neptune/moons/triton/"
+        ]
+      },
+      "description": "Gran luna retrógrada de Neptuno, probablemente capturada. Voyager 2 observó terrenos jóvenes y géiseres de nitrógeno.",
+      "composition": "Hielos superficiales de nitrógeno sobre un interior de hielo de agua y roca; la estructura interna es inferida.",
+      "temperature": "≈ −235 °C · superficie medida por Voyager 2 en 1989.",
+      "atmosphere": "Atmósfera muy tenue de nitrógeno, con trazas de metano.",
+      "atmosphereKind": "tenuous",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "pressure"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres.",
+        "La estructura o composición interior indicada es una interpretación de observaciones, no un muestreo directo."
+      ]
+    },
+    "m802": {
+      "radius": 170.0,
+      "gmKm3s2": null,
+      "densityGcm3": null,
+      "physicalUncertainty": {
+        "radiusKm": 25.0,
+        "gmKm3s2": null,
+        "densityGcm3": null
+      },
+      "physicalReference": {
+        "gm": "NEP101",
+        "radius": "1",
+        "density": "n/a"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ]
+      },
+      "gmNote": "La efeméride de origen usa GM=0; no es una medición de masa nula.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "composition",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m803": {
+      "radius": 29.0,
+      "gmKm3s2": 0.00853,
+      "densityGcm3": 1.2511,
+      "physicalUncertainty": {
+        "radiusKm": 6.0,
+        "gmKm3s2": 0.0048,
+        "densityGcm3": 1.0478
+      },
+      "physicalReference": {
+        "gm": "NEP097",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ]
+      },
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "composition",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m804": {
+      "radius": 40.0,
+      "gmKm3s2": 0.02359,
+      "densityGcm3": 1.3184,
+      "physicalUncertainty": {
+        "radiusKm": 8.0,
+        "gmKm3s2": 0.00522,
+        "densityGcm3": 0.8432
+      },
+      "physicalReference": {
+        "gm": "NEP097",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ]
+      },
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "composition",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m805": {
+      "radius": 74.0,
+      "gmKm3s2": 0.11673,
+      "densityGcm3": 1.0304,
+      "physicalUncertainty": {
+        "radiusKm": 10.0,
+        "gmKm3s2": 0.25263,
+        "densityGcm3": 2.2689
+      },
+      "physicalReference": {
+        "gm": "NEP097",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ]
+      },
+      "densityGcm3Quality": "muy incierto: sigma igual o mayor que el valor",
+      "gmKm3s2Quality": "muy incierto: sigma igual o mayor que el valor",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "composition",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m806": {
+      "radius": 79.0,
+      "gmKm3s2": 0.1899,
+      "densityGcm3": 1.3777,
+      "physicalUncertainty": {
+        "radiusKm": 12.0,
+        "gmKm3s2": 0.76278,
+        "densityGcm3": 5.5695
+      },
+      "physicalReference": {
+        "gm": "NEP097",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ]
+      },
+      "densityGcm3Quality": "muy incierto: sigma igual o mayor que el valor",
+      "gmKm3s2Quality": "muy incierto: sigma igual o mayor que el valor",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "composition",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m807": {
+      "radius": 96.0,
+      "gmKm3s2": 0.25484,
+      "densityGcm3": 1.0303,
+      "physicalUncertainty": {
+        "radiusKm": 7.0,
+        "gmKm3s2": 3.1223,
+        "densityGcm3": 12.626
+      },
+      "physicalReference": {
+        "gm": "NEP097",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/neptune/moons/larissa/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/neptune/moons/larissa/"
+        ]
+      },
+      "densityGcm3Quality": "muy incierto: sigma igual o mayor que el valor",
+      "gmKm3s2Quality": "muy incierto: sigma igual o mayor que el valor",
+      "description": "Luna oscura, irregular y craterizada del sistema interior de Neptuno, resuelta en las imágenes de Voyager 2.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "composition",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m808": {
+      "radius": 208.0,
+      "gmKm3s2": 2.58342,
+      "densityGcm3": 1.0269,
+      "physicalUncertainty": {
+        "radiusKm": 8.0,
+        "gmKm3s2": 2.4207,
+        "densityGcm3": 0.9695
+      },
+      "physicalReference": {
+        "gm": "NEP097",
+        "radius": "1",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/neptune/moons/proteus/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/neptune/moons/proteus/"
+        ]
+      },
+      "description": "Gran luna interior de Neptuno, muy oscura, irregular y densamente craterizada; Voyager 2 no encontró signos claros de remodelación geológica.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "composition",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m901": {
+      "radius": 606.0,
+      "gmKm3s2": 106.1,
+      "densityGcm3": 1.853,
+      "physicalUncertainty": {
+        "radiusKm": 0.5,
+        "gmKm3s2": 0.3,
+        "densityGcm3": 0.004
+      },
+      "physicalReference": {
+        "gm": "PLU060",
+        "radius": "2",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/dwarf-planets/pluto/moons/charon/",
+        "https://www.swri.org/newsroom/press-releases/swri-led-team-discovers-carbon-dioxide-hydrogen-peroxide-pluto-s-moon-charon"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/dwarf-planets/pluto/moons/charon/"
+        ],
+        "composition": [
+          "https://www.swri.org/newsroom/press-releases/swri-led-team-discovers-carbon-dioxide-hydrogen-peroxide-pluto-s-moon-charon"
+        ]
+      },
+      "description": "La mayor luna de Plutón. Ambos cuerpos mantienen aproximadamente la misma cara uno hacia otro durante su movimiento mutuo.",
+      "composition": "Superficie dominada por hielo de agua, con especies que contienen amoníaco; JWST también detectó dióxido de carbono y peróxido de hidrógeno.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "atmosphere"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m902": {
+      "radius": 18.0,
+      "gmKm3s2": 0.0015,
+      "densityGcm3": 0.88,
+      "physicalUncertainty": {
+        "radiusKm": 1.0,
+        "gmKm3s2": 0.0005,
+        "densityGcm3": 0.31
+      },
+      "physicalReference": {
+        "gm": "PLU060",
+        "radius": "3",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/dwarf-planets/pluto/moons/nix/",
+        "https://www.nasa.gov/missions/new-data-compare-contrast-plutos-icy-moons/",
+        "https://science.nasa.gov/missions/hubble/nasas-hubble-finds-plutos-moons-tumbling-in-absolute-chaos/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/dwarf-planets/pluto/moons/nix/",
+          "https://science.nasa.gov/missions/hubble/nasas-hubble-finds-plutos-moons-tumbling-in-absolute-chaos/"
+        ],
+        "composition": [
+          "https://www.nasa.gov/missions/new-data-compare-contrast-plutos-icy-moons/"
+        ]
+      },
+      "description": "Pequeña luna irregular de Plutón, fotografiada de cerca por New Horizons. Su rotación no está acoplada de forma simple a la órbita.",
+      "composition": "Superficie rica en hielo de agua, identificada mediante observaciones espectrales de New Horizons.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m903": {
+      "radius": 18.5,
+      "gmKm3s2": 0.002,
+      "densityGcm3": 1.21,
+      "physicalUncertainty": {
+        "radiusKm": 1.0,
+        "gmKm3s2": 0.0003,
+        "densityGcm3": 0.19
+      },
+      "physicalReference": {
+        "gm": "PLU060",
+        "radius": "3",
+        "density": "*"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/",
+        "https://science.nasa.gov/dwarf-planets/pluto/moons/hydra/",
+        "https://www.nasa.gov/missions/new-data-compare-contrast-plutos-icy-moons/",
+        "https://science.nasa.gov/missions/hubble/nasas-hubble-finds-plutos-moons-tumbling-in-absolute-chaos/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "description": [
+          "https://science.nasa.gov/dwarf-planets/pluto/moons/hydra/",
+          "https://science.nasa.gov/missions/hubble/nasas-hubble-finds-plutos-moons-tumbling-in-absolute-chaos/"
+        ],
+        "composition": [
+          "https://www.nasa.gov/missions/new-data-compare-contrast-plutos-icy-moons/"
+        ]
+      },
+      "description": "Pequeña luna irregular de Plutón, fotografiada de cerca por New Horizons. Su rotación no está acoplada de forma simple a la órbita.",
+      "composition": "Superficie rica en hielo de agua, identificada mediante observaciones espectrales de New Horizons.",
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m904": {
+      "radius": 6.0,
+      "gmKm3s2": null,
+      "densityGcm3": null,
+      "physicalUncertainty": {
+        "radiusKm": 1.0,
+        "gmKm3s2": null,
+        "densityGcm3": null
+      },
+      "physicalReference": {
+        "gm": "PLU060",
+        "radius": "3",
+        "density": "n/a"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ]
+      },
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "composition",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m905": {
+      "radius": 5.2,
+      "gmKm3s2": null,
+      "densityGcm3": null,
+      "physicalUncertainty": {
+        "radiusKm": 1.0,
+        "gmKm3s2": null,
+        "densityGcm3": null
+      },
+      "physicalReference": {
+        "gm": "PLU060",
+        "radius": "3",
+        "density": "n/a"
+      },
+      "sources": [
+        "https://ssd.jpl.nasa.gov/sats/phys_par/"
+      ],
+      "fieldSources": {
+        "radius": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "gmKm3s2": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ],
+        "densityGcm3": [
+          "https://ssd.jpl.nasa.gov/sats/phys_par/"
+        ]
+      },
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "composition",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "m715": {
+      "sources": [
+        "https://science.nasa.gov/uranus/moons/puck/",
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+      ],
+      "fieldSources": {
+        "description": [
+          "https://science.nasa.gov/uranus/moons/puck/"
+        ],
+        "radius": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html"
+        ]
+      },
+      "description": "Pequeña luna interior de Urano, oscura y craterizada, descubierta en las imágenes de Voyager 2.",
+      "radius": 81,
+      "reviewedAt": "2026-11-30",
+      "unavailableFields": [
+        "temperature",
+        "pressure",
+        "composition",
+        "atmosphere",
+        "rotation"
+      ],
+      "dataNotes": [
+        "Los parámetros físicos son referencias de modelos y mediciones; conservar sus incertidumbres."
+      ]
+    },
+    "sun": {
+      "massKg": 1.9884e+30,
+      "densityGcm3": 1.408,
+      "gravityMs2": 274.0,
+      "gravityNote": "Referencia ecuatorial en la fotosfera.",
+      "sources": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+      ],
+      "fieldSources": {
+        "massKg": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+        ],
+        "densityGcm3": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+        ],
+        "gravityMs2": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+        ],
+        "pressure": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html"
+        ]
+      },
+      "atmosphereKind": "stellar",
+      "reviewedAt": "2026-11-30",
+      "dataNotes": [
+        "La rotación de 609,12 h es la referencia adoptada a 16° de latitud; la tasa real varía con la latitud.",
+        "No se modela su órbita alrededor del centro galáctico."
+      ],
+      "pressure": "≈ 2,48 × 10¹¹ bar · referencia del núcleo en un modelo solar; varía con la profundidad."
+    },
+    "mercury": {
+      "massKg": 3.301e+23,
+      "densityGcm3": 5.429,
+      "gravityMs2": 3.7,
+      "gravityNote": "Valor medio de referencia.",
+      "sources": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+      ],
+      "fieldSources": {
+        "massKg": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+        ],
+        "densityGcm3": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+        ],
+        "gravityMs2": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+        ]
+      },
+      "atmosphereKind": "exosphere",
+      "reviewedAt": "2026-11-30"
+    },
+    "venus": {
+      "massKg": 4.8673e+24,
+      "densityGcm3": 5.243,
+      "gravityMs2": 8.87,
+      "gravityNote": "Valor medio de referencia.",
+      "sources": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+      ],
+      "fieldSources": {
+        "massKg": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+        ],
+        "densityGcm3": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+        ],
+        "gravityMs2": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+        ]
+      },
+      "atmosphereKind": "dense",
+      "reviewedAt": "2026-11-30"
+    },
+    "earth": {
+      "massKg": 5.9722e+24,
+      "densityGcm3": 5.513,
+      "gravityMs2": 9.82,
+      "gravityNote": "Valor medio de referencia.",
+      "sources": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+      ],
+      "fieldSources": {
+        "massKg": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        ],
+        "densityGcm3": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        ],
+        "gravityMs2": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+        ]
+      },
+      "atmosphereKind": "dense",
+      "reviewedAt": "2026-11-30"
+    },
+    "mars": {
+      "massKg": 6.4169e+23,
+      "densityGcm3": 3.934,
+      "gravityMs2": 3.73,
+      "gravityNote": "Valor medio de referencia.",
+      "sources": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+      ],
+      "fieldSources": {
+        "massKg": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        ],
+        "densityGcm3": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        ],
+        "gravityMs2": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        ]
+      },
+      "atmosphereKind": "tenuous",
+      "reviewedAt": "2026-11-30"
+    },
+    "jupiter": {
+      "massKg": 1.89813e+27,
+      "densityGcm3": 1.326,
+      "gravityMs2": 25.92,
+      "gravityNote": "Referencia al nivel de 1 bar; no hay superficie sólida.",
+      "sources": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+      ],
+      "fieldSources": {
+        "massKg": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+        ],
+        "densityGcm3": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+        ],
+        "gravityMs2": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+        ]
+      },
+      "atmosphereKind": "gas",
+      "reviewedAt": "2026-11-30"
+    },
+    "saturn": {
+      "massKg": 5.6832000000000005e+26,
+      "densityGcm3": 0.687,
+      "gravityMs2": 11.19,
+      "gravityNote": "Referencia al nivel de 1 bar; no hay superficie sólida.",
+      "sources": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+      ],
+      "fieldSources": {
+        "massKg": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        ],
+        "densityGcm3": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        ],
+        "gravityMs2": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        ]
+      },
+      "atmosphereKind": "gas",
+      "reviewedAt": "2026-11-30"
+    },
+    "uranus": {
+      "massKg": 8.6811e+25,
+      "densityGcm3": 1.27,
+      "gravityMs2": 9.01,
+      "gravityNote": "Referencia al nivel de 1 bar; no hay superficie sólida.",
+      "sources": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+      ],
+      "fieldSources": {
+        "massKg": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+        ],
+        "densityGcm3": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+        ],
+        "gravityMs2": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+        ]
+      },
+      "atmosphereKind": "gas",
+      "reviewedAt": "2026-11-30"
+    },
+    "neptune": {
+      "massKg": 1.02409e+26,
+      "densityGcm3": 1.638,
+      "gravityMs2": 11.27,
+      "gravityNote": "Referencia al nivel de 1 bar; no hay superficie sólida.",
+      "sources": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+      ],
+      "fieldSources": {
+        "massKg": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+        ],
+        "densityGcm3": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+        ],
+        "gravityMs2": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+        ]
+      },
+      "atmosphereKind": "gas",
+      "reviewedAt": "2026-11-30"
+    },
+    "pluto": {
+      "massKg": 1.303e+22,
+      "densityGcm3": 1.854,
+      "gravityMs2": 0.62,
+      "gravityNote": "Valor medio de referencia.",
+      "sources": [
+        "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+      ],
+      "fieldSources": {
+        "massKg": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+        ],
+        "densityGcm3": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+        ],
+        "gravityMs2": [
+          "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+        ]
+      },
+      "atmosphereKind": "tenuous",
+      "reviewedAt": "2026-11-30"
+    }
+  },
+  "missingLabels": {
+    "temperature": "Sin medición superficial publicada en estas referencias.",
+    "pressure": "Sin presión superficial medida publicada en estas referencias.",
+    "composition": "Sin composición detallada determinada en estas referencias.",
+    "atmosphere": "Sin caracterización atmosférica disponible en estas referencias.",
+    "rotation": "Sin período de rotación uniforme verificado en estas referencias."
+  }
+}

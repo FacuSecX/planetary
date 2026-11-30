@@ -1,0 +1,1639 @@
+{
+  "maps": {
+    "planets": "Solar System Scope/INOVE, CC BY 4.0, https://www.solarsystemscope.com/textures/",
+    "moon": "NASA SVS CGI Moon Kit 2019 / LROC hasta16K; altimetría NASA LOLA LDEM64 con normales objeto sin pérdidas. Ver LUNA-NASA-LOLA.json.",
+    "venus_surface": "Solar System Scope/INOVE CC BY 4.0 · 2k_venus_surface.jpg; radar coloreado, no fotografía óptica de la superficie."
+  },
+  "catalog": "https://ssd.jpl.nasa.gov/sats/elem/",
+  "regions": {
+    "authority": "IAU Working Group for Planetary System Nomenclature / USGS",
+    "coordinates": "Planetocéntricas, longitud este; tipos, diámetros y enlaces conservados del KMZ oficial.",
+    "distribution": "https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/BODY_nomenclature_center_pts.kmz",
+    "counts": {
+      "callisto": 154,
+      "charon": 15,
+      "enceladus": 87,
+      "europa": 129,
+      "ganymede": 196,
+      "io": 261,
+      "mars": 2055,
+      "mercury": 621,
+      "moon": 9087,
+      "pluto": 73,
+      "titan": 304,
+      "triton": 63,
+      "venus": 1985
+    }
+  },
+  "photographs": [
+    {
+      "id": "apollo17",
+      "body": "earth",
+      "title": "La Tierra desde Apollo 17",
+      "mission": "Apollo 17",
+      "date": "1972-12-07T10:39:00Z",
+      "dateLabel": "7 dic 1972 · 10:39 UTC (precision de minuto)",
+      "placement": "orbital",
+      "distanceKm": 28968.192,
+      "source": "https://svs.gsfc.nasa.gov/30613/",
+      "url": "https://www.nasa.gov/wp-content/uploads/2023/03/as17-148-22727_lrg_0.jpg",
+      "credit": "NASA Johnson Space Center · AS17-148-22727",
+      "accuracy": "Posicion aproximada. Distancia publicada: unas 18.000 millas. El vector de camara no esta disponible; el icono orbital es una referencia visual.",
+      "image": "assets/photos/apollo17.jpg",
+      "local": true
+    },
+    {
+      "id": "apollo15",
+      "body": "m301",
+      "title": "Krieger desde Apollo 15",
+      "mission": "Apollo 15",
+      "dateLabel": "4 ago 1971 · hora UTC no publicada",
+      "placement": "orbital",
+      "altitudeKm": 109,
+      "source": "https://svs.gsfc.nasa.gov/3529/",
+      "url": "https://svs.gsfc.nasa.gov/vis/a000000/a003500/a003529/AS15R72_10325_Krieger1920x1080_L10.jpg",
+      "credit": "NASA/GSFC · AS15-P-10325, digitalizada y rectificada",
+      "accuracy": "Orbital aproximada a 109 km. 29 N, 45 O corresponde al terreno observado, no a una camara geolocalizada. Icono orbital de referencia; no se reconstruye la trayectoria.",
+      "image": "assets/photos/apollo15.jpg",
+      "local": true
+    },
+    {
+      "id": "hirise",
+      "body": "mars",
+      "title": "Curiosity y sus equipos vistos desde orbita",
+      "mission": "MRO / HiRISE",
+      "dateLabel": "17 ago 2012 · 15:30 hora local de Marte, no UTC",
+      "placement": "orbital",
+      "altitudeKm": 269.1,
+      "source": "https://www.uahirise.org/ESP_028401_1755",
+      "url": "https://www.uahirise.org/images/2012/details/cut/ESP_028401_1755.jpg",
+      "credit": "NASA/JPL-Caltech/UArizona · ESP_028401_1755, imagen procesada",
+      "accuracy": "Posicion orbital aproximada. El centro del terreno -4.598,137.448 E no es la posicion de la nave. No es una foto tomada por el rover.",
+      "image": "assets/photos/hirise.jpg",
+      "local": true
+    },
+    {
+      "id": "juno",
+      "body": "jupiter",
+      "title": "Jupiter, Io y Europa desde Juno",
+      "mission": "Juno / JunoCam",
+      "date": "2017-09-01T22:14:00Z",
+      "dateLabel": "1 sep 2017 · 22:14 UTC (precision de minuto)",
+      "placement": "orbital",
+      "altitudeKm": 27516,
+      "cameraLat": -49.372,
+      "source": "https://science.nasa.gov/photojournal/juno-observes-jupiter-io-and-europa/",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia21/pia21968/PIA21968.jpg?fit=clip&h=1105&w=1536",
+      "credit": "NASA/JPL-Caltech/SwRI/MSSS · Roman Tkachenko (CC BY), color realzado",
+      "accuracy": "Latitud de camara documentada, longitud no disponible. Altitud 27.516 km sobre las nubes. Icono orbital de referencia; no se reconstruye la trayectoria.",
+      "image": "assets/photos/juno.jpg",
+      "local": true
+    },
+    {
+      "id": "cassini",
+      "body": "saturn",
+      "title": "Saturno a contraluz",
+      "mission": "Cassini",
+      "dateLabel": "17 oct 2012 · hora UTC no publicada",
+      "placement": "orbital",
+      "distanceKm": 800000,
+      "cameraLat": -19,
+      "source": "https://science.nasa.gov/photojournal/a-splendor-seldom-seen/",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia14/pia14934/PIA14934.jpg?fit=clip&h=1536&w=1536",
+      "credit": "NASA/JPL-Caltech/Space Science Institute · composicion infrarrojo, rojo y violeta",
+      "accuracy": "Posicion aproximada: distancia de unos 800.000 km, no altitud. Vista a 19 grados por debajo del plano de anillos. Icono orbital de referencia; no se reconstruye la trayectoria.",
+      "image": "assets/photos/cassini.jpg",
+      "local": true
+    },
+    {
+      "id": "enceladus",
+      "body": "m602",
+      "title": "Sobrevolando Encelado",
+      "mission": "Cassini",
+      "dateLabel": "30 nov 2010 · hora UTC no publicada",
+      "placement": "orbital",
+      "distanceKm": 46000,
+      "source": "https://science.nasa.gov/photojournal/looking-over-enceladus/",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia12/pia12750/PIA12750.jpg?fit=clip&h=1016&w=1016",
+      "credit": "NASA/JPL/Space Science Institute · PIA12750, luz visible",
+      "accuracy": "Distancia aproximada 46.000 km. 41 N,158 E es el terreno observado, no la camara. Icono orbital de referencia; no se reconstruye la trayectoria.",
+      "image": "assets/photos/enceladus.jpg",
+      "local": true
+    },
+    {
+      "id": "messenger",
+      "body": "mercury",
+      "title": "Mercurio desde su primera órbita",
+      "mission": "MESSENGER / MDIS",
+      "dateLabel": "29 mar 2011 · 09:20 UTC",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/first-image-ever-obtained-from-mercury-orbit/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia14/pia14076/PIA14076.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/messenger.jpg",
+      "local": true,
+      "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave.",
+      "date": "2011-03-29T09:20:00Z",
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "mariner10",
+      "body": "venus",
+      "title": "Venus desde Mariner 10",
+      "mission": "Mariner 10",
+      "dateLabel": "5 feb 1974 · hora no publicada",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/venus-from-mariner-10/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia23/pia23791/figures/PIA23791_fig1_thumb.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/mariner10.jpg",
+      "local": true,
+      "credit": "NASA/JPL-Caltech",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave.",
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "perseverance",
+      "body": "mars",
+      "title": "Primer panorama de Perseverance",
+      "mission": "Perseverance / Mastcam-Z",
+      "dateLabel": "22 feb 2021 · sol 4 · hora UTC no publicada",
+      "placement": "surface",
+      "source": "https://science.nasa.gov/photojournal/perseverances-mastcam-z-first-high-resolution-panorama/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia23/pia23727/PIA23727.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/perseverance.jpg",
+      "local": true,
+      "credit": "NASA/JPL-Caltech/ASU/MSSS",
+      "accuracy": "Ubicación aproximada del rover cerca del lugar de aterrizaje en Jezero; no es una reconstrucción de la orientación de cada toma.",
+      "lat": 18.4446,
+      "lon": 77.4509,
+      "locationSource": "https://ntrs.nasa.gov/api/citations/20230016428/downloads/Bell%20et%20al%202022sciadv.pdf",
+      "cameraPositionKind": "surface-approximate"
+    },
+    {
+      "id": "curiosity",
+      "body": "mars",
+      "title": "Panorama de Curiosity en Gale",
+      "mission": "Curiosity / Mastcam",
+      "dateLabel": "9 ago 2012 · sol 3",
+      "placement": "surface",
+      "source": "https://science.nasa.gov/photojournal/gale-crater-vista-in-glorious-color/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia16/pia16029/PIA16029.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/curiosity.jpg",
+      "local": true,
+      "credit": "NASA/JPL-Caltech/MSSS",
+      "accuracy": "Ubicación aproximada del rover cerca de Bradbury Landing; no se reconstruye la orientación exacta de la cámara.",
+      "lat": -4.5895,
+      "lon": 137.4417,
+      "locationSource": "https://ntrs.nasa.gov/api/citations/20130011617/downloads/20130011617.pdf",
+      "cameraPositionKind": "surface-approximate"
+    },
+    {
+      "id": "huygens",
+      "body": "m606",
+      "title": "La superficie de Titán desde Huygens",
+      "mission": "Cassini–Huygens / DISR",
+      "dateLabel": "14 ene 2005 · hora de imagen no publicada",
+      "placement": "surface",
+      "source": "https://science.nasa.gov/photojournal/first-color-view-of-titans-surface/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia07/pia07232/PIA07232.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/huygens.jpg",
+      "local": true,
+      "credit": "NASA/JPL/ESA/University of Arizona",
+      "accuracy": "Ubicación aproximada del sitio de aterrizaje según NASA/ESA (10,3° S, 192,3° O = 167,7° E). Color procesado con datos de espectro de reflexión.",
+      "lat": -10.3,
+      "lon": 167.7,
+      "locationSource": "https://science.nasa.gov/resource/huygens-landing-site/",
+      "cameraPositionKind": "surface-approximate"
+    },
+    {
+      "id": "uranus-voyager",
+      "body": "uranus",
+      "title": "Urano desde Voyager 2",
+      "mission": "Voyager 2 / ISS",
+      "dateLabel": "1986 · hora no publicada",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/uranus-as-seen-by-nasas-voyager-2/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia18/pia18182/PIA18182.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/uranus-voyager.jpg",
+      "local": true,
+      "credit": "NASA/JPL-Caltech",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave.",
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "neptune-voyager",
+      "body": "neptune",
+      "title": "Neptuno desde Voyager 2",
+      "mission": "Voyager 2 / ISS",
+      "dateLabel": "23 ene 1989 · hora no publicada",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/neptune/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02205/PIA02205.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/neptune-voyager.jpg",
+      "local": true,
+      "credit": "NASA/JPL",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave. Distancia publicada respecto al centro: 310000000 km; dirección incompleta.",
+      "distanceKm": 310000000,
+      "cameraLat": -34,
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "triton-voyager",
+      "body": "m801",
+      "title": "Tritón desde Voyager 2",
+      "mission": "Voyager 2 / ISS",
+      "dateLabel": "25 ago 1989 · hora no publicada",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/triton/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02208/PIA02208.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/triton-voyager.jpg",
+      "local": true,
+      "credit": "NASA/JPL",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave. Distancia publicada respecto al centro: 80000 km; dirección incompleta.",
+      "distanceKm": 80000,
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "pluto-horizons",
+      "body": "pluto",
+      "title": "Retrato de Plutón y Caronte",
+      "mission": "New Horizons / LORRI y Ralph",
+      "dateLabel": "13–14 jul 2015 · composición de varias tomas",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/portrait-of-pluto-and-charon/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia19/pia19717/PIA19717.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/pluto-horizons.jpg",
+      "local": true,
+      "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave.",
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "charon-horizons",
+      "body": "m901",
+      "title": "Caronte y Plutón en color natural",
+      "mission": "New Horizons / LORRI y Ralph",
+      "dateLabel": "13–14 jul 2015 · composición de varias tomas",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/portrait-of-pluto-and-charon/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia19/pia19717/PIA19717.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/charon-horizons.jpg",
+      "local": true,
+      "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave.",
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "galilean-io",
+      "body": "m501",
+      "title": "Ío en el retrato de las lunas galileanas",
+      "mission": "Voyager 1 / ISS",
+      "dateLabel": "Principios de marzo de 1979 · montaje de varias tomas",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/galilean-satellites/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00012/PIA00012.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/galilean-io.jpg",
+      "local": true,
+      "credit": "NASA/JPL",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave. Montaje de cuatro lunas: Ío arriba a la izquierda, Europa arriba a la derecha, Ganímedes abajo a la izquierda y Calisto abajo a la derecha. Distancia publicada respecto al centro: 2900000 km; dirección incompleta.",
+      "distanceKm": 2900000,
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "galilean-europa",
+      "body": "m502",
+      "title": "Europa en el retrato de las lunas galileanas",
+      "mission": "Voyager 1 / ISS",
+      "dateLabel": "Principios de marzo de 1979 · montaje de varias tomas",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/galilean-satellites/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00012/PIA00012.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/galilean-europa.jpg",
+      "local": true,
+      "credit": "NASA/JPL",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave. Montaje de cuatro lunas: Ío arriba a la izquierda, Europa arriba a la derecha, Ganímedes abajo a la izquierda y Calisto abajo a la derecha. Distancia publicada respecto al centro: 2900000 km; dirección incompleta.",
+      "distanceKm": 2900000,
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "galilean-ganymede",
+      "body": "m503",
+      "title": "Ganímedes en el retrato de las lunas galileanas",
+      "mission": "Voyager 1 / ISS",
+      "dateLabel": "Principios de marzo de 1979 · montaje de varias tomas",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/galilean-satellites/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00012/PIA00012.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/galilean-ganymede.jpg",
+      "local": true,
+      "credit": "NASA/JPL",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave. Montaje de cuatro lunas: Ío arriba a la izquierda, Europa arriba a la derecha, Ganímedes abajo a la izquierda y Calisto abajo a la derecha. Distancia publicada respecto al centro: 3400000 km; dirección incompleta.",
+      "distanceKm": 3400000,
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "galilean-callisto",
+      "body": "m504",
+      "title": "Calisto en el retrato de las lunas galileanas",
+      "mission": "Voyager 1 / ISS",
+      "dateLabel": "Principios de marzo de 1979 · montaje de varias tomas",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/galilean-satellites/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00012/PIA00012.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/galilean-callisto.jpg",
+      "local": true,
+      "credit": "NASA/JPL",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave. Montaje de cuatro lunas: Ío arriba a la izquierda, Europa arriba a la derecha, Ganímedes abajo a la izquierda y Calisto abajo a la derecha. Distancia publicada respecto al centro: 6900000 km; dirección incompleta.",
+      "distanceKm": 6900000,
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "mimas-cassini",
+      "body": "m601",
+      "title": "Mimas desde Cassini · filtro verde",
+      "mission": "Cassini / ISS",
+      "dateLabel": "13 feb 2010 · hora UTC no publicada",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/mimas-three-quarter-portrait/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia12/pia12574/PIA12574.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/mimas-cassini.jpg",
+      "local": true,
+      "credit": "NASA/JPL/Space Science Institute",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave. Distancia publicada respecto al centro: 15000 km; dirección incompleta.",
+      "distanceKm": 15000,
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "tethys-cassini",
+      "body": "m603",
+      "title": "Tetis desde Voyager 2",
+      "mission": "Voyager 2 / ISS",
+      "dateLabel": "25 ago 1981 · hora UTC no publicada",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/tethys/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02276/PIA02276.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/tethys-cassini.jpg",
+      "local": true,
+      "credit": "NASA/JPL",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave. Distancia publicada respecto al centro: 1000000 km; dirección incompleta.",
+      "distanceKm": 1000000,
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "dione-cassini",
+      "body": "m604",
+      "title": "Dione frente a Saturno desde Voyager 1",
+      "mission": "Voyager 1 / ISS",
+      "dateLabel": "1980 · fecha y hora exactas no publicadas en esta ficha",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/dione/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02244/PIA02244.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/dione-cassini.jpg",
+      "local": true,
+      "credit": "NASA/JPL",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave.",
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "rhea-cassini",
+      "body": "m605",
+      "title": "Rea desde Voyager 1 · contraste realzado",
+      "mission": "Voyager 1 / ISS",
+      "dateLabel": "10 nov 1980 · hora UTC no publicada",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/rhea/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02264/PIA02264.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/rhea-cassini.jpg",
+      "local": true,
+      "credit": "NASA/JPL",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave. Distancia publicada respecto al centro: 2700000 km; dirección incompleta.",
+      "distanceKm": 2700000,
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "iapetus-cassini",
+      "body": "m608",
+      "title": "Jápeto desde Voyager 1",
+      "mission": "Voyager 1 / ISS",
+      "dateLabel": "12 nov 1980 · hora UTC no publicada",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/iapetus/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02268/PIA02268.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/iapetus-cassini.jpg",
+      "local": true,
+      "credit": "NASA/JPL",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave. Distancia publicada respecto al centro: 3200000 km; dirección incompleta.",
+      "distanceKm": 3200000,
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "hyperion-cassini",
+      "body": "m607",
+      "title": "Hiperión desde Cassini · filtro azul",
+      "mission": "Cassini / ISS",
+      "dateLabel": "16 sep 2011 · hora UTC no publicada",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/spongy-hyperion/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia14/pia14580/PIA14580.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/hyperion-cassini.jpg",
+      "local": true,
+      "credit": "NASA/JPL-Caltech/Space Science Institute",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave. Distancia publicada respecto al centro: 88000 km; dirección incompleta.",
+      "distanceKm": 88000,
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "phoebe-cassini",
+      "body": "m609",
+      "title": "Febe desde Cassini",
+      "mission": "Cassini / ISS",
+      "dateLabel": "11 jun 2004 · mosaico de dos tomas",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/a-view-to-the-south/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia06/pia06074/PIA06074.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/phoebe-cassini.jpg",
+      "local": true,
+      "credit": "NASA/JPL/Space Science Institute",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave. Distancia publicada respecto al centro: 13000 km; dirección incompleta.",
+      "distanceKm": 13000,
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "miranda-voyager",
+      "body": "m705",
+      "title": "Miranda desde Voyager 2",
+      "mission": "Voyager 2 / ISS",
+      "dateLabel": "1986 · hora no publicada",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/miranda/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia02/pia02217/PIA02217.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/miranda-voyager.jpg",
+      "local": true,
+      "credit": "NASA/JPL",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave.",
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "ariel-voyager",
+      "body": "m701",
+      "title": "Ariel desde Voyager 2",
+      "mission": "Voyager 2 / ISS",
+      "dateLabel": "24 ene 1986 · hora UTC no publicada",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/ariel-at-voyager-closest-approach/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00037/PIA00037.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/ariel-voyager.jpg",
+      "local": true,
+      "credit": "NASA/JPL",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave. Distancia publicada respecto al centro: 130000 km; dirección incompleta.",
+      "distanceKm": 130000,
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "titania-voyager",
+      "body": "m703",
+      "title": "Titania desde Voyager 2",
+      "mission": "Voyager 2 / ISS",
+      "dateLabel": "24 ene 1986 · composición de dos tomas",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/titania-highest-resolution-voyager-picture/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00039/PIA00039.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/titania-voyager.jpg",
+      "local": true,
+      "credit": "NASA/JPL",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave. Distancia publicada respecto al centro: 369000 km; dirección incompleta.",
+      "distanceKm": 369000,
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "oberon-voyager",
+      "body": "m704",
+      "title": "Oberón desde Voyager 2",
+      "mission": "Voyager 2 / ISS",
+      "dateLabel": "24 ene 1986 · poco después de 11:30 UTC",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/oberon-at-voyager-closest-approach/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00034/PIA00034.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/oberon-voyager.jpg",
+      "local": true,
+      "credit": "NASA/JPL",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave. Distancia publicada respecto al centro: 660000 km; dirección incompleta.",
+      "distanceKm": 660000,
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "umbriel-voyager",
+      "body": "m702",
+      "title": "Umbriel en el retrato de las cinco lunas de Urano",
+      "mission": "Voyager 2 / ISS",
+      "dateLabel": "1986 · montaje de varias tomas",
+      "placement": "orbital",
+      "source": "https://science.nasa.gov/photojournal/uranus-montage-of-uranus-five-largest-satellites/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia01/pia01361/PIA01361.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/umbriel-voyager.jpg",
+      "local": true,
+      "credit": "NASA/JPL",
+      "accuracy": "Fotografía histórica. Vector de cámara no instalado: el icono orbital es una referencia visual, no una efeméride de la nave.",
+      "cameraPositionKind": "orbital-reference"
+    },
+    {
+      "id": "phobos",
+      "body": "m401",
+      "title": "Fobos desde la superficie de Marte",
+      "mission": "Mars Pathfinder / IMP",
+      "dateLabel": "1997 · sol 56 de Pathfinder",
+      "placement": "surface",
+      "source": "https://science.nasa.gov/photojournal/phobos/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00997/PIA00997.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/phobos.jpg",
+      "local": true,
+      "credit": "NASA/JPL",
+      "accuracy": "Cámara en el lugar de aterrizaje de Pathfinder en Marte (posición aproximada). El objeto observado es Fobos; la cámara no está sobre esa luna.",
+      "cameraBody": "mars",
+      "lat": 19.13,
+      "lon": -33.22,
+      "locationSource": "https://science.nasa.gov/mission/mars-pathfinder/",
+      "cameraPositionKind": "surface-approximate"
+    },
+    {
+      "id": "deimos",
+      "body": "m402",
+      "title": "Deimos desde la superficie de Marte",
+      "mission": "Mars Pathfinder / IMP",
+      "dateLabel": "1997 · sol 4 de Pathfinder",
+      "placement": "surface",
+      "source": "https://science.nasa.gov/photojournal/deimos/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00996/PIA00996.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/deimos.jpg",
+      "local": true,
+      "credit": "NASA/JPL",
+      "accuracy": "Cámara en el lugar de aterrizaje de Pathfinder en Marte (posición aproximada). El objeto observado es Deimos; la cámara no está sobre esa luna.",
+      "cameraBody": "mars",
+      "lat": 19.13,
+      "lon": -33.22,
+      "locationSource": "https://science.nasa.gov/mission/mars-pathfinder/",
+      "cameraPositionKind": "surface-approximate"
+    },
+    {
+      "id": "apollo11",
+      "body": "m301",
+      "title": "Buzz Aldrin en la superficie lunar",
+      "mission": "Apollo 11 / cámara Hasselblad",
+      "dateLabel": "21 jul 1969 UTC · hora de captura no indicada en esta ficha",
+      "placement": "surface",
+      "lat": 0.674,
+      "lon": 23.473,
+      "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/a11_h_40_5903.html",
+      "url": "https://nssdc.gsfc.nasa.gov/imgcat/hires/a11_h_40_5903.gif",
+      "credit": "NASA · Neil Armstrong · AS11-40-5903",
+      "accuracy": "Cámara de Armstrong cerca de la base Tranquility. Coordenadas aproximadas del lugar de aterrizaje; no son una posición exacta reconstruida del fotógrafo.",
+      "image": "assets/photos/apollo11.jpg",
+      "local": true,
+      "locationSource": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.postland.html"
+    },
+    {
+      "id": "venera9",
+      "body": "venus",
+      "title": "Venera 9: primera panorámica desde el suelo",
+      "mission": "Venera 9 / cámaras de televisión",
+      "dateLabel": "22 oct 1975 · día publicado, sin hora de la toma",
+      "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v09_lander_raw.html",
+      "url": "https://nssdc.gsfc.nasa.gov/imgcat/hires/v09_lander_raw.jpg",
+      "credit": "Programa Venera / Academia de Ciencias de la URSS · archivo NASA NSSDCA. El archivo advierte que no necesariamente es dominio público.",
+      "placement": "surface",
+      "accuracy": "Sitio aproximado 32° N, 291° E, según NASA Deep Space Chronicle. La ficha fotográfica histórica rotula erróneamente S. No es una ubicación centimétrica.",
+      "image": "assets/photos/venera9.jpg",
+      "local": true,
+      "lat": 32,
+      "lon": 291,
+      "positionSource": "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4524.pdf"
+    },
+    {
+      "id": "venera9-10",
+      "body": "venus",
+      "title": "Venera 9 y 10: comparación de ambos suelos",
+      "mission": "Venera 9 y Venera 10",
+      "dateLabel": "22 y 25 oct 1975 · dos misiones, dos sitios",
+      "source": "https://nssdc.gsfc.nasa.gov/photo_gallery/photogallery-venus.html",
+      "url": "https://nssdc.gsfc.nasa.gov/image/planetary/venus/venera9-10.jpg",
+      "credit": "Programa Venera / archivo NASA NSSDCA; no necesariamente dominio público.",
+      "placement": "surface",
+      "accuracy": "Marcador del sitio aproximado de Venera 10, 15,42° N, 291,51° E. La lámina incluye también Venera 9, que aterrizó en otro sitio.",
+      "image": "assets/photos/venera9-10.jpg",
+      "local": true,
+      "lat": 15.42,
+      "lon": 291.51,
+      "positionSource": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2004JE002307"
+    },
+    {
+      "id": "venera13",
+      "body": "venus",
+      "title": "Venera 13: panorámica en color de la superficie",
+      "mission": "Venera 13 / telefotómetros",
+      "dateLabel": "1 mar 1982 · día publicado, sin hora de la toma",
+      "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v13_vg261_262.html",
+      "url": "https://nssdc.gsfc.nasa.gov/image/planetary/venus/venera13.jpg",
+      "credit": "Programa Venera / Academia de Ciencias de la URSS · archivo NASA NSSDCA; no necesariamente dominio público.",
+      "placement": "surface",
+      "accuracy": "Sitio aproximado 7,5° S, 303° E. Composición de filtros: el color bajo la atmósfera de Venus tiene incertidumbre.",
+      "image": "assets/photos/venera13.jpg",
+      "local": true,
+      "lat": -7.5,
+      "lon": 303
+    },
+    {
+      "id": "venera14",
+      "body": "venus",
+      "title": "Venera 14: rocas y partes del módulo",
+      "mission": "Venera 14 / telefotómetros",
+      "dateLabel": "5 mar 1982 · día publicado, sin hora de la toma",
+      "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/v14_yg06848.html",
+      "url": "https://nssdc.gsfc.nasa.gov/image/planetary/venus/venera14.jpg",
+      "credit": "Programa Venera / Agencia Espacial Rusa · archivo NASA NSSDCA, YG06848; no necesariamente dominio público.",
+      "placement": "surface",
+      "accuracy": "Sitio aproximado 13° S, 310° E. Panorámicas en blanco y negro, no una vista orbital.",
+      "image": "assets/photos/venera14.jpg",
+      "local": true,
+      "lat": -13,
+      "lon": 310
+    },
+    {
+      "id": "neptune-disk",
+      "body": "neptune",
+      "title": "Neptuno: último disco completo de Voyager 2",
+      "mission": "Voyager 2 / ISS",
+      "dateLabel": "agosto de 1989 · 4 días y 20 horas antes del acercamiento",
+      "source": "https://science.nasa.gov/resource/neptune-full-disk-view/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/p/i/a/0/PIA01492.jpg",
+      "credit": "NASA/JPL · composición o filtro según la ficha oficial",
+      "placement": "orbital",
+      "accuracy": "Dirección orbital ilustrativa; sin trayectoria SPICE de la cámara. La distancia se indica solo cuando está publicada. No se asignan al vehículo las coordenadas de la Mancha Oscura que aparece fotografiada.",
+      "image": "assets/photos/neptune-disk.jpg",
+      "local": true,
+      "distanceKm": 7081114
+    },
+    {
+      "id": "neptune-triton",
+      "body": "neptune",
+      "title": "Neptuno y Tritón en el mismo encuadre",
+      "mission": "Voyager 2 / ISS",
+      "dateLabel": "3 jul 1989 · día publicado",
+      "source": "https://science.nasa.gov/photojournal/neptune-and-triton/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia01/pia01491/PIA01491.jpg",
+      "credit": "NASA/JPL · composición o filtro según la ficha oficial",
+      "placement": "orbital",
+      "accuracy": "Dirección orbital ilustrativa; sin trayectoria SPICE de la cámara. La distancia se indica solo cuando está publicada. No se asignan al vehículo las coordenadas de la Mancha Oscura que aparece fotografiada.",
+      "image": "assets/photos/neptune-triton.jpg",
+      "local": true,
+      "distanceKm": 76000000
+    },
+    {
+      "id": "neptune-clear",
+      "body": "neptune",
+      "title": "Neptuno a través del filtro transparente",
+      "mission": "Voyager 2 / ISS",
+      "dateLabel": "23 jul 1989 · día publicado",
+      "source": "https://science.nasa.gov/photojournal/neptune-through-a-clear-filter/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia01/pia01999/PIA01999.jpg",
+      "credit": "NASA/JPL · composición o filtro según la ficha oficial",
+      "placement": "orbital",
+      "accuracy": "Dirección orbital ilustrativa; sin trayectoria SPICE de la cámara. La distancia se indica solo cuando está publicada. No se asignan al vehículo las coordenadas de la Mancha Oscura que aparece fotografiada.",
+      "image": "assets/photos/neptune-clear.jpg",
+      "local": true,
+      "distanceKm": 47000000
+    },
+    {
+      "id": "pluto-haze",
+      "body": "pluto",
+      "title": "La bruma azul de Plutón",
+      "mission": "New Horizons / Ralph-MVIC",
+      "dateLabel": "14 jul 2015 · observaciones del encuentro",
+      "source": "https://science.nasa.gov/photojournal/plutos-blue-sky/",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia19/pia19964/jpeg/PIA19964.jpg",
+      "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
+      "placement": "orbital",
+      "accuracy": "Dirección orbital ilustrativa; sin trayectoria SPICE de la cámara. La distancia se indica solo cuando está publicada.",
+      "image": "assets/photos/pluto-haze.jpg",
+      "local": true
+    },
+    {
+      "id": "jupiter-portrait",
+      "body": "jupiter",
+      "title": "Retrato de Júpiter en color próximo al natural",
+      "mission": "Cassini / ISS",
+      "dateLabel": "29 dic 2000 · mosaico",
+      "source": "https://science.nasa.gov/photojournal/cassini-jupiter-portrait/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia04/pia04866/PIA04866.jpg",
+      "credit": "NASA/JPL-Caltech/SSI",
+      "placement": "orbital",
+      "accuracy": "Dirección orbital ilustrativa; sin trayectoria SPICE de la cámara. La distancia se indica solo cuando está publicada.",
+      "image": "assets/photos/jupiter-portrait.jpg",
+      "local": true,
+      "distanceKm": 10000000
+    },
+    {
+      "id": "jupiter-crescent",
+      "body": "jupiter",
+      "title": "Cassini se despide de Júpiter",
+      "mission": "Cassini / ISS",
+      "dateLabel": "15 ene 2001 · mosaico",
+      "source": "https://science.nasa.gov/photojournal/cassinis-farewell-to-jupiter/",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia03/pia03451/jpeg/PIA03451.jpg",
+      "credit": "NASA/JPL-Caltech/SSI",
+      "placement": "orbital",
+      "accuracy": "Dirección orbital ilustrativa; sin trayectoria SPICE de la cámara. La distancia se indica solo cuando está publicada.",
+      "image": "assets/photos/jupiter-crescent.jpg",
+      "local": true,
+      "distanceKm": 18300000
+    },
+    {
+      "id": "saturn-earth",
+      "body": "saturn",
+      "title": "El día que la Tierra sonrió",
+      "mission": "Cassini / ISS",
+      "dateLabel": "19 jul 2013 · mosaico",
+      "source": "https://science.nasa.gov/resource/the-day-the-earth-smiled/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/d/dayearthsmiled1200w.jpg",
+      "credit": "NASA/JPL-Caltech/SSI",
+      "placement": "orbital",
+      "accuracy": "Dirección orbital ilustrativa; sin trayectoria SPICE de la cámara. La distancia se indica solo cuando está publicada.",
+      "image": "assets/photos/saturn-earth.jpg",
+      "local": true
+    },
+    {
+      "id": "pluto-departure",
+      "body": "pluto",
+      "title": "Capas de bruma al alejarse de Plutón",
+      "mission": "New Horizons / LORRI y Ralph",
+      "dateLabel": "14 jul 2015 · observaciones del encuentro",
+      "source": "https://science.nasa.gov/resource/blue-rays-new-horizons-high-res-farewell-to-pluto/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/p/i/a/2/PIA21590.jpg",
+      "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
+      "placement": "orbital",
+      "accuracy": "Dirección orbital ilustrativa; sin trayectoria SPICE de la cámara. La distancia se indica solo cuando está publicada.",
+      "image": "assets/photos/pluto-departure.jpg",
+      "local": true,
+      "distanceKm": 200000
+    },
+    {
+      "id": "apollo15-rover",
+      "body": "m301",
+      "title": "Apollo 15: el módulo Falcon y el rover",
+      "mission": "Apollo 15 / Hasselblad",
+      "dateLabel": "julio–agosto de 1971 · EVA en Hadley-Apennine",
+      "placement": "surface",
+      "lat": 26.132,
+      "lon": 3.634,
+      "source": "https://www.nasa.gov/image-article/apollo-15-lunar-module-rover/",
+      "url": "https://www.nasa.gov/wp-content/uploads/2023/03/574954main_GPN-2000-001140_full.jpg",
+      "credit": "NASA/JSC",
+      "accuracy": "Sitio aproximado del módulo Falcon. El fotógrafo caminaba por el área; no se conoce aquí su posición exacta.",
+      "image": "assets/photos/apollo15-rover.jpg",
+      "local": true
+    }
+  ],
+  "version": "3.0",
+  "habitability": [
+    "https://oceanworldslab.jpl.nasa.gov/research/",
+    "https://science.nasa.gov/missions/europa-clipper/europa-a-world-of-ice-with-potential-for-life/",
+    "https://science.nasa.gov/solar-system/10-things-unsolved-mysteries-of-saturns-moons/",
+    "https://astrobiology.nasa.gov/news/the-habitability-of-titan-and-its-ocean/"
+  ],
+  "surface_maps": [
+    {
+      "id": "m301",
+      "texture": "maps/lunar/color-2048.jpg",
+      "normal": "maps/lunar/normal-object-2048.webp",
+      "normalSpace": "object",
+      "source": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_16k.tif",
+      "sourcePage": "https://svs.gsfc.nasa.gov/4720/",
+      "credit": "NASA Scientific Visualization Studio / Ernie Wright; NASA/GSFC/Arizona State University, LRO LROC WAC and LOLA; NASA/GSFC Lunar Orbiter Laser Altimeter team / David E. Smith",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "maximumResolution": [
+        16384,
+        8192
+      ],
+      "centerLongitude": 0,
+      "revision": "NASA SVS CGI Moon Kit 2019 / LOLA LDEM64 V3.1",
+      "note": "Mosaico lunar NASA LROC con detalle de color hasta 16K (≈666 m/píxel en el ecuador). Normales de altimetría LOLA de hasta 8K; los polos tienen menor detalle fotográfico. Carga progresiva según cámara y dispositivo.",
+      "relief": "Normales en espacio objeto calculadas de LOLA LDEM64 (≈474 m/celda de origen), con métrica esférica y sin exageración; no se deducen alturas del brillo. La malla tiene menor resolución que los mapas.",
+      "dem": {
+        "width": 1440,
+        "height": 720,
+        "file": "maps/lunar/height-4ppd.i16",
+        "encoding": "int16-le",
+        "scaleKm": 0.0005,
+        "units": "km",
+        "referenceRadiusKm": 1737.4,
+        "centerLongitude": 0,
+        "source": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_64.img",
+        "labelSource": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_64.lbl",
+        "referenceFrame": "DE421 Mean Earth/Polar Axis",
+        "minKm": -8.6735,
+        "maxKm": 10.478,
+        "sampling": "Derivado por promedio del DEM64; alturas signed16 ×0,0005 km. Centro0E, norte arriba. Variantes4/8/16px por grado.",
+        "variants": [
+          {
+            "ppd": 4,
+            "file": "maps/lunar/height-4ppd.i16",
+            "predictor": null,
+            "compression": null
+          },
+          {
+            "ppd": 8,
+            "file": "maps/lunar/height-8ppd.i16.gz",
+            "predictor": "row-delta-int16",
+            "compression": "gzip"
+          },
+          {
+            "ppd": 16,
+            "file": "maps/lunar/height-16ppd.i16.gz",
+            "predictor": "row-delta-int16",
+            "compression": "gzip"
+          }
+        ]
+      },
+      "lod": [
+        {
+          "size": 2048,
+          "color": "maps/lunar/color-2048.jpg",
+          "normal": "maps/lunar/normal-object-2048.webp"
+        },
+        {
+          "size": 4096,
+          "color": "maps/lunar/color-4096.jpg",
+          "normal": "maps/lunar/normal-object-4096.webp"
+        },
+        {
+          "size": 8192,
+          "color": "maps/lunar/color-8192.jpg",
+          "normal": "maps/lunar/normal-object-8192.webp"
+        },
+        {
+          "size": 16384,
+          "color": "maps/lunar/color-16384.jpg",
+          "normal": "maps/lunar/normal-object-8192.webp"
+        }
+      ],
+      "derivedFiles": {
+        "maps/lunar/height-4ppd.i16": "bad31310032564cd9022ec115d572fddb47c94207f87d9ec16d9361d9f979f84",
+        "maps/lunar/height-8ppd.i16.gz": "4f2831afbd59088c7f84ee2b50aed7b090027ce19bdce5ce377ea2e04d4b52ed",
+        "maps/lunar/height-16ppd.i16.gz": "30b1e0b57eaa31cf32cec21a8ef7218896d19ea95af08b45ac0b95f307356c19",
+        "maps/lunar/color-16384.jpg": "27b311cdeb2bc1e0eb802d13bf16e5d6c5fd3df962d6d7f0da3173301bbaca66",
+        "maps/lunar/color-8192.jpg": "f3e9ea3fc20a7260d5c41897205645806c70bdeedd97fabc257d74a185a0d9a8",
+        "maps/lunar/color-4096.jpg": "dbcd1c75980af756dce55589c3cce50d84258e037ec370bab70e481c30dfa72f",
+        "maps/lunar/color-2048.jpg": "25df753315b169a6c9baaa20ab2872dfa329b3c28f83beff486063f3cf1fb0e1",
+        "maps/lunar/normal-object-2048.webp": "5c9aa03e0b786dfc8b7c2f021500eaf5549a169aa30e5123b75fa2991421858a",
+        "maps/lunar/normal-object-4096.webp": "d9b4a8eeed7a84b745b4a728b86ce4624b0bd42e327fec45f85fc3485fd5892b",
+        "maps/lunar/normal-object-8192.webp": "194b302cc458489a40504d58f2aa04cfe98e24e3fbcc808216d5458808cc7438"
+      },
+      "processing": "JPEG94 sin enfoque artificial para color; normales WebP sin pérdidas desde DEM64, gradientes en km y distancias esféricas. Relieve real sin exageración. GeometríaLOD y carga por demanda; no se añaden cráteres sintéticos."
+    },
+    {
+      "id": "m401",
+      "texture": "maps/phobos.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/phobos.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: 2019 Askaniy Anpilogov\nSPDX-FileCopyrightText: Stooke. P., Stooke Small Bodies Maps V3.0. MULTI-SA-MULTI-6-STOOKEMAPS-V3.0. NASA Planetary Data System, 2015\n\nSPDX-License-Identifier: CC-BY-3.0\n",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/phobos.jpg": "4f4263d86863885052e946ab1ab6951d329c623e01426ab6c44268080d1f9a8a"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m402",
+      "texture": "maps/deimos.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/deimos.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: Stooke. P., Stooke Small Bodies Maps V3.0. MULTI-SA-MULTI-6-STOOKEMAPS-V3.0. NASA Planetary Data System, 2015.\n\nSPDX-License-Identifier: CC0-1.0\n",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/deimos.jpg": "949c9c1784e2b831e45350011129cb3360074baaa0ebe648ef86e5c78132ffc3"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m501",
+      "texture": "maps/io.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/io.png",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: 2024-2025 ItzImcool\nSPDX-FileCopyrightText: NASA/JPL-Caltech/ASI/USGS\nSPDX-FileCopyrightText: NASA / JPL / SwRI / MSSS / Gerald Eichstädt / Jason Perry / John Rogers\nSPDX-FileCopyrightText: 2026 AstroChara\n\nSPDX-License-Identifier: CC-BY-4.0\n",
+      "note": "USGS Voyager/Galileo y reproyecciones Juno; contraste y color procesados.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/io.jpg": "e7ac2d0e344d99bf384086ec105c5b75554256293142c6259b744232d016275f"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m502",
+      "texture": "maps/europa.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/europa.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+      "note": "Mosaico Voyager/Galileo procesado por J. van Vliet.",
+      "resolution": [
+        4096,
+        2048
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/europa.jpg": "52a0c8cc4280798f7212abafff83aa524282705c52e20f0c4d30fd655ab9408a"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m503",
+      "texture": "maps/ganymede.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/ganymede.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: 2019 Askaniy Anpilogov\nSPDX-FileCopyrightText: NASA/JPL-Caltech/ASI/USGS\nSPDX-FileCopyrightText: NASA/JPL-Caltech/Björn Jónsson\nSPDX-FileCopyrightText: NASA/JPL-Caltech/SwRI/MSSS/Brian Swift\n\nSPDX-License-Identifier: CC-BY-3.0\n",
+      "note": "USGS y Juno; uniones de mosaicos y cobertura variable.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/ganymede.jpg": "203d442220c6cf3419763a5b41e89be8fa3f7993dd805c96dbd2368cff928d60"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m504",
+      "texture": "maps/callisto.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/callisto.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/callisto.jpg": "f96f5cb8a4f130695c7a578edb5ba3db92ce7ca2dc559fd25fb627fd39f5211c"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m505",
+      "texture": "maps/amalthea.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/lores/amalthea.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: 2024 ItzImcool\n\nSPDX-License-Identifier: CC-BY-4.0\n",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        1024,
+        512
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/amalthea.jpg": "e916b150080dc9eaf3c0d02cd2900ad94734d9524c2233e60c91d727cde3e217"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m516",
+      "texture": "maps/metis.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/lores/metis.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: 2024 ItzImcool\n\nSPDX-License-Identifier: CC-BY-4.0\n",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        1024,
+        512
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/metis.jpg": "b575e9465cec5fae059413844a99755b0e1f5c852c72deb3da9e88818069b983"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m514",
+      "texture": "maps/thebe.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/lores/thebe.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: 2024 ItzImcool\n\nSPDX-License-Identifier: CC-BY-4.0\n",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        1024,
+        512
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/thebe.jpg": "bea56b3ebecf0bf2e250d6ba9219df56b49fce3cb5dfe389e7712a207edd90a4"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m601",
+      "texture": "maps/mimas.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/mimas.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/mimas.jpg": "f8a618ddff1c0eedcb246407c75bb7b5cf9a6f737e79f5584fc0e3690e8a9a0c"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m602",
+      "texture": "maps/enceladus.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/enceladus.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/enceladus.jpg": "319651cf6dabde43191053744e479ef83d6c8edc34e77a9cb01a49ff94a4ca38"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m603",
+      "texture": "maps/tethys.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/tethys.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "normal": "maps/tethys-normal.png",
+      "relief": "Normales derivadas de modelos de forma de Rob Gaskell; sombreado, no desplazamiento geométrico global.",
+      "derivedFiles": {
+        "maps/tethys.jpg": "7ce0a88b7d26180cef06abac50d63007e4a1f24e28dc78de429ae9abf8be3532",
+        "maps/tethys-normal.png": "dd5aa15dd04c9d4d1ee47573e43492dfa10dbb3e137ded1c3679314a5a5fdb51"
+      },
+      "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/tethys-normal.png",
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m604",
+      "texture": "maps/dione.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/dione.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "normal": "maps/dione-normal.png",
+      "relief": "Normales derivadas de modelos de forma de Rob Gaskell; sombreado, no desplazamiento geométrico global.",
+      "derivedFiles": {
+        "maps/dione.jpg": "5406f5cdcd895c3985ffc88008d59221e32ba6c1af2e6f9684dff253ffb16f54",
+        "maps/dione-normal.png": "77af8733c5ef9684c9560ec100968e83c923c74c435c1a49333befc529382793"
+      },
+      "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/dione-normal.png",
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m605",
+      "texture": "maps/rhea.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/rhea.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/rhea.jpg": "0318376e03540eac8f96881a123faa70a81efab1cc99ff4b9da893066861ddec"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m606",
+      "texture": "maps/titan-iss-ir.jpg",
+      "source": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia22/pia22770/PIA22770.jpg",
+      "sourcePage": "https://science.nasa.gov/photojournal/titan-mosaic-the-surface-under-the-haze/",
+      "revision": "PIA22770 · 2018-12-06",
+      "credit": "NASA/JPL-Caltech/Univ. Arizona · Cassini ISS · PIA22770",
+      "note": "Sin atmósfera: mosaico observacional Cassini ISS a 938 nm, en escala de grises infrarroja. Distingue dunas y mares/lagos polares; no representa color visible ni altitud. Con atmósfera: bruma que oculta el terreno.",
+      "resolution": [
+        4096,
+        2048
+      ],
+      "centerLongitude": 0,
+      "cloudTexture": "maps/titan-clouds.jpg",
+      "derivedFiles": {
+        "maps/titan-iss-ir.jpg": "b34a73fcd7dffe24a69f61eed9b92dc9b7a12e863499437c41120037dc72c66e",
+        "maps/titan-clouds.jpg": "658fa6aaddcc1a81cc775ed50b724e961af6e9141157ab36047fe26cff13afc8"
+      },
+      "processing": "Reescalado de 5760×2880 a 4096×2048. Sin fabricar alturas a partir del brillo. Desplazamiento circular de 180° para centrar 0° E, sin reflejar: registro con la cartografía Cassini anterior (correlación de albedo 0,721 frente a −0,021 sin desplazar).",
+      "projectionSource": "https://docs.planetary-coverage.org/stable/maps/index.html"
+    },
+    {
+      "id": "m607",
+      "texture": "maps/hyperion.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/hyperion.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: 2024, 2026 ItzImcool\n\nSPDX-License-Identifier: CC-BY-4.0\n",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/hyperion.jpg": "22f0308048484105a9a548c339355390483ddf3725af04aaa4c5e6eb3a2125cb"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m608",
+      "texture": "maps/iapetus.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/iapetus.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/iapetus.jpg": "c81006521f3848bc5da1e4f8a08ede116f2a5d414d28305250a63942d4b6aadb"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m609",
+      "texture": "maps/phoebe.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/phoebe.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/phoebe.jpg": "7d8a101a124eb0a4eeb314dcee26f2bd90fead231f7e9f27a14fbab76695bc62"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m610",
+      "texture": "maps/janus.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/lores/janus.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        512,
+        256
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/janus.jpg": "b1e74328edd1d2c3f15db48b0cdf7fe4d214ae6299c79ddea81dc0e5de6c8b7d"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m611",
+      "texture": "maps/epimetheus.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/lores/epimetheus.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        1024,
+        512
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/epimetheus.jpg": "4b8ac58ef802a0d05d5adfe059fd81807d92214987fe25350d5cf93eadbe1313"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m616",
+      "texture": "maps/prometheus.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/lores/prometheus.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        512,
+        256
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/prometheus.jpg": "d9dd9fefe61f3b8b93a236f18211cf793da8a8fa537fff6a2b3fbdcdf4096283"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m701",
+      "texture": "maps/ariel.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/ariel.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: 2024-2026 ItzImcool\nSPDX-FileCopyrightText: 2020 Paul Schenk\nSPDX-FileCopyrightText: NASA / JPL / Ted Stryk\n\nSPDX-License-Identifier: CC-BY-SA-4.0\n",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/ariel.jpg": "734771ed7ad9237c8df049f9a48f2ad23dc2d26b316a12f02c51c68a710679b8"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m702",
+      "texture": "maps/umbriel.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/umbriel.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: 2025-2026 ItzImcool\nSPDX-FileCopyrightText: 2020 Paul Schenk\nSPDX-FileCopyrightText: 2006 Phil Stooke\nSPDX-FileCopyrightText: NASA / JPL / Ted Stryk\n\nSPDX-License-Identifier: CC-BY-SA-4.0\n",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/umbriel.jpg": "43568f43027d69cf761dcd7edc70398ed6d4fffed53c821ecefced5b138a0d16"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m703",
+      "texture": "maps/titania.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/titania.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: 2025-2026 ItzImcool\nSPDX-FileCopyrightText: 2020 Paul Schenk\nSPDX-FileCopyrightText: NASA / JPL / Ted Stryk\n\nSPDX-License-Identifier: CC-BY-SA-4.0\n",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/titania.jpg": "3a29f7f85fbe51cd0caf880615dfe61cde140bdf98a92724660d9ba47d64b973"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m704",
+      "texture": "maps/oberon.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/oberon.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: 2025-2026 ItzImcool\nSPDX-FileCopyrightText: 2020 Paul Schenk\nSPDX-FileCopyrightText: NASA / JPL / Ted Stryk\n\nSPDX-License-Identifier: CC-BY-SA-4.0\n",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/oberon.jpg": "d42ef67882b5fabd5e96d0d2683bba5ba6424481da23094eddfdbd9d676aab32"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m705",
+      "texture": "maps/miranda.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/miranda.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: 2025-2026 ItzImcool\nSPDX-FileCopyrightText: 2020 Paul Schenk\nSPDX-FileCopyrightText: NASA / JPL / Ted Stryk\n\nSPDX-License-Identifier: CC-BY-SA-4.0\n",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/miranda.jpg": "2eccfa3cab67b85f189290366c0a8810a0d7cdb8bbe106e6195d00ecb4e0091a"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m715",
+      "texture": "maps/puck.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/puck.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: 2018 Askaniy Anpilogov\nSPDX-FileCopyrightText: 2004 Evan Davis\n\nSPDX-License-Identifier: CC-BY-3.0\n",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/puck.jpg": "db186ee911139b7e8fb151498e634aba4ca131296647ea5d6f401bc453a464ee"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m801",
+      "texture": "maps/triton.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/triton.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: 2018 Askaniy Anpilogov\nSPDX-FileCopyrightText: NASA/JPL-Caltech/ASI/USGS\n\nSPDX-License-Identifier: CC-BY-3.0\n",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/triton.jpg": "d07497f732e5d0d9d213c0a0e2097e3f38426bf8d6cc6b7c5a60ece77daf8bbf"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m808",
+      "texture": "maps/proteus.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/lores/proteus.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        1024,
+        512
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/proteus.jpg": "67a7e9cb6894a4df2e2a5a789092cb1ce09e7cefcdfb5bd78948b8bc93777641"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m807",
+      "texture": "maps/larissa.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/lores/larissa.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "Créditos de datos: NASA/JPL/USGS y autores del mosaico, descritos en el README de CelestiaContent. Uso bajo las condiciones del contenido original JPL.",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        1024,
+        512
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/larissa.jpg": "53dcf45b07f7450ac65ac59fdcd582ab41354851a8c257ca0a185a47c62282b4"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "pluto",
+      "texture": "maps/pluto.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/pluto.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: 2018 Askaniy Anpilogov\n\nSPDX-License-Identifier: CC-BY-NC-SA-3.0\n",
+      "note": "Mosaico basado en New Horizons/NASA y USGS; resolución y cobertura desiguales.",
+      "resolution": [
+        4096,
+        2048
+      ],
+      "centerLongitude": 0,
+      "normal": "maps/pluto-normal.png",
+      "relief": "Normales derivadas de DEM USGS; sombreado, no desplazamiento geométrico global.",
+      "derivedFiles": {
+        "maps/pluto.jpg": "291cefad904ee3ea139a23d8feff678ee65513643bcb422903bdcef1ad10d273",
+        "maps/pluto-normal.png": "4c5f71ad1b6358aa2d6011615e9206032ce0cef544c54407c5d805bbf1ed8772"
+      },
+      "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/pluto-normal.png",
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m901",
+      "texture": "maps/charon.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/hires/charon.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: 2018 Askaniy Anpilogov\n\nSPDX-License-Identifier: CC-BY-NC-SA-3.0\n",
+      "note": "Mosaico New Horizons/USGS; áreas no observadas completadas con cartografía de menor resolución.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "normal": "maps/charon-normal.png",
+      "relief": "Normales derivadas de DEM USGS; sombreado, no desplazamiento geométrico global.",
+      "derivedFiles": {
+        "maps/charon.jpg": "2f8c0c20a30acfb84ca2bcbaff0d40341f2a19fd7b4fa4efd7b42970f9a70524",
+        "maps/charon-normal.png": "27fac51aa35f7ab0f67c04e8d665f812df74bc4498e0354adb4bcee11fbcb4bf"
+      },
+      "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/charon-normal.png",
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m902",
+      "texture": "maps/nix.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/nix.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: 2022 Askaniy Anpilogov\n\nSPDX-License-Identifier: CC-BY-3.0\n",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        2048,
+        1024
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/nix.jpg": "bfedf7619627b8899333ba51e22348abcd7e9722b16ee9da56d6986c960bd2dd"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "m903",
+      "texture": "maps/hydra.jpg",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/lores/hydra.jpg",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "SPDX-FileCopyrightText: 2022 Askaniy Anpilogov\n\nSPDX-License-Identifier: CC-BY-3.0\n",
+      "note": "Mosaico de observaciones de misiones; cobertura y resolución desiguales. No se añaden detalles geométricos sin datos de elevación.",
+      "resolution": [
+        1024,
+        512
+      ],
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/hydra.jpg": "341a4be07bfeef4a10977202e4f23718a595756da0d54bc485827a434a1f2256"
+      },
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "earth",
+      "texture": "earth.jpg",
+      "normal": "maps/earth-normal.png",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/earth-normal.png",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "Solar System Scope/INOVE CC BY 4.0 (color); NASA/USGS y FarGetaNik/Celestia (normales).",
+      "note": "Mapa cromático Solar System Scope; color y detalles procesados para visualización.",
+      "relief": "Normales de NASA Blue Marble/BMNG procesadas por FarGetaNik; sombreado sin desplazamiento geométrico global.",
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "earth.jpg": "767ee1dc6eb3802699bfccf6f264880f8acd0b80de3191cd24984fe279b07b7c",
+        "maps/earth-normal.png": "c46e467cf67faefac7049bb39ff22c698c67b381ac202c10fa4caaa518b06828"
+      },
+      "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/earth-normal.png",
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "mercury",
+      "texture": "mercury.jpg",
+      "normal": "maps/mercury-normal.png",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mercury-normal.png",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "Solar System Scope/INOVE CC BY 4.0 (color); NASA/USGS y FarGetaNik/Celestia (normales).",
+      "note": "Mapa cromático Solar System Scope; color y detalles procesados para visualización.",
+      "relief": "Normales de DEM USGS procesadas por FarGetaNik; sombreado sin desplazamiento geométrico global.",
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "mercury.jpg": "5a5c80607f643496bac9a631e71957def35ed788895f18b678ac849c2b38e48a",
+        "maps/mercury-normal.png": "408d1c68cefb04dd50cb3b5f6aff2ded3a8484175038d694fc0bb34f428d6e38"
+      },
+      "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mercury-normal.png",
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "venus",
+      "texture": "venus.jpg",
+      "normal": "maps/venus-normal.png",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/venus-normal.png",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "Solar System Scope/INOVE CC BY 4.0 (color); NASA/USGS y FarGetaNik/Celestia (normales).",
+      "note": "Mapa cromático Solar System Scope; color y detalles procesados para visualización.",
+      "relief": "Normales de DEM USGS procesadas por FarGetaNik; sombreado sin desplazamiento geométrico global.",
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "venus.jpg": "225012ad4911730605c4e189ca2a3bf674fce50cc48aab4102b936b47d6991ac",
+        "maps/venus-normal.png": "5a5d4356b0eeb71154da611c98e4193858b21f1f504b0e2113f0d992821cad27"
+      },
+      "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/venus-normal.png",
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    },
+    {
+      "id": "mars",
+      "texture": "mars.jpg",
+      "normal": "maps/mars-normal.png",
+      "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mars-normal.png",
+      "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
+      "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
+      "credit": "Solar System Scope/INOVE CC BY 4.0 (color); NASA/USGS y FarGetaNik/Celestia (normales).",
+      "note": "Mapa cromático Solar System Scope; color y detalles procesados para visualización.",
+      "relief": "Normales de DEM USGS procesadas por FarGetaNik; sombreado sin desplazamiento geométrico global.",
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "mars.jpg": "2d187f3e77a98eaa8cea5f4cc722f633c122ef170b9e94ace6b5fb6cbc3f8e01",
+        "maps/mars-normal.png": "7865e8c65e421116e322fa099cd38b431cd7863cbc277675768f510f850b8e43"
+      },
+      "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mars-normal.png",
+      "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    }
+  ],
+  "atmosphere": "Shader en coordenadas de cámara; brillo de borde estático por tipo de atmósfera. Aproximación visual, no transferencia radiativa.",
+  "flare": "Efecto de cámara limitado a un cono de cinco grados hacia el Sol, atenuado por distancia y anulado a seis UA.",
+  "lunar_elevation": {
+    "width": 1440,
+    "height": 720,
+    "units": "km",
+    "referenceRadiusKm": 1737.4,
+    "centerLongitude": 0,
+    "file": "maps/moon-height.f32",
+    "source": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.img",
+    "labelSource": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_4.lbl",
+    "minKm": -8.8785400390625,
+    "maxKm": 10.5040283203125,
+    "referenceFrame": "DE421 Mean Earth/Polar Axis",
+    "sampling": "4 píxeles por grado, muestras centradas; alturas en km sin exageración vertical"
+  },
+  "planet_reference": "planet-reference.json · NASA NSSDCA, consulta 2026-11-30",
+  "atmospheres": "dispersión visual sobre superficie y limbo en shader frontal, orientada por el Sol; ganancia de brillo del cuerpo de 0,3–2,5 %. Perfiles de color y opacidad propios. Espesores amplificados para visibilidad; no es transferencia radiativa ni una medida del espesor real.",
+  "solar_flare": "haz en Canvas en la posición proyectada del Sol, una sola exposición, halo localizado y rayos; sin círculos fantasma ni velo global. Atenuación angular 4–32 grados y distancia 40–70 UA; también requiere Sol dentro del visor y sin eclipse. Intensidad 0–200 %, sin recortar exposición a 100 %. No equivale al flujo físico 1/r².",
+  "atmosphere_context": [
+    {
+      "source": "https://science.nasa.gov/earth/earth-observatory/measuring-ozone-from-space-shuttle-columbia/",
+      "use": "Dispersión de luz y limbo azul terrestre."
+    },
+    {
+      "source": "https://science.nasa.gov/solar-system/why-uranus-and-neptune-are-different-colors/",
+      "use": "Diferencias cualitativas de bruma y color entre Urano y Neptuno."
+    },
+    {
+      "source": "https://science.nasa.gov/photojournal/plutos-blue-sky/",
+      "use": "Color aproximado de la bruma de Plutón."
+    }
+  ],
+  "body_facts": {
+    "file": "body-facts.json",
+    "reviewedAt": "2026-11-30",
+    "sources": "Fuentes por ficha y por campo; tabla física JPL, fichas NASA, ESA y publicaciones institucionales indicadas.",
+    "knownPhysicalMoons": 47,
+    "unknowns": "Se identifican datos no medidos; no se deducen temperatura o composición a partir de distancia."
+  }
+}
