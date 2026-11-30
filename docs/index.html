@@ -16,7 +16,7 @@
     <script defer src="planet-reference.js?v=11-mars-original"></script>
     <script defer src="Catalog.js?v=11-mars-original"></script>
     <script defer src="body-facts.js?v=11-mars-original"></script>
-    <script defer src="Photos.js?v=11-mars-original"></script>
+    <script defer src="Photos.js?v=12-experience-be779e79a037"></script>
     <script defer src="science.js?v=11-mars-original"></script>
     <script defer src="surfaces.js?v=11-mars-original"></script>
     <script defer src="texture-assets.js?v=11-mars-original"></script>
@@ -25,7 +25,11 @@
     <script defer src="physics.js?v=11-mars-original"></script>
     <script defer src="navigation.js?v=11-mars-original"></script>
     <script defer src="compatible-renderer.js?v=11-mars-original"></script>
-    <script defer src="app.js?v=11-mars-original"></script>
+    <link rel="stylesheet" href="experience.css?v=12-experience-be779e79a037" />
+    <script defer src="stellar-data.js?v=12-experience-be779e79a037"></script>
+    <script defer src="ambient-music.js?v=12-experience-be779e79a037"></script>
+    <script defer src="size-comparison.js?v=12-experience-be779e79a037"></script>
+    <script defer src="app.js?v=12-experience-be779e79a037"></script>
   </head>
   <body>
     <header>
@@ -69,6 +73,7 @@
         <div class="view-buttons">
           <button id="overview" class="active">Sistema solar</button
           ><button id="moon-system">Sistema de lunas</button>
+          <button id="compare-sizes" type="button">Comparar tamaños</button>
         </div>
       </div>
       <div class="workspace">
@@ -178,6 +183,29 @@
               value="1"
             /><output id="flare-gain-value" for="flare-gain">100 %</output>
           </div>
+          <details id="experience-settings" class="experience-settings">
+            <summary>Ajustes de experiencia</summary>
+            <div class="experience-options">
+              <label for="music-source">Música
+                <select id="music-source">
+                  <option value="ambient">Ambiente espacial · original</option>
+                  <option value="youtube">Stellardrone · Eternity (YouTube)</option>
+                </select>
+              </label>
+              <label class="music-switch"><input id="ambient-music" type="checkbox" /> Activar música</label>
+              <label id="music-volume-row" for="music-volume">Volumen
+                <input id="music-volume" type="range" min="0" max="100" value="35" />
+              </label>
+              <p id="music-status" role="status">Desactivada. Podés activarla cuando quieras.</p>
+              <div id="youtube-music" hidden>
+                <div id="youtube-player-slot"></div>
+                <p>Usá los controles de YouTube para reproducir y ajustar el volumen.</p>
+                <a href="https://www.youtube.com/watch?v=FJmAGSTchtM&amp;list=RDXPT-rcxykfM&amp;index=5" target="_blank" rel="noopener noreferrer">Abrir Eternity y su mezcla en YouTube</a>
+              </div>
+              <button id="comparison-settings-open" type="button">Comparar tamaños</button>
+            </div>
+          </details>
+
           <div id="lunar-controls" class="lunar-controls" hidden>
             <label for="lunar-quality">Detalle de texturas</label
             ><select id="lunar-quality">
@@ -246,6 +274,52 @@
               Ajustes
             </button>
           </div>
+          <section id="size-comparison" aria-labelledby="comparison-title" hidden>
+            <div class="comparison-header">
+              <div><p class="eyebrow">A ESCALA</p><h2 id="comparison-title">Comparar tamaños</h2></div>
+              <button id="comparison-close" type="button" aria-label="Volver al sistema solar">Volver al sistema solar</button>
+            </div>
+            <p class="comparison-note">Cuerpos a escala, uno al lado del otro. Explorá con la cámara libre; las separaciones son ilustrativas.</p>
+            <div class="comparison-selectors">
+              <label for="comparison-mode">Comparativa
+                <select id="comparison-mode">
+                  <optgroup label="Sistema solar">
+                    <option value="solar">Sol, planetas y Plutón</option>
+                    <option value="planets">Planetas entre sí</option>
+                    <option value="moons">Planetas y lunas principales</option>
+                    <option value="catalog">Todos los cuerpos con radio conocido</option>
+                  </optgroup>
+                  <optgroup label="Estrellas">
+                    <option value="stellar">Del Sol a las gigantes</option>
+                    <option value="giants">Gigantes y supergigantes</option>
+                    <option value="stars">Todas las estrellas de la comparativa</option>
+                  </optgroup>
+                </select>
+              </label>
+              <label for="comparison-body">Elegir un cuerpo<select id="comparison-body"></select></label>
+            </div>
+            <div class="comparison-layout">
+              <div class="comparison-stage"><div class="comparison-labels" aria-hidden="true"></div></div>
+              <details class="comparison-info" open>
+                <summary><span id="comparison-name">Sol</span><small id="comparison-kind">Estrella</small></summary>
+                <div class="comparison-info-body">
+                  <dl id="comparison-facts"></dl>
+                  <p id="comparison-notes"></p>
+                  <p class="comparison-visual-note">Los tamaños corresponden al disco. Plasma y resplandor son efectos visuales; los colores se aproximan según la temperatura de cada estrella.</p>
+                  <div id="comparison-sources"></div>
+                </div>
+              </details>
+            </div>
+            <div class="comparison-toolbar">
+              <button id="comparison-fit" type="button">Ver todos</button>
+              <button id="comparison-focus" type="button">Centrar seleccionado</button>
+              <button id="comparison-pan" type="button" aria-pressed="false">Desplazar</button>
+              <div class="comparison-zoom"><button id="comparison-zoom-out" type="button" aria-label="Alejar comparativa">−</button><button id="comparison-zoom-in" type="button" aria-label="Acercar comparativa">+</button></div>
+            </div>
+            <p id="comparison-hint" class="comparison-hint"></p>
+            <p id="comparison-status" role="status"></p>
+          </section>
+
           <details class="photo-archive">
             <summary>Fotos y misiones <span id="photo-count"></span></summary>
             <p id="photo-empty" class="note"></p>
@@ -515,6 +589,7 @@
       <p id="photo-accuracy" class="note"></p>
       <div class="photo-actions">
         <a id="photo-source" target="_blank" rel="noopener">Fuente original</a
+        ><a id="photo-video" target="_blank" rel="noopener noreferrer" hidden>Video desde el iPhone</a
         ><button id="photo-time">Ver escena en su fecha</button>
       </div>
     </dialog>

@@ -1,0 +1,99 @@
+/* Música opcional y comparación en el espacio principal. */
+.experience-settings{margin:14px 18px;padding:12px 15px;border:1px solid var(--border);border-radius:12px;background:#10131e}
+.experience-settings>summary{cursor:pointer;font-weight:600;min-height:28px}
+.experience-options{display:grid;gap:14px;padding-top:14px;max-width:560px}
+.experience-options>label{display:grid;gap:6px;font-size:14px}
+#music-volume-row[hidden],#youtube-music[hidden],#photo-video[hidden]{display:none}
+.experience-options select,.comparison-selectors select{width:100%;min-width:0;max-width:100%;min-height:44px;border:1px solid var(--border);border-radius:9px;background:#191b2a;color:var(--text);padding:8px;font:inherit}
+.experience-options>.music-switch{display:flex;align-items:center;gap:10px;min-height:44px}
+.music-switch input{width:20px;height:20px;accent-color:var(--primary)}
+#music-volume{width:100%;min-height:34px;accent-color:var(--primary)}
+#music-status,#youtube-music p{font-size:14px;color:var(--muted);margin:0}
+#youtube-player-slot iframe{display:block;width:100%;height:230px;min-height:200px;min-width:200px;border:0;border-radius:10px;background:#080a10}
+#youtube-music{display:grid;gap:12px}
+#youtube-music a{font-size:14px}
+.scene-card.focus-mode>#focus-settings .experience-settings{margin:0;background:transparent;max-width:100%}
+#size-comparison{padding:12px 18px;border-block:1px solid var(--border);background:#10131d;color:var(--text)}
+#size-comparison[hidden],.comparison-stage[hidden],.comparison-info[hidden]{display:none!important}
+.comparison-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.comparison-header .eyebrow{display:none}
+#comparison-title{font-size:18px;line-height:1.3;margin:0}
+#comparison-close{min-height:44px;font-size:13px;padding:7px 10px}
+.comparison-note{display:none}
+.comparison-selectors{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px}
+.comparison-selectors label{display:grid;gap:4px;min-width:0;font-size:13px}
+.comparison-selectors select{font-size:14px;text-overflow:ellipsis}
+.comparison-layout{display:contents}
+.comparison-stage{position:absolute;inset:0;min-width:0;min-height:0;overflow:hidden;background:#070910;z-index:3}
+.comparison-canvas{position:absolute;inset:0;display:block;outline-offset:-4px!important}
+.comparison-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.comparison-label{position:absolute;left:0;top:0;max-width:130px;width:130px;line-height:1.4;text-align:center;font-size:12px;color:#b7bbce;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;text-shadow:0 1px 4px #000}
+.comparison-label.selected{color:#e7d8ff;font-weight:650}
+.comparison-label[hidden]{display:none}
+.comparison-info{margin:0;min-width:0;color:var(--text)}
+.comparison-info>summary{cursor:pointer;padding:10px 0 18px;font-size:23px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.comparison-info>summary small{display:block;font-size:13px;color:var(--muted);font-weight:400;padding-top:6px}
+#comparison-facts{display:grid;gap:14px;margin:0 0 16px}
+#comparison-facts div{display:grid;gap:4px}
+#comparison-facts dt{font-size:13px;color:var(--muted)}
+#comparison-facts dd{margin:0;font-size:15px;overflow-wrap:anywhere}
+#comparison-notes,.comparison-visual-note{font-size:13px;line-height:1.6;color:var(--muted);margin:12px 0}
+#comparison-sources{display:flex;flex-direction:column;gap:10px;font-size:14px}
+.comparison-info.floating{position:absolute;right:10px;top:10px;z-index:5;width:min(260px,calc(100% - 20px));max-height:55%;overflow:auto;border:1px solid #4a435e;border-radius:10px;background:#111522ed;backdrop-filter:blur(6px);padding:0 12px;overscroll-behavior:contain}
+.comparison-info.floating>summary{font-size:15px;min-height:44px;padding:10px 0}
+.comparison-info.floating>summary small{display:none}
+.comparison-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.comparison-toolbar button{font-size:13px;min-height:44px;padding:7px 10px}
+.comparison-toolbar button[aria-pressed=true]{background:var(--primary)}
+.comparison-zoom{display:flex;gap:8px;margin-left:auto}
+.comparison-zoom button{font-size:22px;width:44px;padding:2px}
+#comparison-hint,#comparison-status{font-size:12px;color:var(--muted);line-height:1.4;margin:7px 0 0;overflow-wrap:anywhere}
+.comparing #viewport>canvas,.comparing #viewport>#labels,.comparing #viewport>#pins{visibility:hidden}
+.comparing #touch-flight{z-index:6}
+.workspace.comparing>.info-card>:not(.comparison-info){display:none!important}
+.scene-card.comparing .layers,.scene-card.comparing .flare-settings,.scene-card.comparing #lunar-controls,.scene-card.comparing #region-filters,.scene-card.comparing #scene-time-slot,.scene-card.comparing>.photo-archive,.scene-card.comparing #camera-distance{display:none!important}
+.scene-card.comparing .scene-bottom>small{visibility:hidden}
+.scene-card.focus-mode>#size-comparison{order:1;flex:none;padding:8px 12px}
+.scene-card.focus-mode.comparing>#viewport{order:2}
+.scene-card.focus-mode.comparing>#focus-dock{order:3}
+.scene-card.comparing #focus-clock{display:none}
+.scene-card.focus-mode #size-comparison .comparison-note,.scene-card.focus-mode #comparison-hint{display:none}
+.scene-card.focus-mode #size-comparison .comparison-header{float:right;margin-left:12px}
+.scene-card.focus-mode #comparison-title{display:none}
+.scene-card.focus-mode #size-comparison .comparison-selectors{max-width:720px}
+.photo-actions{flex-wrap:wrap;gap:10px}
+@media(max-width:900px){
+ .workspace.comparing>.info-card{display:none}
+ .experience-settings{margin:10px 12px}
+ #size-comparison{padding:10px 12px}
+ #comparison-title{font-size:16px}
+ .comparison-selectors{gap:8px}
+ .comparison-toolbar{gap:6px}
+ .comparison-toolbar button{padding:7px 9px}
+ .comparison-zoom{gap:6px}
+}
+@media(max-width:500px){
+ .comparison-header{align-items:flex-start}
+ #comparison-close{max-width:145px;line-height:1.3}
+ .comparison-selectors label{font-size:12px}
+ .comparison-selectors select{font-size:13px}
+ .comparison-toolbar{display:grid;grid-template-columns:1fr 1.4fr}
+ .comparison-zoom{margin:0;justify-self:end}
+ #comparison-hint,.comparison-note{display:none}
+ .comparison-info.floating{max-height:55%;width:min(220px,calc(100% - 20px))}
+ .scene-card.focus-mode #size-comparison .comparison-header{float:none;margin:0 0 6px;justify-content:flex-end}
+ .scene-card.focus-mode #comparison-status{display:none}
+ .scene-card.focus-mode #size-comparison .comparison-toolbar{display:flex;flex-wrap:nowrap;gap:4px}
+ .scene-card.focus-mode #size-comparison .comparison-toolbar button{font-size:11px;padding:6px;min-height:40px}
+ .scene-card.focus-mode .comparison-zoom{display:none}
+}
+@media(max-height:500px){
+ .scene-card.focus-mode #size-comparison{padding:5px 10px}
+ .scene-card.focus-mode .comparison-header{display:flex}
+ .scene-card.focus-mode #size-comparison .comparison-selectors{display:grid;width:calc(100% - 180px);vertical-align:middle}
+ .scene-card.focus-mode .comparison-selectors label{display:flex;gap:5px;align-items:center}
+ .scene-card.focus-mode .comparison-selectors select{min-height:38px;padding:5px}
+ .scene-card.focus-mode .comparison-toolbar{display:inline-flex;margin:0 0 0 8px;vertical-align:middle}
+ .scene-card.focus-mode .comparison-toolbar button{min-height:38px}
+ .scene-card.focus-mode .comparison-zoom,.scene-card.focus-mode #comparison-status{display:none}
+}

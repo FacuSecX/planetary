@@ -1192,7 +1192,9 @@
         1.08
       );
     }
+    let comparison = null;
     function go(id, overview = false, moonView = false, preserve = false) {
+      if (comparison?.active) comparison.close();
       const b = byId.get(id);
       if (!b) return;
       const now = performance.now(),
@@ -1374,6 +1376,7 @@
       camera.updateProjectionMatrix();
     }
     function zoom(factor) {
+      if (comparison?.active) { comparison.zoom(factor); return; }
       if (flight) return;
       if (freeCamera) {
         moveFree("forward", (1 - factor) * 4);
@@ -1544,7 +1547,7 @@
     $("moon-system").onclick = () => go(primary().id, false, true);
     $("zoom-in").onclick = () => zoom(0.8);
     $("zoom-out").onclick = () => zoom(1.25);
-    $("reset-camera").onclick = () => go(selected, system);
+    $("reset-camera").onclick = () => comparison?.active ? comparison.fit() : go(selected, system);
     for (const id of ["moon-orbits", "all-moons"])
       $(id).onchange = () => refreshMoons(clock.at(performance.now()));
     $("orbits").onchange = () => (solarLines.visible = $("orbits").checked);
@@ -1680,6 +1683,9 @@
           ? " · " + p.lat + "° lat, " + p.lon + "° longitud este."
           : "");
       $("photo-source").href = p.source;
+      $("photo-video").hidden = !p.videoUrl;
+      if (p.videoUrl) $("photo-video").href = p.videoUrl;
+      else $("photo-video").removeAttribute("href");
       $("photo-time").disabled = !p.date;
       $("photo-dialog").showModal();
     }
@@ -2222,11 +2228,13 @@
       shiftFlight = false;
     }
     function moveFree(direction, amount = 1) {
+      if (comparison?.active) { const [axis,sign]=flightAxes[direction]; comparison.pulse(axis,sign*amount); return; }
       if (!freeCamera || flight) return;
       const [axis, sign] = flightAxes[direction];
       motion.pulse(axis, sign * freeSpeed() * 1.8 * amount);
     }
     $("free-camera").onclick = () => {
+      if (comparison?.active) { comparison.toggleFree(); syncComparisonFlight(); return; }
       if (flight) return;
       freeCamera = !freeCamera;
       stopFree();
@@ -2245,7 +2253,7 @@
     $("focus-flight").onclick = () => $("free-camera").click();
     document.querySelectorAll("[data-fly]").forEach((e) => {
       e.addEventListener("pointerdown", (ev) => {
-        if (!freeCamera) return;
+        if (!(comparison?.active ? comparison.free : freeCamera)) return;
         ev.preventDefault();
         held.add(e.dataset.fly);
         try {
@@ -2268,7 +2276,7 @@
         document.querySelector("dialog[open]")
       )
         return;
-      if (freeCamera && keyDirection(e)) {
+      if ((comparison?.active ? comparison.free : freeCamera) && keyDirection(e)) {
         e.preventDefault();
         held.add(keyDirection(e));
       }
@@ -2382,6 +2390,7 @@
           $("lunar-controls"),
           $("region-filters"),
           $("advanced-time"),
+          $("experience-settings"),
         ])
           moveToFocus(element, $("focus-settings"));
         $("advanced-time").open = false;
@@ -2471,6 +2480,8 @@
       texture: byId.get(selected)?.texture,
       normalMap: byId.get(selected)?.normal,
       demLoaded: !!models.get(selected)?.demLoaded,
+      comparison: comparison.getState(),
+      audio: ambientMusic.getState(),
       resources: {
         cachedTextures: textureCache.size,
         queued: textureQueue.length,
@@ -2574,10 +2585,31 @@
         pitch = goalPitch = -Math.atan2(eye.y, Math.hypot(eye.x, eye.z));
         goalDistance = distance = r * 10;
       };
+    const ambientMusic = new PlanetaryAmbientMusic({
+      toggle: $("ambient-music"), volume: $("music-volume"), status: $("music-status"),
+      source: $("music-source"), youtubePanel: $("youtube-music"),
+      youtubeSlot: $("youtube-player-slot"), volumeRow: $("music-volume-row"),
+    });
+    comparison = new PlanetarySizeComparison({
+      bodies: all, dialog: $("size-comparison"),
+      getFlightInput: () => { const input=[...stickInput]; for(const direction of held){const [axis,sign]=flightAxes[direction];input[axis]+=sign;} return {input,speed:Number($("flight-speed").value)*(shiftFlight?3:1)}; },
+      onOpen: () => { stopFree(); gesture.points.clear(); gesture.multi = false; syncComparisonFlight(); $("focus-settings").hidden=true; $("focus-options").setAttribute("aria-expanded","false"); },
+      onClose: () => { stopFree(); cameraTime = null; force = true; syncComparisonFlight(); },
+    });
+    function syncComparisonFlight() {
+      const enabled=comparison?.active?comparison.free:freeCamera;
+      $("free-camera").textContent=enabled?"Orbitar":"Volar libre";$("free-camera").setAttribute("aria-pressed",String(enabled));
+      $("focus-flight").textContent=enabled?"Orbitar":"Volar";$("focus-flight").setAttribute("aria-pressed",String(enabled));
+      $("flight-controls").hidden=!enabled;$("touch-flight").hidden=!enabled||!touch;
+    }
+    $("compare-sizes").onclick = () => comparison.open();
+    $("comparison-settings-open").onclick = () => comparison.open();
     Q.ready = true;
     function frame(now) {
       requestAnimationFrame(frame);
       Q.frames++;
+      if (comparison.active) { comparison.frame(now); return; }
+      if (document.hidden) return;
       let ms = clock.at(now),
         min = Date.UTC(1800, 0, 1),
         max = Date.UTC(2051, 0, 1) - 1;
