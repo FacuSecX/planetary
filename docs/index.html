@@ -17,7 +17,7 @@
     <script defer src="planet-reference.js?v=11-mars-original"></script>
     <script defer src="Catalog.js?v=11-mars-original"></script>
     <script defer src="body-facts.js?v=11-mars-original"></script>
-    <script defer src="Photos.js?v=2.1-f14169014b8d"></script>
+    <script defer src="Photos.js?v=2.2-99a89ab01b0c"></script>
     <script defer src="science.js?v=2.1-worlds-172e13832083"></script>
     <script defer src="surfaces.js?v=2.1-worlds-172e13832083"></script>
     <script defer src="texture-assets.js?v=2.1-worlds-172e13832083"></script>
@@ -26,7 +26,7 @@
     <script defer src="physics.js?v=2.1-worlds-172e13832083"></script>
     <script defer src="navigation.js?v=2.0-11aeea826f96"></script>
     <script defer src="compatible-renderer.js?v=2.0-11aeea826f96"></script>
-    <link rel="stylesheet" href="experience.css?v=2.1-music-8860fbe7ca6b" />
+    <link rel="stylesheet" href="experience.css?v=2.2-99a89ab01b0c" />
     <script defer src="stellar-data.js?v=2.0-11aeea826f96"></script>
     <script defer src="ambient-music.js?v=2.1-music-8860fbe7ca6b"></script>
     <script defer src="stellar-presets.js?v=2.0-11aeea826f96"></script>
@@ -34,12 +34,14 @@
     <script defer src="size-comparison.js?v=2.1-worlds-172e13832083"></script>
     <link rel="stylesheet" href="sky-view.css?v=2.1-f14169014b8d" />
     <script defer src="sky-catalog.js?v=2.1-sky-2b1a66473e01"></script>
-    <script defer src="sky-view.js?v=2.1-sky-2b1a66473e01"></script>
+    <script defer src="sky-view.js?v=2.2-99a89ab01b0c"></script>
     <script defer src="sky-field.js?v=2.1-f14169014b8d"></script>
     <script defer src="milky-way.js?v=2.1-f14169014b8d"></script>
-    <script defer src="sky-shortcuts.js?v=2.1-layers-1bc65fe89807"></script>
+    <script defer src="sky-shortcuts.js?v=2.2-99a89ab01b0c"></script>
     <script defer src="focus-dock.js?v=2.1-worlds-172e13832083"></script>
-    <script defer src="app.js?v=2.1-worlds-172e13832083"></script>
+    <script defer src="auroras.js?v=2.2-99a89ab01b0c"></script>
+    <script defer src="app.js?v=2.2-99a89ab01b0c"></script>
+    <script defer src="mobile-layout.js?v=2.2-99a89ab01b0c"></script>
   </head>
   <body>
     <header>
@@ -160,7 +162,7 @@
             <small id="gesture-hint"
               >Arrastrá para orbitar · rueda para acercarte</small
             >
-            <div>
+            <div class="scene-zoom-controls">
               <button id="zoom-out" aria-label="Alejar cámara">−</button
               ><button id="zoom-in" aria-label="Acercar cámara">+</button
               ><button id="reset-camera" aria-label="Restablecer cámara">
@@ -188,7 +190,7 @@
               ><input id="regions" type="checkbox" />Marcar regiones</label
             ><label
               ><input id="milky-way" type="checkbox" checked />Mostrar Vía Láctea</label
-            >
+            ><label><input id="auroras" type="checkbox" />Mostrar auroras</label>
           </div>
           <div id="milky-way-settings" class="milky-way-settings" hidden>
             <label for="milky-way-style">Estilo del cielo</label>
@@ -203,6 +205,12 @@
             </select>
             <small id="milky-way-status" role="status"></small>
             <small>Natural: <a href="https://svs.gsfc.nasa.gov/4851/" target="_blank" rel="noopener noreferrer">NASA/GSFC/SVS · ESA/Gaia/DPAC</a> · Azulado: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope / INOVE · CC BY 4.0</a></small>
+          </div>
+          <div id="aurora-settings" class="aurora-settings" hidden>
+            <label for="aurora-quality">Detalle de las auroras</label>
+            <select id="aurora-quality"><option value="auto">Automática</option><option value="light">Ligera · móviles</option><option value="high">Alta · escritorio</option></select>
+            <small id="aurora-status" role="status"></small>
+            <small>Animación ilustrativa con brillo adaptado para explorar. Las emisiones UV, IR y de rayos X se distinguen como falso color. <a id="aurora-source" target="_blank" rel="noopener noreferrer">Observaciones y fuente</a></small>
           </div>
           <div class="flare-settings">
             <label for="flare-gain">Intensidad del destello</label
@@ -279,6 +287,7 @@
           <div id="focus-dock" hidden>
             <div id="focus-search" hidden></div>
             <div id="focus-clock"></div>
+            <button id="focus-time-toggle" type="button" aria-label="Velocidad del tiempo" title="Velocidad del tiempo" aria-expanded="false" aria-controls="speed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></button>
             <div id="focus-music" role="group" aria-label="Música" hidden>
               <span id="focus-music-title">Eternity</span>
               <div class="quick-music-controls">
@@ -302,6 +311,7 @@
             <button id="focus-music-toggle" type="button" aria-label="Controles de música" aria-expanded="false" aria-controls="focus-music" title="Música"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg></button>
             <div id="focus-sky-shortcuts" role="group" aria-label="Capas del simulador y cielo">
               <button id="focus-atmospheres" type="button" aria-label="Ocultar atmósferas" aria-pressed="true" title="Ocultar atmósferas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M4.4 16.4a8.8 8.8 0 0 1 0-8.8M19.6 7.6a8.8 8.8 0 0 1 0 8.8M7.6 4.4a8.8 8.8 0 0 1 8.8 0M16.4 19.6a8.8 8.8 0 0 1-8.8 0"/></svg></button>
+              <button id="focus-auroras" type="button" aria-label="Mostrar auroras" aria-pressed="false" title="Mostrar auroras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-7 5 5 9-1s6-4 9-5M3 8v7m3-5v8m3-8v10m3-13v11m3-14v11m3-13v9m3-13v8M3 21c6-3 12-3 18 0"/></svg></button>
               <button id="focus-photos" type="button" aria-label="Mostrar fotografías reales" aria-pressed="false" title="Mostrar fotografías reales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
               <button id="focus-galaxies" type="button" aria-label="Ver galaxias" aria-pressed="false" title="Ver galaxias"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><ellipse cx="12" cy="12" rx="6" ry="2.5" transform="rotate(-30 12 12)"/><path d="m11 10 2 4"/></svg></button>
               <button id="focus-constellations" type="button" aria-label="Mostrar constelaciones" aria-pressed="false" title="Mostrar constelaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 8 3 7-5-3 14-10 3Z"/><circle cx="4" cy="5" r="1.5"/><circle cx="12" cy="8" r="1.5"/><circle cx="19" cy="3" r="1.5"/><circle cx="16" cy="17" r="1.5"/><circle cx="6" cy="20" r="1.5"/></svg></button>

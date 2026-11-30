@@ -118,6 +118,7 @@
       "Explorador 3D. Arrastrá para orbitar; pellizcá con dos dedos para acercarte.",
     );
     canvas.dataset.renderer = Q.renderer;
+    const auroraEffects = new PlanetaryAuroras({renderer, mobile:touch});
     const scene = new T.Scene(),
       camera = new T.PerspectiveCamera(42, 1, 0.001, 7000);
     scene.add(new T.AmbientLight(0x7985ab, 0.07));
@@ -1105,6 +1106,7 @@
       renderScience(b);
       renderGallery(b);
       syncTextureControls(b);
+      auroraEffects.select(b);
       $("body-name").textContent = b.name;
       $("body-type").textContent = b.type;
       $("body-swatch").style.background = b.color;
@@ -1604,6 +1606,8 @@
     function rate() {
       clock.setRate(paused ? 0 : speed * direction, performance.now());
       $("pause").textContent = paused ? "Continuar" : "Pausar";
+      $("pause").setAttribute("aria-label",paused?"Continuar tiempo":"Pausar tiempo");
+      $("pause").setAttribute("aria-pressed",String(paused));
       $("reverse").classList.toggle("active", direction < 0);
     }
     $("pause").onclick = () => {
@@ -2060,6 +2064,7 @@
         line.material.opacity = orbitOpacity;
       for (const m of models.values()) {
         if (!m.group.visible) {
+          auroraEffects.update(m,camera,performance.now()/1000,false);
           if (m.surfaceKey || m.surfaceFiles.size)
             m.lunar ? releaseMoonDetail() : clearSurface(m);
           continue;
@@ -2099,6 +2104,7 @@
           projected.x < width + m.angularRadiusPx &&
           projected.y > -m.angularRadiusPx &&
           projected.y < height + m.angularRadiusPx;
+        auroraEffects.update(m,camera,performance.now()/1000,onScreen);
         const needsSurface =
           onScreen &&
           m.angularRadiusPx >= (m.surfaceKey || m.lunar?.key ? 1.5 : 3);
@@ -2436,6 +2442,7 @@
           $("experience-settings"),
           $("sky-controls"),
           $("milky-way-settings"),
+          $("aurora-settings"),
         ])
           moveToFocus(element, $("focus-settings"));
         $("advanced-time").open = false;
@@ -2530,6 +2537,7 @@
       sky: sky.getState(),
       audio: ambientMusic.getState(),
       milkyWay: milkyWay.getState(),
+      auroras: auroraEffects.getState(),
       resources: {
         cachedTextures: textureCache.size,
         queued: textureQueue.length,
@@ -2646,7 +2654,7 @@
         focus:vector=>{flight=null;freeTarget.copy(camera.position);freeCamera=true;stopFree();goalYaw=Math.atan2(-vector.x,-vector.z);goalPitch=Math.asin(vector.y);},
         occluders:()=>[...models.values()].filter(m=>m.group.visible&&m.angularRadiusPx>1).map(m=>{const p=m.group.getWorldPosition(new T.Vector3()).project(camera);return {x:(p.x+1)*width/2,y:(1-p.y)*height/2,r:m.angularRadiusPx,visible:p.z>=-1&&p.z<=1};}).filter(p=>p.visible)
       },
-      onMode:mode=>{milkyWay.update({suspended:mode==="galaxies"});milkyWay.sync();skyShortcuts?.sync();force=true;},
+      onMode:mode=>{milkyWay.update({suspended:mode==="galaxies"});milkyWay.sync();auroraEffects.sync();skyShortcuts?.sync();force=true;},
       onOpen: () => {
         if(comparison?.active)comparison.close();
         skyOpenedAt=performance.now();skySavedRate=clock.rate;skySavedFov=camera.fov;clock.setRate(0,skyOpenedAt);
@@ -2710,6 +2718,7 @@
       flareFrame();
       if(sky.active&&sky.integrated)sky.frame(now);
       renderer.render(scene, camera);
+      auroraEffects.paint(camera,width,height);
       if (now - lastUi > 200) {
         $("sim-date").textContent = new Intl.DateTimeFormat("es-AR", {
           timeZone: "UTC",

@@ -1,0 +1,178 @@
+{
+  "updatedAt": "2026-11-30",
+  "note": "Representación ilustrativa basada en observaciones. Brillo normalizado, alturas visuales aproximadas, no actividad histórica ni clima espacial en tiempo real. Los colores UV/IR/rayos X son falso color. Los cuerpos sin perfil no muestran auroras.",
+  "profiles": {
+    "earth": {
+      "name": "Tierra",
+      "kind": "oval",
+      "pole": [
+        80.65,
+        -72.68
+      ],
+      "angle": 20,
+      "base": 0.016,
+      "height": 0.057,
+      "gain": 1.5,
+      "day": 0.018,
+      "colors": [
+        "#a049e9",
+        "#3fff81",
+        "#ef3f57"
+      ],
+      "spectrum": "Luz visible · verde, rojo y violeta",
+      "location": "Óvalos alrededor de los polos geomagnéticos; más visibles en el hemisferio nocturno.",
+      "source": "https://science.nasa.gov/sun/auroras/",
+      "fieldSource": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    "jupiter": {
+      "name": "Júpiter",
+      "kind": "oval",
+      "pole": [
+        79.69,
+        163.39
+      ],
+      "angle": 17,
+      "base": 0.003,
+      "height": 0.014,
+      "gain": 1.8,
+      "day": 0.28,
+      "colors": [
+        "#4245ff",
+        "#4d9bff",
+        "#b74dff"
+      ],
+      "spectrum": "UV / IR · falso color azul-violeta",
+      "location": "Óvalos magnéticos, desplazados del eje de rotación. Emisión mucho más energética que la terrestre; brillo visual normalizado.",
+      "source": "https://science.nasa.gov/missions/webb/nasas-webb-reveals-new-details-mysteries-in-jupiters-aurora/",
+      "fieldSource": "https://lasp.colorado.edu/mop/missions/juno/coordinates/"
+    },
+    "saturn": {
+      "name": "Saturno",
+      "kind": "oval",
+      "pole": [
+        90,
+        0
+      ],
+      "angle": 15,
+      "base": 0.004,
+      "height": 0.022,
+      "gain": 1.5,
+      "day": 0.035,
+      "colors": [
+        "#f24b63",
+        "#d454b4",
+        "#9b54ea"
+      ],
+      "spectrum": "Luz visible · rojo abajo y violeta arriba",
+      "location": "Óvalos cercanos a los polos de rotación y magnéticos, casi alineados.",
+      "source": "https://science.nasa.gov/photojournal/saturns-colorful-aurora/"
+    },
+    "uranus": {
+      "name": "Urano",
+      "kind": "patch",
+      "pole": [
+        31.4,
+        53.6
+      ],
+      "angle": 12,
+      "base": 0.02,
+      "height": 0.028,
+      "gain": 0.31,
+      "day": 0.18,
+      "colors": [
+        "#526af2",
+        "#86c6ed",
+        "#c171df"
+      ],
+      "spectrum": "UV / IR · falso color",
+      "location": "Parches magnéticos alejados de los polos geográficos. Dipolo inclinado 58,6°; ubicación aproximada.",
+      "source": "https://science.nasa.gov/asset/hubble/hubble-spots-aurorae-on-the-planet-uranus/",
+      "fieldSource": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+    },
+    "neptune": {
+      "name": "Neptuno",
+      "kind": "patch",
+      "pole": [
+        43.1,
+        288
+      ],
+      "angle": 17,
+      "base": 0.022,
+      "height": 0.028,
+      "gain": 0.26,
+      "day": 0.16,
+      "colors": [
+        "#5b7bd4",
+        "#60d3df",
+        "#74b1ed"
+      ],
+      "spectrum": "Infrarrojo · falso color cian",
+      "location": "Parches en latitudes medias. El campo magnético está inclinado 46,9°; no se usan óvalos en los polos geográficos.",
+      "source": "https://science.nasa.gov/missions/webb/nasas-webb-captures-neptunes-auroras-for-first-time/",
+      "fieldSource": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+    },
+    "mars": {
+      "name": "Marte",
+      "kind": "diffuse",
+      "pole": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "base": 0.022,
+      "height": 0.012,
+      "gain": 0.115,
+      "day": 0.005,
+      "colors": [
+        "#427a4e",
+        "#68bb74",
+        "#6b9b64"
+      ],
+      "spectrum": "Verde visible muy tenue · también emisiones UV",
+      "location": "Demostración de aurora difusa nocturna durante una tormenta solar. Marte no tiene un campo magnético global: no se dibuja un óvalo polar terrestre.",
+      "source": "https://www.jpl.nasa.gov/news/nasa-observes-first-visible-light-auroras-at-mars/"
+    },
+    "venus": {
+      "name": "Venus",
+      "kind": "diffuse",
+      "pole": [
+        0,
+        0
+      ],
+      "angle": 0,
+      "base": 0.018,
+      "height": 0.009,
+      "gain": 0.075,
+      "day": 0.003,
+      "colors": [
+        "#6c538f",
+        "#aa6cb4",
+        "#796aaa"
+      ],
+      "spectrum": "Ultravioleta · falso color tenue",
+      "location": "Emisiones aurorales débiles y variables en parches del lado nocturno; sin anillos polares. Se distinguen del brillo atmosférico normal.",
+      "source": "https://sci.esa.int/documents/34571/36233/1567256676635-SPICAVweb.pdf"
+    },
+    "mercury": {
+      "name": "Mercurio",
+      "kind": "surface",
+      "pole": [
+        90,
+        0
+      ],
+      "angle": 0,
+      "base": 0.0003,
+      "height": 0,
+      "gain": 0.12,
+      "day": 0.6,
+      "colors": [
+        "#78529c",
+        "#a078cf",
+        "#7461aa"
+      ],
+      "spectrum": "Rayos X · representación científica en falso color",
+      "location": "Impacto de electrones sobre zonas de la superficie relacionadas con el campo magnético. No se representa una atmósfera ni cortinas de luz visible.",
+      "source": "https://www.isas.jaxa.jp/en/topics/003448.html"
+    }
+  }
+}

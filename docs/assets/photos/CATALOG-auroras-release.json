@@ -1,0 +1,329 @@
+{
+  "added": "2026-11-30",
+  "usage": "Imágenes observacionales de archivos oficiales. Se conservan créditos, fuente, método y fechas. Copias JPEG reducidas a 1800 píxeles como máximo; no se añade detalle sintético.",
+  "photos": [
+    {
+      "id": "jupiter-voyager-approach",
+      "body": "jupiter",
+      "title": "Júpiter durante la aproximación de Voyager 1",
+      "source": "https://science.nasa.gov/photojournal/voyager-picture-of-jupiter/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia01/pia01371/PIA01371.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/jupiter-voyager-approach.jpg",
+      "local": true,
+      "dateLabel": "6 ene 1979",
+      "credit": "NASA/JPL · PIA01371",
+      "mission": "Voyager 1 / cámara de ángulo estrecho",
+      "placement": "orbital",
+      "accuracy": "Vista global durante la aproximación, a 57,6 millones de kilómetros. Icono de referencia; sin reconstrucción de la trayectoria de la cámara.",
+      "sha256": "5d708f706c9d062a23481c0f9137710c47d91a45841d07976a7339697c2a5e06",
+      "dimensions": [
+        400,
+        400
+      ]
+    },
+    {
+      "id": "jupiter-voyager-red-spot",
+      "body": "jupiter",
+      "title": "La Gran Mancha Roja desde Voyager 1",
+      "source": "https://science.nasa.gov/photojournal/jupiter-great-red-spot-mosaic/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00022/PIA00022.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/jupiter-voyager-red-spot.jpg",
+      "local": true,
+      "dateLabel": "principios de marzo de 1979",
+      "credit": "NASA/JPL · PIA00022",
+      "mission": "Voyager 1 / Imaging Science System",
+      "placement": "orbital",
+      "accuracy": "Mosaico fotográfico de la Gran Mancha Roja y óvalos blancos. Icono de referencia; sin reconstrucción de la trayectoria de la cámara.",
+      "sha256": "6a900f1fcf922599bcf121d2ef3c72fcd2366a587fb9c74f1b1b4abdb3a09e2c",
+      "dimensions": [
+        1280,
+        928
+      ]
+    },
+    {
+      "id": "jupiter-galileo-red-spot",
+      "body": "jupiter",
+      "title": "Galileo: la Gran Mancha Roja sobre el limbo",
+      "source": "https://science.nasa.gov/photojournal/jupiters-great-red-spot/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00296/PIA00296.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/jupiter-galileo-red-spot.jpg",
+      "local": true,
+      "dateLabel": "26 jun 1996",
+      "credit": "NASA/JPL · PIA00296",
+      "mission": "Galileo / Solid-State Imaging",
+      "placement": "orbital",
+      "accuracy": "Mosaico de dos posiciones con filtros violeta e infrarrojo cercano; composición de color instrumental. Icono de referencia; sin reconstrucción de la trayectoria de la cámara.",
+      "sha256": "8159e9ae15384d6276794e168bb2b66ded2f7dc1892a927a91da3e38d165ff2b",
+      "dimensions": [
+        640,
+        1280
+      ]
+    },
+    {
+      "id": "jupiter-new-horizons-io",
+      "body": "jupiter",
+      "title": "Júpiter e Ío: encuentro de New Horizons",
+      "source": "https://science.nasa.gov/photojournal/jupiter-io-montage/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia10/pia10102/PIA10102.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/jupiter-new-horizons-io.jpg",
+      "local": true,
+      "dateLabel": "28 feb y 1 mar 2007",
+      "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Goddard Space Flight Center · PIA10102",
+      "mission": "New Horizons / LEISA, LORRI y MVIC",
+      "placement": "orbital",
+      "accuracy": "Montaje de dos observaciones: Júpiter en infrarrojo y falso color; Ío en color aproximadamente natural. No es una toma simultánea. Icono de referencia; sin reconstrucción de la trayectoria de la cámara.",
+      "sha256": "4d5c3fbb90940c7a766888d6a1ddb95fa5fd7e427d841bf53b971090dd01217f",
+      "dimensions": [
+        960,
+        1280
+      ]
+    },
+    {
+      "id": "jupiter-new-horizons-approach",
+      "body": "jupiter",
+      "title": "New Horizons se aproxima a Júpiter e Ío",
+      "source": "https://science.nasa.gov/photojournal/on-approach-jupiter-and-io/",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia09/pia09235/PIA09235.jpg",
+      "image": "assets/photos/jupiter-new-horizons-approach.jpg",
+      "local": true,
+      "dateLabel": "8 ene 2007",
+      "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute · PIA09235",
+      "mission": "New Horizons / LORRI",
+      "placement": "orbital",
+      "accuracy": "Observación monocroma durante la aproximación desde unos 81 millones de kilómetros. Icono de referencia; sin reconstrucción de la trayectoria de la cámara.",
+      "sha256": "2e56cc8921928daf7014c244f722a614598202f8b5bef6b31f24ebeba23ba43c",
+      "dimensions": [
+        1280,
+        1280
+      ]
+    },
+    {
+      "id": "ganymede-juno-closeup",
+      "body": "m503",
+      "title": "Ganímedes en el sobrevuelo de Juno",
+      "source": "https://science.nasa.gov/photojournal/junos-ganymede-close-up/",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia24/pia24681/jpeg/PIA24681.jpg",
+      "image": "assets/photos/ganymede-juno-closeup.jpg",
+      "local": true,
+      "dateLabel": "7 jun 2021",
+      "credit": "NASA/JPL-Caltech/SwRI/MSSS · PIA24681",
+      "mission": "Juno / JunoCam",
+      "placement": "orbital",
+      "accuracy": "Producto preliminar monocromo del filtro verde; conserva costuras de los segmentos de cámara indicadas en la fuente. Icono de referencia; sin reconstrucción de la trayectoria de la cámara.",
+      "sha256": "0d7aeafa0d926749a0417e77539511aeb6670e03f45752ab7537619fc1c3eb9e",
+      "dimensions": [
+        824,
+        1280
+      ]
+    },
+    {
+      "id": "ceres-dawn-occator-ahuna",
+      "body": "ceres",
+      "title": "Ceres: Occator y Ahuna Mons",
+      "source": "https://science.nasa.gov/photojournal/occator-and-ahuna/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia11/pia11240/PIA11240.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/ceres-dawn-occator-ahuna.jpg",
+      "local": true,
+      "dateLabel": "11 feb 2017",
+      "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA · PIA11240",
+      "mission": "Dawn / Framing Camera",
+      "placement": "orbital",
+      "accuracy": "Vista de Occator y Ahuna Mons desde unos 7.500 kilómetros de altura. Icono de referencia; sin reconstrucción de la trayectoria de la cámara.",
+      "sha256": "de24fa816aecf166a5cff3d3ef0415da9690ac4607e3218eeead06d18d3b166d",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": "ceres-dawn-mosaic",
+      "body": "ceres",
+      "title": "Ceres: mosaico orbital de alta resolución",
+      "source": "https://science.nasa.gov/photojournal/high-resolution-ceres-view/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia21/pia21906/PIA21906.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/ceres-dawn-mosaic.jpg",
+      "local": true,
+      "dateLabel": "mosaico publicado el 20 sep 2017",
+      "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA · PIA21906",
+      "mission": "Dawn / Framing Camera",
+      "placement": "orbital",
+      "accuracy": "Proyección ortográfica de fotografías de la órbita baja de cartografiado; no es una única exposición. Icono de referencia; sin reconstrucción de la trayectoria de la cámara.",
+      "sha256": "aa20855cd12e5fed2f1a6372b106a2ab36bea9dbdbe2b408928cb39bceef9960",
+      "dimensions": [
+        1280,
+        1280
+      ]
+    },
+    {
+      "id": "enceladus-cassini-jets",
+      "body": "m602",
+      "title": "Los chorros del polo sur de Encelado",
+      "source": "https://science.nasa.gov/photojournal/jet-blue/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia08/pia08386/PIA08386.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/enceladus-cassini-jets.jpg",
+      "local": true,
+      "dateLabel": "27 nov 2005",
+      "credit": "NASA/JPL/Space Science Institute · PIA08386",
+      "mission": "Cassini / Imaging Science Subsystem",
+      "placement": "orbital",
+      "accuracy": "Composición de tres imágenes de filtro claro con contraste realzado; el azul fue asignado para destacar los chorros. Icono de referencia; sin reconstrucción de la trayectoria de la cámara.",
+      "sha256": "cd3b8e3d10403321fc0be422be4558274dedd7bea05289427e16a74c7596c2eb",
+      "dimensions": [
+        659,
+        752
+      ]
+    },
+    {
+      "id": "saturn-cassini-final-mosaic",
+      "body": "saturn",
+      "title": "La última panorámica completa de Saturno",
+      "source": "https://science.nasa.gov/photojournal/a-farewell-to-saturn/",
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia17/pia17218/PIA17218.jpg",
+      "image": "assets/photos/saturn-cassini-final-mosaic.jpg",
+      "local": true,
+      "dateLabel": "13 sep 2017",
+      "credit": "NASA/JPL-Caltech/Space Science Institute · PIA17218",
+      "mission": "Cassini / Imaging Science Subsystem",
+      "placement": "orbital",
+      "accuracy": "Mosaico en color natural de 42 imágenes obtenidas con filtros rojo, verde y azul. Icono de referencia; sin reconstrucción de la trayectoria de la cámara.",
+      "sha256": "687dddd0dd71d27567fba9a83ab81badb5e43051f2a92e0cb6dc5349fe08f818",
+      "dimensions": [
+        1280,
+        533
+      ]
+    },
+    {
+      "id": "titan-ligeia-radar",
+      "body": "m606",
+      "title": "Titán: cambios en el mar Ligeia",
+      "source": "https://science.nasa.gov/photojournal/mysterious-changing-feature-in-ligeia-mare/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia18/pia18430/PIA18430.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/titan-ligeia-radar.jpg",
+      "local": true,
+      "dateLabel": "2007, 2013 y 2014",
+      "credit": "NASA/JPL-Caltech/ASI/Cornell · PIA18430",
+      "mission": "Cassini / radar SAR",
+      "placement": "orbital",
+      "accuracy": "Comparación de observaciones de radar, no fotografía de luz visible. Algunas zonas usan cobertura de otros pasos para completar el mosaico. Icono de referencia; sin reconstrucción de la trayectoria de la cámara.",
+      "sha256": "7d74be7c4d18bd2ae0a37b38ffd55bc179f0a9669777702689e85db446ef5072",
+      "dimensions": [
+        1280,
+        421
+      ]
+    },
+    {
+      "id": "miranda-voyager-fault",
+      "body": "m705",
+      "title": "Miranda: una gran falla y sus escarpes",
+      "source": "https://science.nasa.gov/photojournal/miranda-high-resolution-of-large-fault/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00044/PIA00044.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/miranda-voyager-fault.jpg",
+      "local": true,
+      "dateLabel": "24 ene 1986",
+      "credit": "NASA/JPL · PIA00044",
+      "mission": "Voyager 2 / cámara de ángulo estrecho",
+      "placement": "orbital",
+      "accuracy": "Fotografía de filtro claro desde 36.250 kilómetros, con resolución aproximada de 660 metros por píxel. Icono de referencia; sin reconstrucción de la trayectoria de la cámara.",
+      "sha256": "8017a7c381170675cfbce7afb7039186a0aed24d2c3640c1424e63047e3eb4f5",
+      "dimensions": [
+        1016,
+        1002
+      ]
+    },
+    {
+      "id": "europa-galileo-ridges",
+      "body": "m502",
+      "title": "Europa: crestas y llanuras heladas",
+      "source": "https://science.nasa.gov/photojournal/jupiters-icy-satellite-europa/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia00/pia00539/PIA00539.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/europa-galileo-ridges.jpg",
+      "local": true,
+      "dateLabel": "cuarta órbita de Galileo, 1996",
+      "credit": "NASA/JPL/University of Arizona · PIA00539",
+      "mission": "Galileo / Solid-State Imaging",
+      "placement": "orbital",
+      "accuracy": "Imagen de un área de unos 252 × 393 kilómetros durante el primer paso cercano de Galileo por Europa. Icono de referencia; sin reconstrucción de la trayectoria de la cámara.",
+      "sha256": "cd3f4295f7628f4b2698125811d4eb55ceaa56e8e247c7c27ac49bf05d806b73",
+      "dimensions": [
+        1248,
+        800
+      ]
+    },
+    {
+      "id": "mercury-messenger-craters",
+      "body": "mercury",
+      "title": "Mercurio: cráteres, rayos y cadenas de impactos",
+      "source": "https://science.nasa.gov/photojournal/mercurys-cratered-surface/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia10/pia10173/PIA10173.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/mercury-messenger-craters.jpg",
+      "local": true,
+      "dateLabel": "14 ene 2008",
+      "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington · PIA10173",
+      "mission": "MESSENGER / MDIS-NAC",
+      "placement": "orbital",
+      "accuracy": "Imagen de sobrevuelo obtenida 37 minutos después de la máxima aproximación; resolución aproximada de 360 metros por píxel. Icono de referencia; sin reconstrucción de la trayectoria de la cámara.",
+      "sha256": "baf1f7e5e7e57237bade58b4c5cc85e5fc6255c3c5d0132e38052c7ef373a158",
+      "dimensions": [
+        1016,
+        1024
+      ]
+    },
+    {
+      "id": "saturn-cassini-hexagon",
+      "body": "saturn",
+      "title": "El hexágono de Saturno en color natural",
+      "source": "https://science.nasa.gov/photojournal/spring-at-the-north-pole/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia14/pia14945/PIA14945.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/saturn-cassini-hexagon.jpg",
+      "local": true,
+      "dateLabel": "27 nov 2012",
+      "credit": "NASA/JPL-Caltech/SSI · PIA14945",
+      "mission": "Cassini / Imaging Science Subsystem",
+      "placement": "orbital",
+      "accuracy": "Composición con filtros rojo, verde y azul del hexágono y el vórtice polar norte. Icono de referencia; sin reconstrucción de la trayectoria de la cámara.",
+      "sha256": "31b4f5c8357dd066a33101d45bba777c0111e74da9586596e83be2b7486209a8",
+      "dimensions": [
+        745,
+        745
+      ]
+    },
+    {
+      "id": "io-juno-zal-flows",
+      "body": "m501",
+      "title": "Ío: nuevas coladas en Zal Montes",
+      "source": "https://science.nasa.gov/photojournal/nasas-juno-sees-new-flows-at-zal-montes/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26490/PIA26490.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
+      "image": "assets/photos/io-juno-zal-flows.jpg",
+      "local": true,
+      "dateLabel": "30 dic 2023",
+      "credit": "NASA/Caltech-JPL/SwRI · PIA26490",
+      "mission": "Juno / Stellar Reference Unit",
+      "placement": "orbital",
+      "accuracy": "Observación nocturna iluminada por luz reflejada de Júpiter; contraste realzado y anotaciones científicas para localizar las coladas. Icono de referencia; sin reconstrucción de la trayectoria de la cámara.",
+      "sha256": "87eddd8b59964713dcf98cfb79f9ff1fa9a8f2d554d4c73ec297a094a42784eb",
+      "dimensions": [
+        1280,
+        974
+      ]
+    },
+    {
+      "id": "mars-odyssey-wind-etching",
+      "body": "mars",
+      "title": "Marte: terrenos erosionados por el viento",
+      "source": "https://science.nasa.gov/photojournal/wind-etching-7/",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia26/pia26255/figures/PIA26255_fig1.png/jcr:content/renditions/cq5dam.web.1280.1280.png",
+      "image": "assets/photos/mars-odyssey-wind-etching.jpg",
+      "local": true,
+      "dateLabel": "20 may 2023",
+      "credit": "NASA/JPL-Caltech/ASU · PIA26255",
+      "mission": "Mars Odyssey / THEMIS-VIS",
+      "placement": "orbital",
+      "accuracy": "Imagen orbital de Elysium Planitia y Terra Cimmeria obtenida por el canal visible de THEMIS. Icono de referencia; sin reconstrucción de la trayectoria de la cámara.",
+      "sha256": "f8bf8818748b86067f062dd4337650a28f576d9ba1c5dda697ecc3bbee87591d",
+      "dimensions": [
+        201,
+        338
+      ]
+    }
+  ]
+}

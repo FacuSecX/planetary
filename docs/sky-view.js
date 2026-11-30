@@ -24,7 +24,7 @@
       if(!this.active){
         this.onOpen();this.active=true;
         this.savedHeaders=[$("view-label").textContent,$("scale-label").textContent,$("gesture-hint").textContent];
-        this.savedControls=[...document.querySelectorAll('.layers input,.flare-settings input,.milky-way-settings select,#lunar-controls select,#region-filters input,#advanced-time input,#advanced-time select,#advanced-time button,.time-controls button,.time-controls select,#search-form input,#search-form button,#overview,#moon-system,#compare-sizes,#comparison-settings-open,#free-camera,#focus-flight,#flight-controls input,#flight-controls select,#flight-controls button')].map(element=>({element,disabled:element.disabled,checked:element.type==="checkbox"?element.checked:null}));
+        this.savedControls=[...document.querySelectorAll('.layers input,.flare-settings input,.milky-way-settings select,#aurora-settings select,#lunar-controls select,#region-filters input,#advanced-time input,#advanced-time select,#advanced-time button,.time-controls button,.time-controls select,#search-form input,#search-form button,#overview,#moon-system,#compare-sizes,#comparison-settings-open,#free-camera,#focus-flight,#flight-controls input,#flight-controls select,#flight-controls button')].map(element=>({element,disabled:element.disabled,checked:element.type==="checkbox"?element.checked:null}));
         this.card.classList.add("sky-view");document.querySelector(".workspace").classList.add("sky-view");this.host.hidden=false;this.info.hidden=false;
         $("focus-settings").hidden=true;$("focus-options").setAttribute("aria-expanded","false");$("focus-search").hidden=true;$("focus-search-toggle").setAttribute("aria-expanded","false");
         $("touch-flight").hidden=true;
