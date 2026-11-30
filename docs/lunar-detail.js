@@ -1,6 +1,6 @@
-/* Measured lunar assets; quality selection never creates additional surface detail. */
+/* Desktop lunar detail restored; independent moderate planet and light mobile profiles. */
 (function (root) {
-  const sizes = [2048, 4096, 8192, 16384];
+  const sizes = [1024, 2048, 4096, 8192, 16384];
   function choose(
     request,
     {
@@ -8,36 +8,69 @@
       maxTextureSize = 4096,
       compatible = false,
       angularRadiusPx = 0,
+      body = "m301",
     } = {},
   ) {
-    let wanted =
-      request === "full"
-        ? 16384
-        : request === "high"
-          ? 8192
-          : compatible || touch
-            ? 4096
-            : angularRadiusPx >= 260
+    const lunar = body === "m301";
+    // Preserve desktop lunar quality from v6. Planet profiles are independent.
+    const moderateMobile =
+      touch && ["mars", "mercury"].includes(body) && request === "high";
+    const wanted = moderateMobile
+      ? 2048
+      : touch || request === "eco"
+        ? 1024
+        : request === "preview"
+          ? 2048
+          : !lunar
+            ? request === "high"
+              ? 4096
+              : 2048
+            : request === "full"
               ? 16384
-              : 8192;
+              : request === "high"
+                ? 8192
+                : compatible
+                  ? 4096
+                  : angularRadiusPx >= 260
+                    ? 16384
+                    : 8192;
     const size =
       sizes.filter((x) => x <= Math.min(wanted, maxTextureSize)).pop() ||
-      Math.min(2048, maxTextureSize);
+      Math.min(1024, maxTextureSize);
+    const normalSize = Math.min(
+      touch || request === "eco" ? 1024 : lunar ? 8192 : 2048,
+      size,
+    );
     return {
       size,
-      normalSize: Math.min(8192, size),
-      segments: compatible
-        ? 192
-        : touch
-          ? 384
-          : size >= 16384
-            ? 1024
-            : size >= 8192
-              ? 768
-              : size >= 4096
-                ? 384
-                : 192,
-      ppd: size >= 16384 ? 16 : size >= 8192 ? 8 : 4,
+      normalSize,
+      segments:
+        touch || request === "eco"
+          ? 96
+          : !lunar
+            ? 160
+            : compatible
+              ? 192
+              : size >= 16384
+                ? 1024
+                : size >= 8192
+                  ? 768
+                  : size >= 4096
+                    ? 384
+                    : 192,
+      ppd:
+        touch || request === "eco"
+          ? 1
+          : !lunar
+            ? 2
+            : size >= 16384
+              ? 16
+              : size >= 8192
+                ? 8
+                : 4,
+      textureBytes: Math.ceil(
+        (((size * size) / 2 + (normalSize * normalSize) / 2) * 4 * 4) / 3,
+      ),
     };
   }
   function decode(buffer, width = 0) {

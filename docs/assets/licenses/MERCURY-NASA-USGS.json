@@ -1,0 +1,196 @@
+{
+  "source": {
+    "id": "mercury",
+    "sourcePage": "https://astrogeology.usgs.gov/search/map/mercury_messenger_mdis_global_basemap_bdr_166m",
+    "dataSource": "https://planetarymaps.usgs.gov/mosaic/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m.tif",
+    "capabilities": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/WMTSCapabilities.xml",
+    "tileTemplate": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/default/default028mm/3/{row}/{col}.jpg",
+    "credit": "NASA / Johns Hopkins APL / Carnegie Science / Arizona State University / Applied Coherent Technology Corporation / USGS Astrogeology; NASA JPL Solar System Treks delivery",
+    "license": "USGS metadata: access constraints none; use constraints please cite authors. Credits retained.",
+    "dataset": "MESSENGER MDIS BDR v1,2016-05-06",
+    "nativeResolutionMeters": 166,
+    "note": "Mosaico monocromo observado por MESSENGER/MDIS NAC y WAC cerca de750nm, controlado y normalizado fotométricamente. Gris de reflectancia procesada para morfología; no es falso color de altitud. Algunas sombras adquiridas pueden permanecer, por lo que no se exageran las normales.",
+    "resolution": [
+      4096,
+      2048
+    ],
+    "centerLongitude": 0,
+    "projection": "Simple Cylindrical / equirectangular, planetocentric latitude, positive east longitude−180 to180, first row90N",
+    "processing": "Assembled official NASA Trek WMTS level3:128 native256px tiles. No enlargement of source, no sharpening and no invented craters. JPEG progressive/optimized; smaller levels Lanczos. Mercury grayscale; Mars retains the published colorization.",
+    "sourceImage": "mercury-source-4k.png",
+    "sourceImageSha256": "a828d6726fe95e91fe6c561b6bad98390df4e0c60932463a8667f9d272f0dd20",
+    "capabilitiesSha256": "b14bbb64b62f99342a3d463033a96c85448f5ba47c2859b8504e649384fbb8d1",
+    "normalCompatibility": "Matches existing center0E,north-up normal map convention; no shift or mirror. Coordinate anchor footprints are retained in coordinate-anchors.json. Normals remain measured legacy DEM maps, not derived from color."
+  },
+  "webVariants": {
+    "role": "color",
+    "variants": {
+      "512": "lite/mercury-512.jpg",
+      "1024": "lite/mercury-1024.jpg",
+      "2048": "mercury.jpg",
+      "4096": "maps/mercury-4096.webp"
+    },
+    "sha256": {
+      "lite/mercury-512.jpg": "4a4094cdd976534d2bc35aebd440da71b7ba8fa36bd820f05ace2e9f0f675efe",
+      "lite/mercury-1024.jpg": "3b01a68b8cee28c5d897a10c8a9cf589f84bf5df92a34cba09920b23163cf912",
+      "mercury.jpg": "1ae5b18345306cabb0d6ac83ddb76835bf59172d7a7b75913df119beebf1a14b",
+      "maps/mercury-4096.webp": "0144502fbafb1f06865c6a697ee7076837bdf25bd5aeba011ab2aa623391b5d9"
+    },
+    "processing": "Mosaico observado NASA Trek/USGS. Color1K/2K JPEG86;4K WebP82: menos error de compresión frente al ensamblado de referencia. Sin enfoque artificial ni elevaciones inventadas."
+  },
+  "sha256": {
+    "mercury.jpg": "1ae5b18345306cabb0d6ac83ddb76835bf59172d7a7b75913df119beebf1a14b",
+    "lite/mercury-512.jpg": "4a4094cdd976534d2bc35aebd440da71b7ba8fa36bd820f05ace2e9f0f675efe",
+    "lite/mercury-1024.jpg": "3b01a68b8cee28c5d897a10c8a9cf589f84bf5df92a34cba09920b23163cf912",
+    "maps/mercury-normal.webp": "cfad942352b9d4e01437af53b4a8979d91430dd46a515e621e2bb0f441f66e9a",
+    "maps/mercury-4096.webp": "0144502fbafb1f06865c6a697ee7076837bdf25bd5aeba011ab2aa623391b5d9"
+  },
+  "geographicChecks": {
+    "mars": [
+      {
+        "mirrored": false,
+        "bestShiftDegrees": 0,
+        "correlationBest": 0.823367740029069,
+        "correlationZero": 0.823367740029069
+      },
+      {
+        "mirrored": true,
+        "bestShiftDegrees": 63,
+        "correlationBest": 0.24437390121279134,
+        "correlationZero": -0.04375916912369415
+      }
+    ],
+    "mercury": [
+      {
+        "mirrored": false,
+        "bestShiftDegrees": 0,
+        "correlationBest": 0.8358252658244701,
+        "correlationZero": 0.8358252658244701
+      },
+      {
+        "mirrored": true,
+        "bestShiftDegrees": 147,
+        "correlationBest": 0.30641904295950884,
+        "correlationZero": 0.20443130612408297
+      }
+    ]
+  },
+  "landmarks": [
+    {
+      "body": "mars",
+      "name": "Olympus Mons",
+      "lat": 18.6528,
+      "lonEast": -133.8025,
+      "source": "https://planetarynames.wr.usgs.gov/Feature/4453",
+      "pixel4k": [
+        525.6248888888888,
+        811.7725866666667
+      ],
+      "pixelExistingNormal2k": [
+        262.8124444444444,
+        405.88629333333336
+      ]
+    },
+    {
+      "body": "mars",
+      "name": "Valles Marineris",
+      "lat": -14.0059,
+      "lonEast": -58.5877,
+      "source": "https://planetarynames.wr.usgs.gov/Feature/6288",
+      "pixel4k": [
+        1381.4021688888888,
+        1183.3560177777777
+      ],
+      "pixelExistingNormal2k": [
+        690.7010844444444,
+        591.6780088888888
+      ]
+    },
+    {
+      "body": "mercury",
+      "name": "Caloris Planitia",
+      "lat": 31.6525,
+      "lonEast": 161.9848,
+      "source": "https://planetarynames.wr.usgs.gov/Feature/979",
+      "pixel4k": [
+        3891.027057777778,
+        663.8648888888888
+      ],
+      "pixelExistingNormal2k": [
+        1945.513528888889,
+        331.9324444444444
+      ]
+    },
+    {
+      "body": "mercury",
+      "name": "Kuiper",
+      "lat": -11.3363,
+      "lonEast": -31.3203,
+      "source": "https://planetarynames.wr.usgs.gov/Feature/3140",
+      "pixel4k": [
+        1691.6445866666666,
+        1152.981902222222
+      ],
+      "pixelExistingNormal2k": [
+        845.8222933333333,
+        576.490951111111
+      ]
+    },
+    {
+      "body": "mercury",
+      "name": "Hokusai",
+      "lat": 57.8402,
+      "lonEast": 16.6496,
+      "source": "https://planetarynames.wr.usgs.gov/Feature/14644",
+      "pixel4k": [
+        2237.435448888889,
+        365.90705777777777
+      ],
+      "pixelExistingNormal2k": [
+        1118.7177244444445,
+        182.95352888888888
+      ]
+    }
+  ],
+  "normalVariants": {
+    "role": "normal",
+    "variants": {
+      "512": "lite/maps-mercury-normal-512.webp",
+      "1024": "lite/maps-mercury-normal-1024.webp",
+      "2048": "maps/mercury-normal.webp"
+    },
+    "sha256": {
+      "lite/maps-mercury-normal-512.webp": "6650ba04400fae6c371f219130f0c62ae0b3623da3c8245fbc55b9faf584bb4b",
+      "lite/maps-mercury-normal-1024.webp": "683968677076f3bcdd843ed1d4b9556289a74c4a8a1e66c2c154f3293906fb58",
+      "maps/mercury-normal.webp": "cfad942352b9d4e01437af53b4a8979d91430dd46a515e621e2bb0f441f66e9a"
+    },
+    "processing": "Normales2K convertidas de PNG a WebP sin pérdidas: RGB idéntico píxel por píxel. Variantes1K/512px previamente derivadas de las mismas normales."
+  },
+  "compressionComparison": [
+    {
+      "body": "mercury",
+      "role": "normal2K",
+      "sourceBytes": 2155434,
+      "bytes": 1753216,
+      "pixelsSha256": "a375d52d9205c919aaec410dcc05449b37680ed562738fee3a13c3e4448676bd"
+    },
+    {
+      "body": "mercury",
+      "role": "previous4Kjpeg",
+      "bytes": 1474353,
+      "mae": 4.511138558387756,
+      "mse": 37.49737226963043
+    },
+    {
+      "body": "mercury",
+      "role": "new4Kwebp",
+      "quality": 82,
+      "bytes": 1872520,
+      "mae": 2.623122493426005,
+      "mse": 11.569692095120748
+    }
+  ],
+  "compressionNote": "Comparación con el ensamblado4K de teselas oficiales NASA Trek ya procesadas; las métricas no son error de un instrumento ni resolución nativa. Normales RGB idénticas tras conversión sin pérdidas.",
+  "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mercury-normal.png",
+  "normalCredit": "Normales de DEM USGS procesadas por FarGetaNik; sombreado sin desplazamiento geométrico global."
+}

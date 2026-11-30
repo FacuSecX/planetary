@@ -173,75 +173,207 @@
     const vec = (v) => new T.Vector3(...P.render(v)),
       radius = (b) => P.radius(b, real, pb.get(b.parent)),
       primary = () => pb.get(byId.get(selected)?.parent) || byId.get(selected);
-    function texture(file, fn) {
-      if (!file) return;
-      if (textureCache.has(file)) {
-        fn(textureCache.get(file));
-        return;
-      }
-      loader.load(
-        "assets/" + file,
-        (tex) => {
-          tex.colorSpace = T.SRGBColorSpace;
-          tex.anisotropy = Math.min(
-            8,
-            renderer.capabilities.getMaxAnisotropy(),
-          );
-          textureCache.set(file, tex);
-          Q.textures[file] = "loaded";
-          fn(tex);
-        },
-        undefined,
-        () => {
-          Q.textures[file] = "failed";
-          if (byId.get(selected)?.texture === file) info(byId.get(selected));
-        },
-      );
+    // Two decodes at a time; distant point markers never request surface maps.
+    const pendingTextures = new Map(),
+      textureUsers = new Map(),
+      textureQueue = [];
+    let textureLoads = 0;
+    function disposeTexture(tex) {
+      tex.dispose();
+      tex.image?.close?.();
+      tex.image = null;
     }
-    const pendingTextures = new Map();
-    function loadTexture(file) {
-      if (pendingTextures.has(file)) return pendingTextures.get(file);
-      const job = new Promise((resolve, reject) => {
-        if (textureCache.has(file)) return resolve(textureCache.get(file));
+    function trimTextures() {
+      for (const [file, tex] of textureCache)
+        if (!textureUsers.get(file)) {
+          textureCache.delete(file);
+          disposeTexture(tex);
+        }
+    }
+    function pumpTextures() {
+      while (textureLoads < 2 && textureQueue.length) {
+        const job = textureQueue.shift();
+        if (!textureUsers.get(job.file)) {
+          job.reject(new DOMException("Carga cancelada", "AbortError"));
+          continue;
+        }
+        textureLoads++;
+        const finish = () => {
+          textureLoads--;
+          pumpTextures();
+        };
         loader.load(
-          "assets/" + file,
+          "assets/" + job.file,
           (tex) => {
             tex.colorSpace = T.SRGBColorSpace;
             tex.anisotropy = Math.min(
-              8,
+              touch ? 2 : 4,
               renderer.capabilities.getMaxAnisotropy(),
             );
-            textureCache.set(file, tex);
-            Q.textures[file] = "loaded";
-            resolve(tex);
+            tex.userData.assetFile = job.file;
+            if (textureUsers.get(job.file)) textureCache.set(job.file, tex);
+            else disposeTexture(tex);
+            Q.textures[job.file] = "loaded";
+            job.resolve(tex);
+            finish();
           },
           undefined,
           () => {
-            Q.textures[file] = "failed";
-            reject(Error("No se pudo cargar " + file));
+            Q.textures[job.file] = "failed";
+            job.reject(Error("No se pudo cargar " + job.file));
+            finish();
           },
         );
-      });
+      }
+    }
+    function loadTexture(file) {
+      if (textureCache.has(file))
+        return Promise.resolve(textureCache.get(file));
+      if (pendingTextures.has(file)) return pendingTextures.get(file);
+      const job = new Promise((resolve, reject) =>
+        textureQueue.push({ file, resolve, reject }),
+      );
       pendingTextures.set(file, job);
-      job.finally(() => pendingTextures.delete(file)).catch(() => {});
+      job
+        .finally(() => {
+          pendingTextures.delete(file);
+          pumpTextures();
+        })
+        .catch(() => {});
+      pumpTextures();
       return job;
     }
-    function trimLunarTextures(m) {
-      for (const [file, tex] of textureCache)
-        if (
-          file.startsWith("maps/lunar/") &&
-          tex !== m.mesh.material.map &&
-          tex !== m.mesh.material.normalMap
-        ) {
-          textureCache.delete(file);
-          tex.dispose();
-        }
+    const textureQuality = { m301: "auto", mars: "auto", mercury: "auto" };
+    function detailPlan(
+      request = "auto",
+      body = selected,
+      angularRadiusPx = 0,
+    ) {
+      return LunarDetail.choose(request, {
+        touch,
+        body,
+        angularRadiusPx,
+        compatible: Q.renderer === "compatible",
+        maxTextureSize: renderer.capabilities.maxTextureSize || 4096,
+        deviceMemory: navigator.deviceMemory || 0,
+        saveData: !!navigator.connection?.saveData,
+      });
     }
-    async function lunarHeight(m, ppd) {
+    function assetVariant(file, size) {
+      const variants = window.TextureAssets?.[file]?.variants;
+      if (!variants) return file;
+      const n = Object.keys(variants)
+        .map(Number)
+        .filter((n) => n <= size)
+        .sort((a, b) => a - b)
+        .pop();
+      return (
+        variants[n] || variants[Math.min(...Object.keys(variants).map(Number))]
+      );
+    }
+    function clearSurface(m) {
+      m.surfaceToken = (m.surfaceToken || 0) + 1;
+      m.surfaceKey = null;
+      m.surfaceLoading = false;
+      for (const file of m.surfaceFiles || []) {
+        const users = (textureUsers.get(file) || 0) - 1;
+        if (users > 0) textureUsers.set(file, users);
+        else textureUsers.delete(file);
+      }
+      m.surfaceFiles = new Set();
+      m.axis.traverse((node) => {
+        if (!node.material) return;
+        let changed = false;
+        for (const key of ["map", "normalMap", "bumpMap", "alphaMap"])
+          if (node.material[key]?.userData.assetFile) {
+            node.material[key] = null;
+            if (key === "alphaMap") {
+              node.userData.ready = false;
+              node.visible = false;
+            }
+            changed = true;
+          }
+        if (changed) node.material.needsUpdate = true;
+      });
+      m.surfaceMap = m.cloudMap = null;
+      trimTextures();
+    }
+    function replaceSurface(m, files) {
+      const next = new Set(files);
+      // Retain shared maps before releasing the previous level (e.g.8K normals).
+      for (const file of next)
+        textureUsers.set(file, (textureUsers.get(file) || 0) + 1);
+      clearSurface(m);
+      m.surfaceFiles = next;
+    }
+    function updateSurface(m) {
+      if (m.lunar) return;
+      const detailed =
+        selected === m.body.id && !system && m.angularRadiusPx >= 35;
+      const request =
+        detailed && ["mars", "mercury"].includes(m.body.id)
+          ? $("lunar-quality").value
+          : "auto";
+      const nativeDesktop =
+        !touch &&
+        !["mars", "mercury"].includes(m.body.id) &&
+        !m.lowMemoryFallback;
+      const size = nativeDesktop
+        ? renderer.capabilities.maxTextureSize || 4096
+        : detailed
+          ? detailPlan(m.lowMemoryFallback ? "eco" : request, m.body.id).size
+          : 512;
+      const jobs = m.surfaceJobs.filter(
+        (j) => nativeDesktop || detailed || j.kind !== "normal",
+      );
+      const files = jobs.map((j) =>
+        assetVariant(
+          j.file,
+          nativeDesktop
+            ? size
+            : j.kind === "normal"
+              ? Math.min(touch ? 1024 : 2048, size)
+              : size,
+        ),
+      );
+      const key = size + ":" + detailed;
+      if (m.surfaceKey === key) return;
+      replaceSurface(m, files);
+      m.surfaceKey = key;
+      const token = m.surfaceToken;
+      m.surfaceLoading = true;
+      Promise.all(
+        jobs.map(async (job, i) => {
+          const tex = await loadTexture(files[i]);
+          if (m.surfaceToken !== token) return;
+          job.fn(tex);
+          Q.textures[job.file] = "loaded";
+        }),
+      )
+        .then(() => {
+          if (
+            m.surfaceToken === token &&
+            detailed &&
+            ["mars", "mercury"].includes(m.body.id)
+          )
+            $("lunar-status").textContent = `${size / 1024}K · mapa de misión`;
+        })
+        .catch((e) => {
+          if (m.surfaceToken === token && e.name !== "AbortError") {
+            if (size > 1024) m.lowMemoryFallback = true;
+            else Q.errors.push(e.message);
+          }
+        })
+        .finally(() => {
+          if (m.surfaceToken === token) m.surfaceLoading = false;
+          trimTextures();
+        });
+    }
+    async function lunarHeight(m, ppd, signal) {
       if (m.lunar.heightCache.has(ppd)) return m.lunar.heightCache.get(ppd);
       if (ppd > 4 && !window.DecompressionStream) ppd = 4;
       const file = `maps/lunar/height-${ppd}ppd.i16` + (ppd > 4 ? ".gz" : "");
-      const response = await fetch("assets/" + file);
+      const response = await fetch("assets/" + file, { signal });
       if (!response.ok) throw Error("Altimetría no disponible");
       let buffer = await response.arrayBuffer();
       if (
@@ -254,6 +386,8 @@
             .stream()
             .pipeThrough(new DecompressionStream("gzip")),
         ).arrayBuffer();
+      if (signal.aborted)
+        throw new DOMException("Carga cancelada", "AbortError");
       const data = LunarDetail.decode(buffer, ppd > 4 ? 360 * ppd : 0);
       if (data.length !== 360 * ppd * 180 * ppd)
         throw Error("Altimetría lunar inválida");
@@ -263,8 +397,8 @@
       Q.textures[file] = "loaded";
       return field;
     }
-    async function lunarGeometry(m, plan, request) {
-      const field = await lunarHeight(m, plan.ppd);
+    async function lunarGeometry(m, plan, request, signal) {
+      const field = await lunarHeight(m, plan.ppd, signal);
       if (m.lunar.request !== request) return;
       const geometry = new T.SphereGeometry(
           1,
@@ -276,12 +410,19 @@
       if (window.Worker && Q.renderer === "webgl") {
         await new Promise((resolve, reject) => {
           const worker = new Worker("lunar-worker.js");
+          const cancel = () => {
+            worker.terminate();
+            reject(new DOMException("Carga cancelada", "AbortError"));
+          };
+          signal.addEventListener("abort", cancel, { once: true });
           worker.onmessage = (e) => {
+            signal.removeEventListener("abort", cancel);
             ps.array = new Float32Array(e.data.positions);
             worker.terminate();
             resolve();
           };
           worker.onerror = (e) => {
+            signal.removeEventListener("abort", cancel);
             worker.terminate();
             reject(Error(e.message || "No se pudo preparar el relieve"));
           };
@@ -296,6 +437,9 @@
             },
             [ps.array.buffer],
           );
+        }).catch((e) => {
+          geometry.dispose();
+          throw e;
         });
       } else {
         for (let start = 0; start < ps.count; start += 8192) {
@@ -333,124 +477,96 @@
       m.demLoaded = true;
       if (selected === "m301") renderScience(m.body);
     }
-    function releaseLunar(m, file, tex) {
-      if (
-        file !== m.lunar.desiredColor &&
-        file !== m.lunar.desiredNormal &&
-        tex !== m.mesh.material.map &&
-        tex !== m.mesh.material.normalMap
-      ) {
-        if (textureCache.get(file) === tex) textureCache.delete(file);
-        tex.dispose();
-      }
-    }
     async function updateLunar(m) {
-      if (!m?.lunar || selected !== "m301" || system || m.angularRadiusPx < 35)
-        return;
-      const cap =
-          Q.renderer === "compatible"
-            ? 4096
-            : Math.min(
-                touch ? 8192 : 16384,
-                renderer.capabilities.maxTextureSize || 4096,
-              ),
-        plan = LunarDetail.choose($("lunar-quality").value, {
-          touch,
-          maxTextureSize: cap,
-          compatible: Q.renderer === "compatible",
-          angularRadiusPx: m.angularRadiusPx,
-        });
+      if (!m?.lunar || m.angularRadiusPx < 35) return;
+      const requestQuality =
+        selected === "m301" && !system ? $("lunar-quality").value : "preview";
+      const plan = detailPlan(
+        m.lowMemoryFallback ? "eco" : requestQuality,
+        "m301",
+        m.angularRadiusPx,
+      );
       const colorFile = `maps/lunar/color-${plan.size}.jpg`,
         normalFile = `maps/lunar/normal-object-${plan.normalSize}.webp`;
-      m.lunar.desiredColor = colorFile;
-      m.lunar.desiredNormal = normalFile;
-      const key = plan.size + ":" + plan.ppd;
+      const key = plan.size + ":" + plan.normalSize + ":" + plan.ppd;
       if (m.lunar.key === key) return;
+      m.lunar.controller?.abort();
+      replaceSurface(m, [colorFile, normalFile]);
       m.lunar.key = key;
       const request = ++m.lunar.request;
+      const controller = (m.lunar.controller = new AbortController());
       m.lunar.loading = true;
       $("lunar-status").textContent = `Cargando ${plan.size / 1024}K…`;
       try {
         const color = await loadTexture(colorFile);
-        if (m.lunar.request !== request) {
-          releaseLunar(m, colorFile, color);
-          return;
-        }
+        if (m.lunar.request !== request) return;
         m.mesh.material.map = color;
         m.mesh.material.needsUpdate = true;
         m.lunar.colorSize = plan.size;
+        Q.textures[m.body.texture] = "loaded";
         const normal = await loadTexture(normalFile);
-        if (m.lunar.request !== request) {
-          releaseLunar(m, normalFile, normal);
-          return;
-        }
+        if (m.lunar.request !== request) return;
         normal.colorSpace = T.NoColorSpace;
         m.mesh.material.normalMap = normal;
         m.mesh.material.normalMapType = T.ObjectSpaceNormalMap;
         m.mesh.material.normalScale.set(1, 1);
         m.mesh.material.needsUpdate = true;
         m.lunar.normalSize = plan.normalSize;
-        trimLunarTextures(m);
-        await lunarGeometry(m, plan, request);
+        await lunarGeometry(m, plan, request, controller.signal);
         if (m.lunar.request !== request) return;
         $("lunar-status").textContent =
           `${plan.size / 1024}K · relieve LOLA · sin exageración`;
       } catch (e) {
-        $("lunar-status").textContent =
-          `Se conserva el detalle disponible. ${e.message}`;
-        Q.errors.push(e.message);
+        if (m.lunar.request === request && e.name !== "AbortError") {
+          $("lunar-status").textContent = `Detalle disponible. ${e.message}`;
+          if (plan.size > 1024) m.lowMemoryFallback = true;
+          else Q.errors.push(e.message);
+        }
       } finally {
         if (m.lunar.request === request) m.lunar.loading = false;
+        trimTextures();
       }
     }
-    const lunarCap =
-      Q.renderer === "compatible"
-        ? 4096
-        : Math.min(
-            touch ? 8192 : 16384,
-            renderer.capabilities.maxTextureSize || 4096,
-          );
-    $("lunar-quality").querySelector('[value="high"]').disabled =
-      lunarCap < 8192;
-    $("lunar-quality").querySelector('[value="full"]').disabled =
-      lunarCap < 16384;
+    function syncTextureControls(b) {
+      $("lunar-controls").hidden = !["m301", "mars", "mercury"].includes(b.id);
+      if ($("lunar-controls").hidden) return;
+      const moon = b.id === "m301",
+        cap = renderer.capabilities.maxTextureSize || 4096;
+      const high = $("lunar-quality").querySelector('[value="high"]');
+      const full = $("lunar-quality").querySelector('[value="full"]');
+      high.textContent = moon
+        ? "Alto · 8K"
+        : touch
+          ? "Detalle · 2K"
+          : "Detalle · 4K";
+      high.disabled = moon ? touch || cap < 8192 : cap < (touch ? 2048 : 4096);
+      full.hidden = !moon;
+      full.disabled = !moon || touch || cap < 16384;
+      $("lunar-quality").value = textureQuality[b.id] || "auto";
+    }
     $("lunar-quality").onchange = () => {
-      const m = models.get("m301");
-      if (m?.lunar) m.lunar.key = null;
-      updateLunar(m);
+      const m = models.get(selected);
+      if (!m) return;
+      textureQuality[selected] = $("lunar-quality").value;
+      m.lowMemoryFallback = false;
+      if (m.lunar) updateLunar(m);
+      else updateSurface(m);
     };
     function releaseMoonDetail() {
       const m = models.get("m301");
       if (!m?.lunar) return;
-      const request = ++m.lunar.request;
+      m.lunar.controller?.abort();
+      ++m.lunar.request;
       m.lunar.key = null;
       m.lunar.loading = false;
-      const colorFile = "maps/lunar/color-2048.jpg",
-        normalFile = "maps/lunar/normal-object-2048.webp";
-      m.lunar.desiredColor = colorFile;
-      m.lunar.desiredNormal = normalFile;
+      clearSurface(m);
       m.lunar.heightCache.clear();
-      m.lunar.geometryPpd = 0;
-      m.lunar.segments = 128;
+      m.lunar.geometryPpd = m.lunar.colorSize = m.lunar.normalSize = 0;
+      m.lunar.segments = 96;
       m.demLoaded = false;
       const old = m.mesh.geometry;
-      m.mesh.geometry = new T.SphereGeometry(1, 128, 64);
+      m.mesh.geometry = new T.SphereGeometry(1, 96, 48);
       old.dispose();
-      Promise.all([loadTexture(colorFile), loadTexture(normalFile)])
-        .then(([color, normal]) => {
-          if (m.lunar.request !== request) {
-            releaseLunar(m, colorFile, color);
-            releaseLunar(m, normalFile, normal);
-            return;
-          }
-          normal.colorSpace = T.NoColorSpace;
-          m.mesh.material.map = color;
-          m.mesh.material.normalMap = normal;
-          m.mesh.material.needsUpdate = true;
-          m.lunar.colorSize = m.lunar.normalSize = 2048;
-          trimLunarTextures(m);
-        })
-        .catch(() => {});
     }
     function model(b) {
       if (models.has(b.id)) return models.get(b.id);
@@ -475,12 +591,33 @@
       const mesh = new T.Mesh(bodyGeometry, mat);
       mesh.userData.id = b.id;
       axis.add(mesh);
-      const m = { body: b, group, axis, mesh, radius: 1, atmospheres: [] };
+      const m = {
+        body: b,
+        group,
+        axis,
+        mesh,
+        radius: 1,
+        atmospheres: [],
+        surfaceJobs: [],
+        surfaceFiles: new Set(),
+      };
+      // Register texture bindings now. Fetch them only after the body resolves on screen.
+      const texture = (file, fn) => {
+        if (
+          file &&
+          !(b.id === "m301" && (file === b.texture || file === b.normal))
+        )
+          m.surfaceJobs.push({
+            file,
+            fn,
+            kind: file === b.normal || file === b.bump ? "normal" : "color",
+          });
+      };
       if (b.id === "m301")
         m.lunar = {
           request: 0,
-          colorSize: 2048,
-          normalSize: 2048,
+          colorSize: 0,
+          normalSize: 0,
           geometryPpd: 0,
           heightCache: new Map(),
         };
@@ -560,6 +697,7 @@
         );
         clouds.scale.setScalar(1.009);
         clouds.visible = false;
+        clouds.userData.ready = false;
         axis.add(clouds);
         texture("clouds.jpg", (tex) => {
           tex.colorSpace = T.NoColorSpace;
@@ -631,6 +769,7 @@
             }
           });
           texture("venus.jpg", (tex) => {
+            m.cloudMap = tex;
             haze.material.map = tex;
             haze.material.color.set(0xffffff);
             haze.material.needsUpdate = true;
@@ -927,7 +1066,7 @@
     function info(b) {
       renderScience(b);
       renderGallery(b);
-      $("lunar-controls").hidden = b.id !== "m301";
+      syncTextureControls(b);
       $("body-name").textContent = b.name;
       $("body-type").textContent = b.type;
       $("body-swatch").style.background = b.color;
@@ -1814,7 +1953,7 @@
             (!at.material.uniforms || (m.angularRadiusPx || 0) > 2);
         if (m.body.id === "venus" && m.surfaceMap) {
           m.mesh.material.map = $("atmospheres").checked
-            ? textureCache.get("venus.jpg")
+            ? m.cloudMap
             : m.surfaceMap;
           m.mesh.material.needsUpdate = true;
         }
@@ -1848,7 +1987,11 @@
       for (const line of solarLines.children)
         line.material.opacity = orbitOpacity;
       for (const m of models.values()) {
-        if (!m.group.visible) continue;
+        if (!m.group.visible) {
+          if (m.surfaceKey || m.surfaceFiles.size)
+            m.lunar ? releaseMoonDetail() : clearSurface(m);
+          continue;
+        }
         const b = m.body,
           p = m.group.position,
           observer = camera.position.clone().sub(p),
@@ -1877,7 +2020,22 @@
         m.angularRadiusPx =
           (Math.atan2(m.radius, observer.length()) * height) /
           (2 * Math.tan((camera.fov * Math.PI) / 360));
-        if (b.id === "m301") updateLunar(m);
+        const projected = project(p);
+        const onScreen =
+          projected.inFront &&
+          projected.x > -m.angularRadiusPx &&
+          projected.x < width + m.angularRadiusPx &&
+          projected.y > -m.angularRadiusPx &&
+          projected.y < height + m.angularRadiusPx;
+        const needsSurface =
+          onScreen &&
+          m.angularRadiusPx >= (m.surfaceKey || m.lunar?.key ? 1.5 : 3);
+        if (needsSurface) {
+          if (b.id === "m301") updateLunar(m);
+          else updateSurface(m);
+        } else if (m.surfaceKey || m.surfaceFiles.size) {
+          m.lunar ? releaseMoonDetail() : clearSurface(m);
+        }
         m.mesh.userData.photometry = v;
         m.mesh.material.color
           .set(m.mesh.material.map ? 0xffffff : b.color)
@@ -2289,6 +2447,21 @@
       texture: byId.get(selected)?.texture,
       normalMap: byId.get(selected)?.normal,
       demLoaded: !!models.get(selected)?.demLoaded,
+      resources: {
+        cachedTextures: textureCache.size,
+        queued: textureQueue.length,
+        decoding: textureLoads,
+        activeFiles: [...textureCache.keys()],
+        estimatedTextureBytes: [...textureCache.values()].reduce(
+          (n, t) =>
+            n +
+            Math.ceil(
+              ((t.image?.width || 0) * (t.image?.height || 0) * 4 * 4) / 3,
+            ),
+          0,
+        ),
+        selectedFiles: [...(models.get(selected)?.surfaceFiles || [])],
+      },
       lunarNormalMapType: models.get("m301")?.mesh.material.normalMapType,
       lunarDetail: models.get("m301")?.lunar
         ? {
@@ -2331,7 +2504,9 @@
       height,
     });
     Q.whenIdle = () =>
-      !flight && (selected !== "m301" || !models.get("m301")?.lunar?.loading);
+      !flight &&
+      !models.get(selected)?.surfaceLoading &&
+      (selected !== "m301" || !models.get("m301")?.lunar?.loading);
     if (qa)
       Q.observeSun = (id, offsetDegrees = 0, eclipse = false) => {
         go(id);

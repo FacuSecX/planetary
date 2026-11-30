@@ -26,48 +26,16 @@
   },
   "assets": {
     "height-4ppd.i16": {
-      "width": 1440,
-      "height": 720,
-      "encoding": "int16-le",
-      "scaleKm": 0.0005,
-      "compression": null,
       "bytes": 2073600,
-      "minKm": -8.6735,
-      "maxKm": 10.478,
-      "source": "LDEM64",
-      "centerLongitude": 0,
-      "referenceRadiusKm": 1737.4,
       "sha256": "bad31310032564cd9022ec115d572fddb47c94207f87d9ec16d9361d9f979f84"
     },
     "height-8ppd.i16.gz": {
-      "width": 2880,
-      "height": 1440,
-      "encoding": "int16-le",
-      "scaleKm": 0.0005,
-      "compression": "gzip",
       "bytes": 6348055,
-      "minKm": -8.8035,
-      "maxKm": 10.63,
-      "source": "LDEM64",
-      "centerLongitude": 0,
-      "referenceRadiusKm": 1737.4,
-      "sha256": "4f2831afbd59088c7f84ee2b50aed7b090027ce19bdce5ce377ea2e04d4b52ed",
-      "predictor": "row-delta-int16"
+      "sha256": "4f2831afbd59088c7f84ee2b50aed7b090027ce19bdce5ce377ea2e04d4b52ed"
     },
     "height-16ppd.i16.gz": {
-      "width": 5760,
-      "height": 2880,
-      "encoding": "int16-le",
-      "scaleKm": 0.0005,
-      "compression": "gzip",
       "bytes": 23862899,
-      "minKm": -9.0535,
-      "maxKm": 10.711,
-      "source": "LDEM64",
-      "centerLongitude": 0,
-      "referenceRadiusKm": 1737.4,
-      "sha256": "30b1e0b57eaa31cf32cec21a8ef7218896d19ea95af08b45ac0b95f307356c19",
-      "predictor": "row-delta-int16"
+      "sha256": "30b1e0b57eaa31cf32cec21a8ef7218896d19ea95af08b45ac0b95f307356c19"
     },
     "color-16384.jpg": {
       "bytes": 36819216,
@@ -86,39 +54,35 @@
       "sha256": "25df753315b169a6c9baaa20ab2872dfa329b3c28f83beff486063f3cf1fb0e1"
     },
     "normal-object-2048.webp": {
-      "width": 2048,
-      "height": 1024,
       "bytes": 2419362,
-      "normalSpace": "object",
-      "input": "NASA LOLA LDEM64",
-      "heightScaleKm": 0.0005,
-      "exaggeration": 1,
-      "centerLongitude": 0,
       "sha256": "5c9aa03e0b786dfc8b7c2f021500eaf5549a169aa30e5123b75fa2991421858a"
     },
     "normal-object-4096.webp": {
-      "width": 4096,
-      "height": 2048,
       "bytes": 9873520,
-      "normalSpace": "object",
-      "input": "NASA LOLA LDEM64",
-      "heightScaleKm": 0.0005,
-      "exaggeration": 1,
-      "centerLongitude": 0,
       "sha256": "d9b4a8eeed7a84b745b4a728b86ce4624b0bd42e327fec45f85fc3485fd5892b"
     },
     "normal-object-8192.webp": {
-      "width": 8192,
-      "height": 4096,
       "bytes": 38599322,
-      "normalSpace": "object",
-      "input": "NASA LOLA LDEM64",
-      "heightScaleKm": 0.0005,
-      "exaggeration": 1,
-      "centerLongitude": 0,
       "sha256": "194b302cc458489a40504d58f2aa04cfe98e24e3fbcc808216d5458808cc7438"
+    },
+    "height-2ppd.i16": {
+      "bytes": 518400,
+      "sha256": "0e214c214fec7035e58f470ee007dfd945a2ff6b1a21ae84ef393283abd54a48"
+    },
+    "normal-object-1024.webp": {
+      "bytes": 672898,
+      "sha256": "39ae55ec3a10893dcb82239d05f6d9c791227aa0e66356b3c479ab0cf31ef4e8"
+    },
+    "height-1ppd.i16": {
+      "bytes": 129600,
+      "sha256": "0d0fb960ffca505e385a3b64e381cade3245ccc3d3e0042e5a2704611ebaf3e1"
+    },
+    "color-1024.jpg": {
+      "bytes": 109668,
+      "sha256": "8da9c89aaa5046ae432f5cd24059787e2f5cd7dd620b654df5471d07d221e4fb"
     }
   },
   "originalColorSHA256": "dbff4356479764d89f9fd7722140043eddbc2cafbad4dec5950858e2df77ac54",
-  "originalDEMSHA256": "1c4958699d4cffd7e777d51421b6044bba300aa0bef286a544309efb082cdbd6"
+  "originalDEMSHA256": "1c4958699d4cffd7e777d51421b6044bba300aa0bef286a544309efb082cdbd6",
+  "webPolicy": "PC: Luna original, automático8K/16K según cámara y límite de hardware; normales hasta8K. Marte/Mercurio auto2K y4K manual. Móvil: perfil1K independiente."
 }

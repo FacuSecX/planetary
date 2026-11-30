@@ -17,7 +17,7 @@ window.SurfaceMaps={
     ],
     "centerLongitude": 0,
     "revision": "NASA SVS CGI Moon Kit 2019 / LOLA LDEM64 V3.1",
-    "note": "Mosaico lunar NASA LROC con detalle de color hasta 16K (≈666 m/píxel en el ecuador). Normales de altimetría LOLA de hasta 8K; los polos tienen menor detalle fotográfico. Carga progresiva según cámara y dispositivo.",
+    "note": "Mosaico NASA LROC original de hasta16K en PC, con normales LOLA de hasta8K. Perfil móvil1K independiente. Los polos tienen menor detalle fotográfico.",
     "relief": "Normales en espacio objeto calculadas de LOLA LDEM64 (≈474 m/celda de origen), con métrica esférica y sin exageración; no se deducen alturas del brillo. La malla tiene menor resolución que los mapas.",
     "dem": {
       "width": 1440,
@@ -35,6 +35,18 @@ window.SurfaceMaps={
       "maxKm": 10.478,
       "sampling": "Derivado por promedio del DEM64; alturas signed16 ×0,0005 km. Centro0E, norte arriba. Variantes4/8/16px por grado.",
       "variants": [
+        {
+          "ppd": 1,
+          "file": "maps/lunar/height-1ppd.i16",
+          "predictor": null,
+          "compression": null
+        },
+        {
+          "ppd": 2,
+          "file": "maps/lunar/height-2ppd.i16",
+          "predictor": null,
+          "compression": null
+        },
         {
           "ppd": 4,
           "file": "maps/lunar/height-4ppd.i16",
@@ -57,6 +69,11 @@ window.SurfaceMaps={
     },
     "lod": [
       {
+        "size": 1024,
+        "color": "maps/lunar/color-1024.jpg",
+        "normal": "maps/lunar/normal-object-1024.webp"
+      },
+      {
         "size": 2048,
         "color": "maps/lunar/color-2048.jpg",
         "normal": "maps/lunar/normal-object-2048.webp"
@@ -78,18 +95,22 @@ window.SurfaceMaps={
       }
     ],
     "derivedFiles": {
+      "maps/lunar/color-1024.jpg": "8da9c89aaa5046ae432f5cd24059787e2f5cd7dd620b654df5471d07d221e4fb",
+      "maps/lunar/color-16384.jpg": "27b311cdeb2bc1e0eb802d13bf16e5d6c5fd3df962d6d7f0da3173301bbaca66",
+      "maps/lunar/color-2048.jpg": "25df753315b169a6c9baaa20ab2872dfa329b3c28f83beff486063f3cf1fb0e1",
+      "maps/lunar/color-4096.jpg": "dbcd1c75980af756dce55589c3cce50d84258e037ec370bab70e481c30dfa72f",
+      "maps/lunar/color-8192.jpg": "f3e9ea3fc20a7260d5c41897205645806c70bdeedd97fabc257d74a185a0d9a8",
+      "maps/lunar/height-16ppd.i16.gz": "30b1e0b57eaa31cf32cec21a8ef7218896d19ea95af08b45ac0b95f307356c19",
+      "maps/lunar/height-1ppd.i16": "0d0fb960ffca505e385a3b64e381cade3245ccc3d3e0042e5a2704611ebaf3e1",
+      "maps/lunar/height-2ppd.i16": "0e214c214fec7035e58f470ee007dfd945a2ff6b1a21ae84ef393283abd54a48",
       "maps/lunar/height-4ppd.i16": "bad31310032564cd9022ec115d572fddb47c94207f87d9ec16d9361d9f979f84",
       "maps/lunar/height-8ppd.i16.gz": "4f2831afbd59088c7f84ee2b50aed7b090027ce19bdce5ce377ea2e04d4b52ed",
-      "maps/lunar/height-16ppd.i16.gz": "30b1e0b57eaa31cf32cec21a8ef7218896d19ea95af08b45ac0b95f307356c19",
-      "maps/lunar/color-16384.jpg": "27b311cdeb2bc1e0eb802d13bf16e5d6c5fd3df962d6d7f0da3173301bbaca66",
-      "maps/lunar/color-8192.jpg": "f3e9ea3fc20a7260d5c41897205645806c70bdeedd97fabc257d74a185a0d9a8",
-      "maps/lunar/color-4096.jpg": "dbcd1c75980af756dce55589c3cce50d84258e037ec370bab70e481c30dfa72f",
-      "maps/lunar/color-2048.jpg": "25df753315b169a6c9baaa20ab2872dfa329b3c28f83beff486063f3cf1fb0e1",
+      "maps/lunar/normal-object-1024.webp": "39ae55ec3a10893dcb82239d05f6d9c791227aa0e66356b3c479ab0cf31ef4e8",
       "maps/lunar/normal-object-2048.webp": "5c9aa03e0b786dfc8b7c2f021500eaf5549a169aa30e5123b75fa2991421858a",
       "maps/lunar/normal-object-4096.webp": "d9b4a8eeed7a84b745b4a728b86ce4624b0bd42e327fec45f85fc3485fd5892b",
       "maps/lunar/normal-object-8192.webp": "194b302cc458489a40504d58f2aa04cfe98e24e3fbcc808216d5458808cc7438"
     },
-    "processing": "JPEG94 sin enfoque artificial para color; normales WebP sin pérdidas desde DEM64, gradientes en km y distancias esféricas. Relieve real sin exageración. GeometríaLOD y carga por demanda; no se añaden cráteres sintéticos."
+    "processing": "PC: archivos y niveles de la versión anterior, sin recompresión ni reducción. Móvil: derivados1K y altimetría1ppd. Alturas físicas sin exageración; carga por demanda."
   },
   "m401": {
     "id": "m401",
@@ -743,20 +764,36 @@ window.SurfaceMaps={
   "mercury": {
     "id": "mercury",
     "texture": "mercury.jpg",
-    "normal": "maps/mercury-normal.png",
-    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mercury-normal.png",
-    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
-    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
-    "credit": "Solar System Scope/INOVE CC BY 4.0 (color); NASA/USGS y FarGetaNik/Celestia (normales).",
-    "note": "Mapa cromático Solar System Scope; color y detalles procesados para visualización.",
+    "normal": "maps/mercury-normal.webp",
+    "source": "https://planetarymaps.usgs.gov/mosaic/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m.tif",
+    "sourcePage": "https://astrogeology.usgs.gov/search/map/mercury_messenger_mdis_global_basemap_bdr_166m",
+    "revision": "NASA Trek official WMTS level3 / USGS MESSENGER MDIS BDR v1,2016-05-06",
+    "credit": "NASA / Johns Hopkins APL / Carnegie Science / Arizona State University / Applied Coherent Technology Corporation / USGS Astrogeology; NASA JPL Solar System Treks delivery",
+    "note": "Mosaico monocromo observado por MESSENGER/MDIS NAC y WAC cerca de750nm, controlado y normalizado fotométricamente. Gris de reflectancia procesada para morfología; no es falso color de altitud. Algunas sombras adquiridas pueden permanecer, por lo que no se exageran las normales.",
     "relief": "Normales de DEM USGS procesadas por FarGetaNik; sombreado sin desplazamiento geométrico global.",
     "centerLongitude": 0,
     "derivedFiles": {
-      "mercury.jpg": "5a5c80607f643496bac9a631e71957def35ed788895f18b678ac849c2b38e48a",
-      "maps/mercury-normal.png": "408d1c68cefb04dd50cb3b5f6aff2ded3a8484175038d694fc0bb34f428d6e38"
+      "mercury.jpg": "1ae5b18345306cabb0d6ac83ddb76835bf59172d7a7b75913df119beebf1a14b",
+      "lite/mercury-512.jpg": "4a4094cdd976534d2bc35aebd440da71b7ba8fa36bd820f05ace2e9f0f675efe",
+      "lite/mercury-1024.jpg": "3b01a68b8cee28c5d897a10c8a9cf589f84bf5df92a34cba09920b23163cf912",
+      "maps/mercury-normal.webp": "cfad942352b9d4e01437af53b4a8979d91430dd46a515e621e2bb0f441f66e9a",
+      "maps/mercury-4096.webp": "0144502fbafb1f06865c6a697ee7076837bdf25bd5aeba011ab2aa623391b5d9"
     },
     "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mercury-normal.png",
-    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    "processing": "Color1K/2K JPEG86,4K WebP82; normales2K WebP sin pérdidas, píxeles idénticos a las normales originales. Máximo4K en PC,2K opcional en móvil con normales1K. Sin cráteres o alturas sintéticos.",
+    "projection": "Simple Cylindrical / equirectangular, planetocentric latitude, positive east longitude−180 to180, first row90N",
+    "dataset": "MESSENGER MDIS BDR v1,2016-05-06",
+    "license": "USGS metadata: access constraints none; use constraints please cite authors. Credits retained.",
+    "normalCompatibility": "Matches existing center0E,north-up normal map convention; no shift or mirror. Coordinate anchor footprints are retained in coordinate-anchors.json. Normals remain measured legacy DEM maps, not derived from color.",
+    "tileSource": "https://trek.nasa.gov/tiles/Mercury/EQ/Mercury_MESSENGER_MDIS_Basemap_BDR_Mosaic_Global_166m/1.0.0/WMTSCapabilities.xml",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "maximumResolution": [
+      4096,
+      2048
+    ]
   },
   "venus": {
     "id": "venus",
@@ -779,19 +816,35 @@ window.SurfaceMaps={
   "mars": {
     "id": "mars",
     "texture": "mars.jpg",
-    "normal": "maps/mars-normal.png",
-    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mars-normal.png",
-    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
-    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
-    "credit": "Solar System Scope/INOVE CC BY 4.0 (color); NASA/USGS y FarGetaNik/Celestia (normales).",
-    "note": "Mapa cromático Solar System Scope; color y detalles procesados para visualización.",
+    "normal": "maps/mars-normal.webp",
+    "source": "https://planetarymaps.usgs.gov/mosaic/Mars_Viking_MDIM21_ClrMosaic_global_232m.tif",
+    "sourcePage": "https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m",
+    "revision": "NASA Trek official WMTS level3 / USGS Viking Orbiter colorized MDIM2.1",
+    "credit": "USGS Astrogeology Science Center / NASA Ames / NASA Viking Orbiter; NASA JPL Solar System Treks delivery",
+    "note": "Mosaico fotográfico Viking MDIM2.1, colorizado por NASA Ames con el mosaico cromático de Viking. Color aproximado procesado: no es una imagen de color instrumental sin modificar ni un mapa de altitud. Algunas sombras y contrastes provienen del mosaico. No se generan relieves a partir de su brillo.",
     "relief": "Normales de DEM USGS procesadas por FarGetaNik; sombreado sin desplazamiento geométrico global.",
     "centerLongitude": 0,
     "derivedFiles": {
-      "mars.jpg": "2d187f3e77a98eaa8cea5f4cc722f633c122ef170b9e94ace6b5fb6cbc3f8e01",
-      "maps/mars-normal.png": "7865e8c65e421116e322fa099cd38b431cd7863cbc277675768f510f850b8e43"
+      "mars.jpg": "71d75d87eff7bf4e65d4f548883df39324a15ab9fd6500c53cdc192dcc9f0ddd",
+      "lite/mars-512.jpg": "71a5d93a40a9f1950d5ae62c8b44f92832059150b85d84dc9a62eb2931c105d1",
+      "lite/mars-1024.jpg": "f349d6ea5e005384857ca9d9c9fde77368ad402baa5f560e3b936615396129e1",
+      "maps/mars-normal.webp": "6d0891cc27af9420850a453958f81e4e594470120f7f1783583555ad6359dde6",
+      "maps/mars-4096.webp": "9e13b5a3166eb06a1dae9c1fa23e13561327b365638b089c693292494efd5098"
     },
     "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mars-normal.png",
-    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    "processing": "Color1K/2K JPEG86,4K WebP82; normales2K WebP sin pérdidas, píxeles idénticos a las normales originales. Máximo4K en PC,2K opcional en móvil con normales1K. Sin cráteres o alturas sintéticos.",
+    "projection": "Simple Cylindrical / equirectangular, planetocentric latitude, positive east longitude−180 to180, first row90N",
+    "dataset": "Viking Orbiter colorized MDIM2.1",
+    "license": "USGS metadata: Public domain; use constraints none. Attribution retained.",
+    "normalCompatibility": "Matches existing center0E,north-up normal map convention; no shift or mirror. Coordinate anchor footprints are retained in coordinate-anchors.json. Normals remain measured legacy DEM maps, not derived from color.",
+    "tileSource": "https://trek.nasa.gov/tiles/Mars/EQ/Mars_Viking_MDIM21_ClrMosaic_global_232m/1.0.0/WMTSCapabilities.xml",
+    "resolution": [
+      2048,
+      1024
+    ],
+    "maximumResolution": [
+      4096,
+      2048
+    ]
   }
 };
