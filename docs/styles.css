@@ -101,10 +101,13 @@ header a {
   text-decoration: none;
 }
 .brand-icon {
-  color: var(--accent);
-  font-size: 36px;
-  line-height: 1;
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  object-fit: contain;
 }
+@media (max-width:900px) { .brand-icon { width:34px; height:34px; } }
 .brand small {
   display: block;
   font: 11px monospace;

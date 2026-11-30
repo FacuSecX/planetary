@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="planet" x1="22" y1="16" x2="44" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#e0d4ff"/><stop offset=".43" stop-color="#ae8ceb"/><stop offset="1" stop-color="#5553a5"/></linearGradient>
+    <linearGradient id="rings" x1="2" y1="32" x2="62" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#86b8f5"/><stop offset=".5" stop-color="#dccaff"/><stop offset="1" stop-color="#ad88ed"/></linearGradient>
+    <clipPath id="disc"><circle cx="32" cy="32" r="15.5"/></clipPath>
+  </defs>
+  <g transform="rotate(-25 32 32)">
+    <ellipse cx="32" cy="32" rx="29" ry="10" stroke="#8b90d9" stroke-width="2"/>
+    <ellipse cx="32" cy="32" rx="25.5" ry="7.5" stroke="#ac92e8" stroke-width="1" opacity=".55"/>
+    <circle cx="32" cy="32" r="15.5" fill="url(#planet)" stroke="#d2bdff" stroke-width="1.2"/>
+    <g clip-path="url(#disc)" stroke="#7663b2" stroke-linecap="round"><path d="M15 26c11 4 23 4 34 0M15 33c11 4 23 4 34 0M17 40c10 3 20 3 30 0" opacity=".32" stroke-width="1.5"/></g>
+    <path d="M3 32a29 10 0 0 0 58 0" stroke="url(#rings)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M6.5 32a25.5 7.5 0 0 0 51 0" stroke="#c9aff7" stroke-width="1" opacity=".7"/>
+  </g>
+</svg>

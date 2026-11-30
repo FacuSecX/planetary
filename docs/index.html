@@ -10,7 +10,8 @@
       name="description"
       content="Explorá planetas y lunas en 3D con un reloj simulado compartido, fotografías históricas y datos NASA/JPL."
     />
-    <link rel="stylesheet" href="styles.css?v=11-mars-original" />
+    <link rel="icon" type="image/svg+xml" href="assets/brand-saturn.svg?v=bce82511e0ca" />
+    <link rel="stylesheet" href="styles.css?v=2.2-brand-44f955178d6b" />
     <script defer src="vendor/three.min.js?v=11-mars-original"></script>
     <script defer src="vendor/astronomy.min.js?v=11-mars-original"></script>
     <script defer src="data.js?v=2.1-worlds-172e13832083"></script>
@@ -19,8 +20,8 @@
     <script defer src="body-facts.js?v=11-mars-original"></script>
     <script defer src="Photos.js?v=2.2-99a89ab01b0c"></script>
     <script defer src="science.js?v=2.1-worlds-172e13832083"></script>
-    <script defer src="surfaces.js?v=2.1-worlds-172e13832083"></script>
-    <script defer src="texture-assets.js?v=2.1-worlds-172e13832083"></script>
+    <script defer src="surfaces.js?v=2.2-quality-97cecea30ff3"></script>
+    <script defer src="texture-assets.js?v=2.2-quality-97cecea30ff3"></script>
     <script defer src="lunar-detail.js?v=11-mars-original"></script>
     <script defer src="rendering.js?v=11-mars-original"></script>
     <script defer src="physics.js?v=2.1-worlds-172e13832083"></script>
@@ -40,14 +41,13 @@
     <script defer src="sky-shortcuts.js?v=2.2-99a89ab01b0c"></script>
     <script defer src="focus-dock.js?v=2.1-worlds-172e13832083"></script>
     <script defer src="auroras.js?v=2.2-99a89ab01b0c"></script>
-    <script defer src="app.js?v=2.2-99a89ab01b0c"></script>
+    <script defer src="app.js?v=2.2-quality-97cecea30ff3"></script>
     <script defer src="mobile-layout.js?v=2.2-99a89ab01b0c"></script>
   </head>
   <body>
     <header>
       <a class="brand" href="./"
-        ><span class="brand-icon">◎</span
-        ><span
+        ><img class="brand-icon" src="assets/brand-saturn.svg?v=bce82511e0ca" width="42" height="42" alt="" aria-hidden="true" /><span
           >Facu<span class="accent">SecX</span
           ><small>PLANETARIO SOLAR · V2</small></span
         ></a
@@ -253,6 +253,7 @@
             ><select id="lunar-quality">
               <option value="auto">Automático</option>
               <option value="eco">Ahorro · 1K</option>
+              <option value="medium">2K</option>
               <option value="standard" hidden>4K</option>
               <option value="high">Alto · 8K</option>
               <option value="full">Máximo · 16K</option></select

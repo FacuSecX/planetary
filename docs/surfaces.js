@@ -797,7 +797,8 @@ window.SurfaceMaps={
       "lite/mercury-512.jpg": "4a4094cdd976534d2bc35aebd440da71b7ba8fa36bd820f05ace2e9f0f675efe",
       "lite/mercury-1024.jpg": "3b01a68b8cee28c5d897a10c8a9cf589f84bf5df92a34cba09920b23163cf912",
       "maps/mercury-normal.webp": "cfad942352b9d4e01437af53b4a8979d91430dd46a515e621e2bb0f441f66e9a",
-      "maps/mercury-4096.webp": "0144502fbafb1f06865c6a697ee7076837bdf25bd5aeba011ab2aa623391b5d9"
+      "maps/mercury-4096.webp": "0144502fbafb1f06865c6a697ee7076837bdf25bd5aeba011ab2aa623391b5d9",
+      "lite/mercury-1080.jpg": "e813965842837cca9f672ea21bbd7823b8736ccf77517043a193a2eedfb33c60"
     },
     "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/mercury-normal.png",
     "processing": "Color1K/2K JPEG86,4K WebP82; normales2K WebP sin pérdidas, píxeles idénticos a las normales originales. Máximo4K en PC,2K opcional en móvil con normales1K. Sin cráteres o alturas sintéticos.",

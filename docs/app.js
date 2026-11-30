@@ -264,9 +264,15 @@
     ) {
       if (planetProfiles[body]) {
         const cap = renderer.capabilities.maxTextureSize || 4096;
-        const wanted = touch || request === "eco" ? 1080 : request === "high" ? 8192 : 4096;
+        const wanted = request === "medium" ? 2048 : touch || request === "eco" ? 1080 : request === "high" ? 8192 : 4096;
         const size = [512,1080,2048,4096,5926,8192].filter(n => n <= Math.min(wanted,cap,nativeLimit(body))).pop() || 512;
         return { size, normalSize: Math.min(size, touch ? 1080 : size >= 8192 ? 4096 : 2048) };
+      }
+      if (touch && body === "mercury") {
+        const wanted = request === "medium" || request === "high" ? 2048 : 1080;
+        const cap = renderer.capabilities.maxTextureSize || 2048;
+        const size = [512,1080,2048].filter(n=>n<=Math.min(wanted,cap)).pop() || 512;
+        return {size,normalSize:Math.min(size,1024)};
       }
       return LunarDetail.choose(request, {
         touch,
@@ -572,9 +578,12 @@
       const moon = b.id === "m301", modern = !!planetProfiles[b.id], maximum = modern ? nativeLimit(b.id) : 8192,
         cap = renderer.capabilities.maxTextureSize || 4096;
       const standard = $("lunar-quality").querySelector('[value="standard"]');
-      standard.hidden = !modern; standard.disabled = !modern || touch || cap < Math.min(4096,maximum);standard.textContent=maximum<4096?"Original · 2K":"4K";
-      $("lunar-quality").querySelector('[value="eco"]').textContent = modern ? "Ligera · 1080 px" : "Ahorro · 1K";
-      $("lunar-quality").querySelector('[value="auto"]').textContent = modern ? `Automático · ${touch ? "1080 px" : maximum<4096?"2K":"4K"}` : "Automático";
+      standard.hidden = !modern || touch; standard.disabled = !modern || touch || cap < Math.min(4096,maximum);standard.textContent=maximum<4096?"Original · 2K":"4K";
+      const medium = $("lunar-quality").querySelector('[value="medium"]');
+      medium.hidden = moon || (!touch && modern && maximum <= 2048);
+      medium.disabled = cap < 2048 || (modern && maximum < 2048);
+      $("lunar-quality").querySelector('[value="eco"]').textContent = modern || (touch && !moon) ? "Ligera · 1080 px" : "Ahorro · 1K";
+      $("lunar-quality").querySelector('[value="auto"]').textContent = modern ? `Automático · ${touch ? "1080 px" : maximum<4096?"2K":"4K"}` : touch && !moon ? "Automático · 1080 px" : "Automático";
       const high = $("lunar-quality").querySelector('[value="high"]');
       const full = $("lunar-quality").querySelector('[value="full"]');
       high.textContent = modern ? maximum<=4096?`Máximo disponible · ${qualityLabel(maximum)}`:b.id === "saturn"?"8K anillos · cuerpo 4K":b.id==="venus"?"8K superficie · atmósfera 4K":b.id==="pluto"?"Original · 5,9K":"Máximo · 8K" : moon
@@ -582,6 +591,7 @@
         : touch
           ? "Detalle · 2K"
           : "Detalle · 4K";
+      high.hidden = touch && !moon;
       high.disabled = modern || moon ? touch || cap < Math.min(8192,maximum) || maximum <= 4096 : cap < (touch ? 2048 : 4096);
       full.hidden = !moon;
       full.disabled = !moon || touch || cap < 16384;
