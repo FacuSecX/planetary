@@ -2052,3 +2052,15 @@ body.scene-maximized {
 #extended-facts > div {
   grid-column: 1/-1;
 }
+
+/* Fondo decorativo de escritorio, independiente del cielo del simulador. */
+@media (min-width:901px) and (hover:hover) and (pointer:fine) {
+  body {
+    background-image:linear-gradient(90deg,#080a1040,#080a1018),url("assets/decoration/galactic-dust-desktop.webp");
+    background-color:var(--bg);
+    background-position:center top;
+    background-size:cover;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+  }
+}
