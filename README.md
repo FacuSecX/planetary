@@ -9,7 +9,7 @@
 <br>
 
 <p align="center">
-<img alt="planetyary" src="http://imgfz.com/i/jpMZv3G.png" title="planetyary"> 
+<img alt="planetyary" src="http://imgfz.com/i/tsIfa0Y.png" title="planetyary"> 
 </p>
 <br>
 
