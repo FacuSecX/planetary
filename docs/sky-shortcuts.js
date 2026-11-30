@@ -5,6 +5,11 @@
   class SkyShortcuts{
     constructor({sky,beforeOpen=()=>{}}){
       this.sky=sky;this.beforeOpen=beforeOpen;this.host=$("focus-sky-shortcuts");this.popup=$("focus-milky-popup");
+      this.layers=[{id:"atmospheres",label:"atmósferas"},{id:"photos",label:"fotografías reales"}].map(layer=>({...layer,control:$(layer.id),button:$("focus-"+layer.id)}));
+      for(const {control,button} of this.layers){
+        button.addEventListener("click",()=>{if(control.disabled)return;this.close();control.checked=!control.checked;control.dispatchEvent(new Event("change",{bubbles:true}));});
+        control.addEventListener("change",()=>this.sync());
+      }
       for(const mode of ["galaxies","constellations"])$("focus-"+mode).addEventListener("click",()=>{this.close();const control=$("enable-"+mode);control.checked=!(sky.active&&sky.mode===mode);control.dispatchEvent(new Event("change"));this.sync();});
       $("focus-milky-toggle").addEventListener("click",()=>{const open=this.popup.hidden;this.popup.hidden=!open;$("focus-milky-toggle").setAttribute("aria-expanded",String(open));if(open)this.beforeOpen();this.sync();});
       for(const style of ["natural","blue"])$("focus-milky-"+style).addEventListener("click",()=>{
@@ -26,6 +31,11 @@
       if(!this.sky.active||this.sky.integrated)$("milky-way").dispatchEvent(new Event("change"));this.sync();
     }
     sync(){
+      for(const {control,button,label} of this.layers){
+        const action=(control.checked?"Ocultar ":"Mostrar ")+label;
+        button.setAttribute("aria-pressed",String(control.checked));button.disabled=control.disabled;
+        button.title=action+(control.disabled?" · no disponible en este modo":"");button.setAttribute("aria-label",action);
+      }
       for(const mode of ["galaxies","constellations"])$("focus-"+mode).setAttribute("aria-pressed",String(this.sky.active&&this.sky.mode===mode));
       const enabled=this.sky.active&&!this.sky.integrated?this.sky.backdrop?.input.checked:$("milky-way").checked;
       $("focus-milky-toggle").classList.toggle("sky-enabled",!!enabled);

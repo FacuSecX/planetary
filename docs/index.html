@@ -37,7 +37,7 @@
     <script defer src="sky-view.js?v=2.1-sky-2b1a66473e01"></script>
     <script defer src="sky-field.js?v=2.1-f14169014b8d"></script>
     <script defer src="milky-way.js?v=2.1-f14169014b8d"></script>
-    <script defer src="sky-shortcuts.js?v=2.1-f14169014b8d"></script>
+    <script defer src="sky-shortcuts.js?v=2.1-layers-1bc65fe89807"></script>
     <script defer src="app.js?v=2.1-f14169014b8d"></script>
   </head>
   <body>
@@ -289,6 +289,7 @@
             </div>
             <button
               id="focus-search-toggle"
+              title="Buscar un cuerpo celeste"
               aria-label="Buscar destino"
               aria-expanded="false"
               aria-controls="focus-search"
@@ -296,12 +297,14 @@
             >
               ⌕<span>Buscar</span>
             </button>
-            <button id="focus-flight" aria-pressed="false">Volar</button>
+            <button id="focus-flight" title="Alternar entre vuelo libre y órbita" aria-pressed="false">Volar</button>
             <button id="focus-music-toggle" type="button" aria-label="Controles de música" aria-expanded="false" aria-controls="focus-music" title="Música"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg></button>
-            <div id="focus-sky-shortcuts" role="group" aria-label="Explorar el cielo">
-              <button id="focus-galaxies" type="button" aria-label="Ver galaxias" aria-pressed="false" title="Galaxias"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><ellipse cx="12" cy="12" rx="6" ry="2.5" transform="rotate(-30 12 12)"/><path d="m11 10 2 4"/></svg></button>
-              <button id="focus-constellations" type="button" aria-label="Mostrar constelaciones" aria-pressed="false" title="Constelaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 8 3 7-5-3 14-10 3Z"/><circle cx="4" cy="5" r="1.5"/><circle cx="12" cy="8" r="1.5"/><circle cx="19" cy="3" r="1.5"/><circle cx="16" cy="17" r="1.5"/><circle cx="6" cy="20" r="1.5"/></svg></button>
-              <button id="focus-milky-toggle" type="button" aria-label="Vía Láctea y estilos" aria-expanded="false" aria-controls="focus-milky-popup" title="Vía Láctea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20C4 8 12 14 21 3M3 16c8-2 6-9 18-9M6 21c1-10 8-6 14-17"/><path d="m3 3 1 2-1 2-1-2Zm17 14 1 2-1 2-1-2Z"/></svg></button>
+            <div id="focus-sky-shortcuts" role="group" aria-label="Capas del simulador y cielo">
+              <button id="focus-atmospheres" type="button" aria-label="Ocultar atmósferas" aria-pressed="true" title="Ocultar atmósferas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M4.4 16.4a8.8 8.8 0 0 1 0-8.8M19.6 7.6a8.8 8.8 0 0 1 0 8.8M7.6 4.4a8.8 8.8 0 0 1 8.8 0M16.4 19.6a8.8 8.8 0 0 1-8.8 0"/></svg></button>
+              <button id="focus-photos" type="button" aria-label="Mostrar fotografías reales" aria-pressed="false" title="Mostrar fotografías reales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+              <button id="focus-galaxies" type="button" aria-label="Ver galaxias" aria-pressed="false" title="Ver galaxias"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><ellipse cx="12" cy="12" rx="6" ry="2.5" transform="rotate(-30 12 12)"/><path d="m11 10 2 4"/></svg></button>
+              <button id="focus-constellations" type="button" aria-label="Mostrar constelaciones" aria-pressed="false" title="Mostrar constelaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 8 3 7-5-3 14-10 3Z"/><circle cx="4" cy="5" r="1.5"/><circle cx="12" cy="8" r="1.5"/><circle cx="19" cy="3" r="1.5"/><circle cx="16" cy="17" r="1.5"/><circle cx="6" cy="20" r="1.5"/></svg></button>
+              <button id="focus-milky-toggle" type="button" aria-label="Vía Láctea y estilos" aria-expanded="false" aria-controls="focus-milky-popup" title="Vía Láctea y estilos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20C4 8 12 14 21 3M3 16c8-2 6-9 18-9M6 21c1-10 8-6 14-17"/><path d="m3 3 1 2-1 2-1-2Zm17 14 1 2-1 2-1-2Z"/></svg></button>
               <div id="focus-milky-popup" role="group" aria-label="Estilo de la Vía Láctea" hidden>
                 <span>Vía Láctea</span>
                 <button id="focus-milky-natural" type="button" aria-pressed="false">Natural</button>
@@ -311,18 +314,21 @@
             </div>
             <button
               id="focus-zoom-out"
+              title="Alejar cámara"
               aria-label="Alejar en pantalla completa"
             >
               −
             </button>
             <button
               id="focus-zoom-in"
+              title="Acercar cámara"
               aria-label="Acercar en pantalla completa"
             >
               +
             </button>
             <button
               id="focus-options"
+              title="Mostrar u ocultar ajustes"
               aria-expanded="false"
               aria-controls="focus-settings"
             >
