@@ -7,6 +7,13 @@
 <img src=".github/assets/planetas.gif" alt="La Tierra, Marte y Saturno en movimiento" width="660" />
 <br>
 <br>
+
+<p align="center">
+<img alt="planetyary" src="http://imgfz.com/i/tsIfa0Y.png" title="planetyary"> 
+</p>
+<br>
+
+
 <a href="https://facusecx.github.io/planetary/">
   <img src=".github/assets/abrir-planetario.svg" alt="Abrir el planetario en la web" width="242" height="48" />
 </a>
