@@ -18,6 +18,9 @@
 
 ---
 
+
+**Aviso de rendimiento en dispositivos móviles:** Es posible que algunas texturas, especialmente las de la Luna y ciertos planetas, tarden más de lo habitual en cargar. Estas texturas de alta resolución permiten visualizar las superficies con un elevado nivel de detalle, pero requieren una mayor capacidad de procesamiento gráfico. Si accedés desde un dispositivo móvil, podrías experimentar ralentizaciones o congelamientos momentáneos al acercarte a determinados cuerpos celestes.
+
 Hecho por [**FacuSecX**](https://github.com/FacuSecX) · [Código](https://github.com/FacuSecX/planetary) · [Fuentes y créditos](ATTRIBUTIONS.md)
 
 </div>
