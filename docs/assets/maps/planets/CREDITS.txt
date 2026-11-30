@@ -1,0 +1,9 @@
+Solar System Scope / INOVE. https://www.solarsystemscope.com/textures/
+Based on NASA imagery and elevation data.
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Downloaded 2026-11-30. Resized and converted to JPEG/WebP, alpha preserved. No upscaling.
+saturn: native width 4096 pixels; https://www.solarsystemscope.com/textures/download/8k_saturn.jpg
+neptune: native width 2048 pixels; https://www.solarsystemscope.com/textures/download/2k_neptune.jpg
+venus-atmosphere: native width 4096 pixels; https://www.solarsystemscope.com/textures/download/4k_venus_atmosphere.jpg
+venus-surface: native width 8192 pixels; https://www.solarsystemscope.com/textures/download/8k_venus_surface.jpg
+saturn-ring: native width 8192 pixels; https://www.solarsystemscope.com/textures/download/8k_saturn_ring_alpha.png

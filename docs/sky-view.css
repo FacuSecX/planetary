@@ -1,0 +1,50 @@
+/* Modos de cielo: mismos controles de cámara, espacio central libre. */
+.sky-controls{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px 14px;border-top:1px solid var(--border);font-size:14px}
+.sky-controls label{display:flex;align-items:center;gap:7px;min-height:44px;cursor:pointer}
+.sky-controls input{accent-color:var(--primary);width:17px;height:17px}
+#sky-status{flex-basis:100%;color:var(--muted);font-size:12px}
+#sky-status:empty{display:none}
+#sky-stage{position:absolute;inset:0;z-index:4;overflow:hidden;background:#070910}
+#sky-stage[hidden],.sky-info[hidden],#sky-picker[hidden]{display:none!important}
+#sky-stage .sky-canvas{position:absolute;inset:0;display:block;outline-offset:-4px}
+#sky-labels{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.sky-label{position:absolute;top:0;left:0;pointer-events:none;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:22px;color:#d6dfed;text-shadow:0 1px 5px #000,0 0 4px #000}
+.sky-label-constellation{color:#b3a1dc;font-size:13px;letter-spacing:.05em;text-transform:uppercase;opacity:.8}
+.sky-label-galaxy{color:#dcc5f3}
+#sky-toolbar{position:absolute;left:8px;top:8px;z-index:5;display:flex;gap:6px}
+#sky-toolbar button{min-height:44px;padding:8px 11px;font-size:14px;background:#141928e8;backdrop-filter:blur(6px)}
+#sky-browse[aria-expanded=true]{background:var(--primary)}
+#sky-picker{position:absolute;left:8px;top:61px;z-index:7;width:min(330px,calc(100% - 16px));padding:12px;background:#111522f5;border:1px solid #645073;border-radius:12px;box-shadow:0 8px 28px #0009}
+#sky-picker label{display:grid;gap:7px;font-size:14px}
+#sky-target{width:100%;min-width:0;min-height:44px;background:#191b2a;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:16px}
+.sky-info>summary{font-size:22px;font-weight:650;line-height:1.4;cursor:pointer;padding:8px 0 15px;overflow-wrap:anywhere}
+#sky-info-kind{display:block;font-size:12px;font-weight:400;letter-spacing:.08em;color:var(--muted);margin-top:5px}
+#sky-info-facts{display:grid;gap:14px;margin:0 0 16px}
+#sky-info-facts div{display:grid;gap:4px}
+#sky-info-facts dt{font-size:13px;color:var(--muted)}
+#sky-info-facts dd{font-size:15px;margin:0;overflow-wrap:anywhere}
+#sky-info-note{font-size:13px;line-height:1.65;color:var(--muted)}
+#sky-info-sources{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-bottom:14px}
+.sky-info.floating{position:absolute;right:8px;top:8px;z-index:6;width:min(275px,calc(100% - 16px));max-height:55%;overflow:auto;overscroll-behavior:contain;padding:0 12px;border:1px solid #4a435e;border-radius:10px;background:#111522ed;backdrop-filter:blur(6px)}
+.sky-info.floating:not([open]){width:max-content;max-width:calc(100% - 235px)}
+.sky-info.floating>summary{font-size:14px;line-height:24px;min-height:44px;box-sizing:border-box;padding:10px 0}
+.sky-info.floating #sky-info-kind{display:none}
+.sky-view #viewport>canvas,.sky-view #viewport>#labels,.sky-view #viewport>#pins{visibility:hidden}
+.workspace.sky-view>.info-card>:not(.sky-info){display:none!important}
+.scene-card.sky-view .flare-settings,.scene-card.sky-view .layers,.scene-card.sky-view #lunar-controls,.scene-card.sky-view #region-filters,.scene-card.sky-view #scene-time-slot,.scene-card.sky-view>.photo-archive,.scene-card.sky-view .flight-bar,.scene-card.sky-view #focus-clock,.scene-card.sky-view #focus-flight,.scene-card.sky-view #focus-search,.scene-card.sky-view #focus-search-toggle,.scene-card.sky-view #touch-flight,.scene-card.sky-view #advanced-time{display:none!important}
+.scene-card.sky-view #focus-settings .sky-controls{border:0;padding:4px 8px}
+.scene-card.sky-view #focus-settings .layers,.scene-card.sky-view #focus-settings .flight-bar,.scene-card.sky-view #focus-settings .flare-settings,.scene-card.sky-view #focus-settings #lunar-controls,.scene-card.sky-view #focus-settings #region-filters,.scene-card.sky-view #focus-settings #advanced-time{display:none!important}
+.scene-card.sky-view #focus-settings #comparison-settings-open,.scene-card.sky-view #focus-settings label[for=stellar-glow]{display:none}
+.scene-card.sky-view #focus-zoom-out,.scene-card.sky-view #focus-zoom-in{display:block;min-width:44px;min-height:44px}
+.scene-card.sky-view .scene-bottom small{font-size:12px}
+@media(max-width:900px){
+ .workspace.sky-view>.info-card{display:none}
+ .sky-info.floating{top:61px;max-height:55%}
+ .sky-info.floating:not([open]){top:8px;max-width:64px;padding:0 10px}
+ .sky-info.floating:not([open])>summary>span{display:none}
+ .sky-info.floating:not([open])>summary::after{content:"Info"}
+ #sky-toolbar button{font-size:13px;padding:8px 9px}
+ .scene-card.sky-view:not(.focus-mode)>#viewport{height:clamp(360px,68svh,760px)}
+ .scene-card>.sky-controls{order:4}
+}
+@media(max-height:500px){.sky-info.floating{max-height:calc(100% - 75px)}#sky-picker{padding:8px}}

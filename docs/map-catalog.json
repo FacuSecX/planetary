@@ -747,19 +747,26 @@
     "id": "earth",
     "texture": "earth.jpg",
     "normal": "maps/earth-normal.png",
-    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/earth-normal.png",
-    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
-    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
-    "credit": "Solar System Scope/INOVE CC BY 4.0 (color); NASA/USGS y FarGetaNik/Celestia (normales).",
-    "note": "Mapa cromático Solar System Scope; color y detalles procesados para visualización.",
-    "relief": "Normales de NASA Blue Marble/BMNG procesadas por FarGetaNik; sombreado sin desplazamiento geométrico global.",
+    "source": "https://www.solarsystemscope.com/textures/download/8k_earth_daymap.jpg",
+    "sourcePage": "https://www.solarsystemscope.com/textures/",
+    "revision": "Downloaded 2026-11-30",
+    "credit": "Solar System Scope / INOVE, CC BY 4.0; cartografía basada en NASA Blue Marble y datos de elevación.",
+    "note": "Mapa global de color de 8192×4096 píxeles, adaptado a 4K por defecto en PC y 1080 px en móviles.",
+    "relief": "Normales derivadas del mapa de elevación de Solar System Scope / NASA. Sombreado del relieve, sin desplazamiento geométrico ni exageración del radio.",
     "centerLongitude": 0,
     "derivedFiles": {
-      "earth.jpg": "767ee1dc6eb3802699bfccf6f264880f8acd0b80de3191cd24984fe279b07b7c",
-      "maps/earth-normal.png": "c46e467cf67faefac7049bb39ff22c698c67b381ac202c10fa4caaa518b06828"
+      "maps/earth/earth-day-512.jpg": "01c1a68e84a6c4c863cbd5ea092c59cfae50abca2b16f79f925c9c529e6a636c",
+      "maps/earth/earth-day-1080.jpg": "9a4280c6df53dab11e086738e7fc42fa68932d044b4dac0003df692d8f7d9b17",
+      "maps/earth/earth-day-2048.jpg": "30c3167b69e8d93140091456fd66165951d46ce269461f4ad7d7ef01f2fec4ef",
+      "maps/earth/earth-day-4096.webp": "ff42b27127f126ef1a013b36a934972a7a9761680867e773633a50ffa08131a3",
+      "maps/earth/earth-day-8192.webp": "6ad31c44839e5b1f4cc73a3bbee2d64e326721fe6a92c401a578b7b334dae457",
+      "maps/earth/earth-normal-512.webp": "5e56f18d06cfc04d29222d46cffb9a24c3f90ec4d54c51a91343f0d2595d3e38",
+      "maps/earth/earth-normal-1080.webp": "8591675c94e8a6fde8a80da9e900b2f6cbec2303327338b875347a33ead10600",
+      "maps/earth/earth-normal-2048.webp": "4b30e1995ab856c0d7b680663b50679a2d05ff2adf0f5ee416f58a482437da5e",
+      "maps/earth/earth-normal-4096.webp": "7dbd22e37ff70d6fed2f808c91f7fd941d1df631250546f01f5e2b8d5c1e509b"
     },
-    "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/earth-normal.png",
-    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    "normalSource": "https://www.solarsystemscope.com/textures/download/8k_earth_normal_map.tif",
+    "processing": "Reducción y conversión JPEG/WebP. Normales renormalizadas tras reducirlas. No se añadieron detalles artificiales."
   },
   "mercury": {
     "id": "mercury",
@@ -799,19 +806,27 @@
     "id": "venus",
     "texture": "venus.jpg",
     "normal": "maps/venus-normal.png",
-    "source": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/venus-normal.png",
-    "sourcePage": "https://github.com/CelestiaProject/CelestiaContent",
-    "revision": "1bbbf41ed4639a17fd9a884fd843e425caedd9a3",
-    "credit": "Solar System Scope/INOVE CC BY 4.0 (color); NASA/USGS y FarGetaNik/Celestia (normales).",
-    "note": "Mapa cromático Solar System Scope; color y detalles procesados para visualización.",
+    "source": "https://www.solarsystemscope.com/textures/download/4k_venus_atmosphere.jpg",
+    "sourcePage": "https://www.solarsystemscope.com/textures/",
+    "revision": "Downloaded 2026-11-30",
+    "credit": "Solar System Scope / INOVE, CC BY 4.0 (color); NASA/USGS y FarGetaNik/Celestia (normales).",
+    "note": "Atmósfera original a 4K y superficie a 8K; versiones de 1080 px para móviles. Desactivá Atmósferas para ver la superficie.",
     "relief": "Normales de DEM USGS procesadas por FarGetaNik; sombreado sin desplazamiento geométrico global.",
     "centerLongitude": 0,
     "derivedFiles": {
-      "venus.jpg": "225012ad4911730605c4e189ca2a3bf674fce50cc48aab4102b936b47d6991ac",
-      "maps/venus-normal.png": "5a5d4356b0eeb71154da611c98e4193858b21f1f504b0e2113f0d992821cad27"
+      "maps/planets/venus-atmosphere-512.jpg": "e1b50d8bf818bd7092618d69a41fc639aa73083b549e26d014b96ad16dd5cc55",
+      "maps/planets/venus-atmosphere-1080.jpg": "e69044480fbe7e955063cae0409374238350917f93cd7cc1ba0d82a48ce427cf",
+      "maps/planets/venus-atmosphere-2048.jpg": "7a67d8b8b0994d3dc43ee205bc2b12382944a36a7edd8e67b2dc20e7df086d0a",
+      "maps/planets/venus-atmosphere-4096.webp": "ffd96c4babcc7fac9fd2bb89957cc49eb7aa4120185393b5a94faba5627984e8",
+      "maps/planets/venus-surface-512.jpg": "40ed78c4accd729255f1a70895a173e416a2af060d178f62bcb93266e2d727a7",
+      "maps/planets/venus-surface-1080.jpg": "d0060b826e31c2ecd95fc0ca21988e6f866cdcc143d3fed45e4bf49e2bbefcaf",
+      "maps/planets/venus-surface-2048.jpg": "b3e48ad1be41233ee91224b21099386239f0f35e36111d2470183860cc4ad319",
+      "maps/planets/venus-surface-4096.webp": "80bec0cbcdf3e4fbc4020f4984ec826fb25e43437248d800b83f989b8a39217e",
+      "maps/planets/venus-surface-8192.webp": "38380ecc4ebc19ebe0e24e4a8807702bf0ea10a07c4d32c7f0f6ef83c28987b8"
     },
     "normalSource": "https://raw.githubusercontent.com/CelestiaProject/CelestiaContent/1bbbf41ed4639a17fd9a884fd843e425caedd9a3/textures/medres/venus-normal.png",
-    "processing": "Reescalado para uso web y conversión de formato cuando corresponde; sin generar regiones, cráteres o elevaciones aleatorias."
+    "processing": "Versiones JPEG/WebP reducidas; sin reescalado hacia arriba ni detalle generado.",
+    "surfaceSource": "https://www.solarsystemscope.com/textures/download/8k_venus_surface.jpg"
   },
   "mars": {
     "id": "mars",
@@ -840,5 +855,42 @@
       2048,
       1024
     ]
+  },
+  "saturn": {
+    "id": "saturn",
+    "texture": "saturn.jpg",
+    "source": "https://www.solarsystemscope.com/textures/download/8k_saturn.jpg",
+    "sourcePage": "https://www.solarsystemscope.com/textures/",
+    "credit": "Solar System Scope / INOVE, CC BY 4.0; basado en observaciones NASA.",
+    "revision": "Downloaded 2026-11-30",
+    "derivedFiles": {
+      "maps/planets/saturn-512.jpg": "cbfd8ed0afd51a6087b21050e040f51295ec28d3195d296bc96cd6b283703b0e",
+      "maps/planets/saturn-1080.jpg": "5706388947603f0e478b9afb8441c6124a3c5f55b2066eb23bf71113297367b2",
+      "maps/planets/saturn-2048.jpg": "0a5d8dc61162128a605b47cde5db38c7980bdfc3560fd4598118895faa329358",
+      "maps/planets/saturn-4096.webp": "ea7d8e51d931548c5881679197922ba782ea0179b8626ca38ea34982b0953e5e",
+      "maps/planets/saturn-ring-512.webp": "942a98948a0b3908ed7709a7a586e0b86d048c61f24b9a8f2619a54c5e8d8931",
+      "maps/planets/saturn-ring-1080.webp": "76d99d1ca31282884bb705005de4f940fcd4d11b603f6b5b12b41676b63ff6e2",
+      "maps/planets/saturn-ring-2048.webp": "5333d6ba2e39a374a9c4faacd9a30beabdcf1b1622f5d5e1c53c8cd20abcd243",
+      "maps/planets/saturn-ring-4096.webp": "2ef1e17432b84397c7f55519848f0a38995a143d172870f896e53dbdca2cbf5a",
+      "maps/planets/saturn-ring-8192.webp": "aa24a646ff9c750346f5f6f645530f2b5af1e23d8d26567881bb00e2b3449755"
+    },
+    "processing": "Versiones JPEG/WebP reducidas; sin reescalado hacia arriba ni detalle generado.",
+    "note": "Cuerpo original a 4K y anillos a 8K; versiones de 1080 px para móviles.",
+    "ringSource": "https://www.solarsystemscope.com/textures/download/8k_saturn_ring_alpha.png"
+  },
+  "neptune": {
+    "id": "neptune",
+    "texture": "neptune.jpg",
+    "source": "https://www.solarsystemscope.com/textures/download/2k_neptune.jpg",
+    "sourcePage": "https://www.solarsystemscope.com/textures/",
+    "credit": "Solar System Scope / INOVE, CC BY 4.0; basado en observaciones NASA.",
+    "revision": "Downloaded 2026-11-30",
+    "derivedFiles": {
+      "maps/planets/neptune-512.jpg": "df5aef5028f61ab9ec3753df4ea52afef5f129e6b416e3ce0402a0aa77a5eee1",
+      "maps/planets/neptune-1080.jpg": "effedc3bf625d3da39671df6c170b153ea299be3226091c2b6a615ba385e894e",
+      "maps/planets/neptune-2048.jpg": "373ff1cfe5452e417bd03d407e4111bf619163ba663371f41152b8c2b8c90f1b"
+    },
+    "processing": "Versiones JPEG/WebP reducidas; sin reescalado hacia arriba ni detalle generado.",
+    "note": "El mapa original del proveedor mide 2048×1024: se conserva su resolución real en PC y se reduce a 1080 px en móviles."
   }
 }

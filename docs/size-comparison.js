@@ -4,54 +4,23 @@
   const T = root.THREE, catalog = root.StellarComparisonData;
   const fmt = value => new Intl.NumberFormat("es-AR", { maximumFractionDigits: value < 1 ? 5 : 2 }).format(value);
   const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
-  const vertex = `varying vec3 vPoint; varying vec3 vNormal; varying vec3 vEye;
-    void main(){vPoint=position; vNormal=normalize(normalMatrix*normal);
-      vec4 view=modelViewMatrix*vec4(position,1.0); vEye=normalize(-view.xyz);
-      gl_Position=projectionMatrix*view;}`;
-  const noise = `float hash(vec3 p){p=fract(p*.3183099+vec3(.17,.31,.53));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
-    float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-      return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
-      mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
-    float fbm(vec3 p){return .57*noise(p)+.28*noise(p*2.07)+.15*noise(p*4.11);}`;
-  const photosphere = `uniform vec3 tint; uniform float time; uniform float seed;
-    varying vec3 vPoint; varying vec3 vNormal; varying vec3 vEye;
-    ${noise}
-    void main(){vec3 p=normalize(vPoint);float t=time*.06+seed;
-      vec3 flow=vec3(sin(p.y*8.+t),cos(p.z*7.-t*.8),sin(p.x*9.+t*.6))*.35;
-      float cells=fbm(p*24.+flow+vec3(t*.12,0.,-t*.08));
-      float large=fbm(p*5.+flow*.4+seed);float spots=smoothstep(.73,.91,fbm(p*6.-vec3(t*.025)));
-      float limb=.45+.55*pow(max(0.,dot(normalize(vNormal),normalize(vEye))),.42);
-      float intensity=(.40+cells*.85+large*.20)*(1.-spots*.55);
-      vec3 color=tint*intensity*limb+tint*pow(cells,5.)*.28;
-      gl_FragColor=vec4(color,1.);
-      #include <tonemapping_fragment>
-      #include <colorspace_fragment>
-    }`;
-  const corona = `uniform vec3 tint; uniform float time; uniform float seed;
-    varying vec3 vPoint; varying vec3 vNormal; varying vec3 vEye;
-    ${noise}
-    void main(){float edge=pow(1.-abs(dot(normalize(vNormal),normalize(vEye))),3.5);
-      float stream=fbm(normalize(vPoint)*11.+vec3(time*.025+seed));
-      float cosine=abs(dot(normalize(vNormal),normalize(vEye)));
-      float rim=smoothstep(.0,.14,cosine)*(1.-smoothstep(.32,.62,cosine));
-      float filaments=pow(smoothstep(.43,.78,stream),2.);
-      float alpha=rim*(.018+filaments*.22);
-      gl_FragColor=vec4(tint*1.12,alpha);
-      #include <tonemapping_fragment>
-      #include <colorspace_fragment>
-    }`;
-
   class SizeComparison {
     constructor({ bodies, dialog, getFlightInput = () => ({input:[0,0,0],speed:1}), onOpen = () => {}, onClose = () => {} }) {
       this.dialog = dialog; this.onOpen = onOpen; this.onClose = onClose; this.getFlightInput = getFlightInput;
       this.info = dialog.querySelector(".comparison-info"); this.card = document.getElementById("scene-card");
-      this.free = true; this.motion = new root.Navigation.SmoothFlight();
+      this.free = true; this.motion = new root.Navigation.SmoothFlight(13);
       this.host = dialog.querySelector(".comparison-stage"); this.labelHost = dialog.querySelector(".comparison-labels");
       const viewport = document.getElementById("viewport");
       this.card.insertBefore(dialog, viewport); viewport.append(this.host); this.host.hidden = true;
       this.infoHome = document.querySelector(".info-card"); this.infoHome.append(this.info); this.info.hidden = true;
+      this.viewport = viewport; this.optionsToggle = document.getElementById("comparison-options-toggle"); this.optionsOpen = false;
+      this.optionsToggle.addEventListener("click", () => this.showOptions(!this.optionsOpen));
+      this.info.addEventListener("toggle", () => { if (this.info.open) this.showOptions(false); });
+      document.getElementById("focus-options").addEventListener("click", () => this.showOptions(false));
       this.coarse = matchMedia("(pointer:coarse)").matches;
       this.reduced = matchMedia("(prefers-reduced-motion:reduce)");
+      this.glowGain=1;
+      document.getElementById("stellar-glow").addEventListener("input",event=>{this.glowGain=Number(event.target.value)/100;document.getElementById("stellar-glow-value").value=event.target.value+" %";});
       this.bodies = bodies.filter(b => Number.isFinite(b.radius) && b.radius > 0).map(b => ({ ...b, star: b.id === "sun" }));
       this.omitted = bodies.length - this.bodies.length;
       const planets = this.bodies.filter(b => !b.parent);
@@ -60,7 +29,8 @@
         planets: planets.filter(b => b.id !== "sun"),
         moons: this.bodies.filter(b => b.id !== "sun" && (!b.parent || b.major || b.id === "m301")),
         catalog: this.bodies,
-        stellar: catalog.stars.filter(b => ["sun", "star-sirius", "star-arcturus"].includes(b.id)),
+        stellar: catalog.stars.filter(b => ["sun", "star-sirius", "star-zeta-puppis", "star-arcturus"].includes(b.id)),
+        hot: catalog.stars.filter(b => ["sun", "star-sirius", "star-zeta-puppis"].includes(b.id)),
         giants: catalog.stars.filter(b => ["sun", "star-arcturus", "star-antares", "star-betelgeuse"].includes(b.id)),
         stars: catalog.stars,
       };
@@ -68,24 +38,25 @@
       this.pointers = new Map(); this.pan = false; this.textures = new Map(); this.pendingTextures = []; this.loading = 0;
       this.modeInput = dialog.querySelector("#comparison-mode"); this.bodyInput = dialog.querySelector("#comparison-body");
       this.modeInput.addEventListener("change", () => this.changeMode(this.modeInput.value));
-      this.bodyInput.addEventListener("change", () => { this.select(this.bodyInput.value, true); this.info.open = true; });
+      this.bodyInput.addEventListener("change", () => { this.select(this.bodyInput.value, true); this.showOptions(false); this.info.open = !this.compact; });
       dialog.querySelector("#comparison-close").addEventListener("click", () => this.close());
-      dialog.querySelector("#comparison-fit").addEventListener("click", () => this.fit());
-      dialog.querySelector("#comparison-focus").addEventListener("click", () => this.focus());
+      dialog.querySelector("#comparison-fit").addEventListener("click", () => { this.fit(); this.showOptions(false); });
+      dialog.querySelector("#comparison-focus").addEventListener("click", () => { this.focus(); this.showOptions(false); });
       dialog.querySelector("#comparison-zoom-in").addEventListener("click", () => this.zoom(.8));
       dialog.querySelector("#comparison-zoom-out").addEventListener("click", () => this.zoom(1.25));
       dialog.querySelector("#comparison-pan").addEventListener("click", event => {
         this.pan = !this.pan; event.currentTarget.setAttribute("aria-pressed", String(this.pan));
         event.currentTarget.textContent = this.pan ? "Desplazar: activo" : "Desplazar";
-        this.updateHint();
+        this.updateHint(); this.showOptions(false);
       });
       this.resizeObserver = new ResizeObserver(() => this.resize()); this.resizeObserver.observe(this.host);
+      root.addEventListener("resize", () => this.resize());
       root.addEventListener("blur", () => { this.pointers.clear(); this.motion.reset(); });
       document.addEventListener("visibilitychange", () => { if(document.hidden){this.pointers.clear();this.motion.reset();} });
     }
     open() {
       if (this.active) return;
-      this.active = true; this.free = true; this.generation++; this.opener = document.activeElement;
+      this.active = true; this.free = true; this.optionsOpen = false; this.generation++; this.opener = document.activeElement;
       this.dialog.hidden = false; this.host.hidden = false; this.info.hidden = false; this.info.open = innerWidth > 900 && !this.card.classList.contains("focus-mode");
       this.card.classList.add("comparing"); document.querySelector(".workspace").classList.add("comparing");
       this.savedLabels = [document.getElementById("view-label").textContent,document.getElementById("scale-label").textContent];
@@ -94,15 +65,16 @@
       document.getElementById("compare-sizes").classList.add("active"); this.onOpen();
       this.originalModeButtons = ["overview","moon-system"].map(id => [id,document.getElementById(id).classList.contains("active")]);
       for(const [id] of this.originalModeButtons)document.getElementById(id).classList.remove("active");
-      try { this.initializeRenderer(); this.changeMode(this.mode); this.canvas.focus({ preventScroll: true }); if(!this.card.classList.contains("focus-mode"))this.dialog.scrollIntoView({block:"start",behavior:this.reduced.matches?"instant":"smooth"}); }
+      this.syncCompactControls();
+      try { this.initializeRenderer(); this.changeMode(this.mode); this.canvas.focus({ preventScroll: true }); if(!this.card.classList.contains("focus-mode"))(this.compact?this.card:this.dialog).scrollIntoView({block:"start",behavior:this.reduced.matches?"instant":"smooth"}); }
       catch (_) { document.querySelector("#comparison-status").textContent = "No se pudo abrir la comparativa. Volvé al sistema solar e intentá otra vez."; }
     }
     initializeRenderer() {
       const forceCanvas = new URLSearchParams(location.search).get("comparison-renderer") === "canvas";
       try {
         if (forceCanvas) throw Error("compatible");
-        this.renderer = new T.WebGLRenderer({ antialias: !this.coarse, alpha: false, powerPreference: "low-power" });
-        this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, this.coarse ? 1.25 : 1.6));
+        this.renderer = new T.WebGLRenderer({ antialias: !this.coarse, alpha: false, powerPreference: this.coarse ? "low-power" : "high-performance" });
+        this.pixelRatio = 1;
         this.renderer.outputColorSpace = T.SRGBColorSpace; this.renderer.toneMapping = T.ACESFilmicToneMapping;
         this.renderer.toneMappingExposure = .92; this.renderer.setClearColor(0x070910); this.canvas = this.renderer.domElement;
       } catch (_) {
@@ -119,11 +91,8 @@
       this.skyGeometry = new T.BufferGeometry(); this.skyGeometry.setAttribute("position",new T.Float32BufferAttribute(points,3));
       this.skyMaterial = new T.PointsMaterial({color:0x95a3bd,size:1.1,sizeAttenuation:false,transparent:true,opacity:.6,depthWrite:false});
       this.sky = new T.Points(this.skyGeometry,this.skyMaterial); this.scene.add(this.sky);
-      const glow=document.createElement("canvas");glow.width=glow.height=128;
-      const ctx=glow.getContext("2d"),g=ctx.createRadialGradient(64,64,20,64,64,64);
-      g.addColorStop(0,"rgba(255,255,255,.35)");g.addColorStop(.25,"rgba(255,255,255,.17)");g.addColorStop(.6,"rgba(255,255,255,.035)");g.addColorStop(1,"rgba(255,255,255,0)");
-      ctx.fillStyle=g;ctx.fillRect(0,0,128,128);this.glowTexture=new T.CanvasTexture(glow);
-      this.geometry = new T.SphereGeometry(1, this.coarse ? 40 : 64, this.coarse ? 24 : 40);
+      this.stellar = this.renderer ? new root.PlanetaryStellarRenderer(this.coarse) : null;
+      this.geometry = new T.SphereGeometry(1, this.coarse ? 48 : 128, this.coarse ? 32 : 80);
       this.target = new T.Vector3(); this.yaw = 0; this.pitch = 0; this.viewHalf = 2; this.free = true;
       this.nodes = []; this.installGestures(); this.resize(); this.lastFrame = -Infinity;
     }
@@ -133,6 +102,7 @@
         this.scene.remove(node.mesh); node.mesh.material.dispose();
         if (node.corona) { this.scene.remove(node.corona); node.corona.material.dispose(); }
         if (node.halo) { this.scene.remove(node.halo); node.halo.material.dispose(); }
+        if (node.effect) { this.scene.remove(node.effect.group); node.effect.dispose(); }
       }
       this.nodes = []; this.labelHost.replaceChildren(); this.pendingTextures = [];
       for (const item of this.textures.values()) item.texture?.dispose();
@@ -145,22 +115,15 @@
       this.bodyInput.replaceChildren(...this.layout.entries.map(({ body }) => {
         const option = document.createElement("option"); option.value = body.id; option.textContent = body.name; return option;
       }));
-      const stellar = ["stellar", "giants", "stars"].includes(mode);
+      const stellar = ["stellar", "hot", "giants", "stars"].includes(mode);
       this.nodes = this.layout.entries.map((entry, index) => {
         const body = entry.body, tint = new T.Color(body.star ? this.stellarColor(body) : (body.color || "#a6a4a0"));
-        let material;
-        if (body.star && this.renderer) material = new T.ShaderMaterial({ vertexShader: vertex, fragmentShader: photosphere, uniforms: { tint: { value: tint }, time: { value: 0 }, seed: { value: index * 3.17 } } });
-        else material = body.star ? new T.MeshBasicMaterial({ color: tint }) : new T.MeshStandardMaterial({ color: tint, roughness: .94, metalness: 0 });
+        const effect = body.star && this.stellar ? this.stellar.create(body) : null;
+        const material = effect?.material || (body.star ? new T.MeshBasicMaterial({ color: tint, toneMapped:false }) : new T.MeshStandardMaterial({ color: tint, roughness: .94, metalness: 0 }));
         const mesh = new T.Mesh(this.geometry, material); mesh.scale.setScalar(entry.radius); mesh.position.set(entry.x, 0, 0); mesh.userData.comparisonId = body.id; this.scene.add(mesh);
-        let shell = null;
-        if (body.star && this.renderer) {
-          shell = new T.Mesh(this.geometry, new T.ShaderMaterial({ vertexShader: vertex, fragmentShader: corona, uniforms: { tint: { value: tint }, time: { value: 0 }, seed: { value: index * 3.17 } }, transparent: true, blending: T.AdditiveBlending, depthWrite: false, side: T.BackSide }));
-          shell.position.copy(mesh.position); shell.scale.setScalar(entry.radius * 1.11); this.scene.add(shell);
-        }
-        let halo = null;
-        if (body.star && this.renderer) { halo = new T.Sprite(new T.SpriteMaterial({map:this.glowTexture,color:tint,transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:.65})); halo.position.copy(mesh.position);halo.scale.set(entry.radius*3.8,entry.radius*3.8,1);this.scene.add(halo); }
+        if (effect) { effect.group.position.copy(mesh.position); effect.group.scale.setScalar(entry.radius); this.scene.add(effect.group); }
         const label = document.createElement("span"); label.className = "comparison-label"; label.textContent = body.name; this.labelHost.append(label);
-        return { ...entry, mesh, corona: shell, halo, label, stellar, color: tint, screen: null, textureRequested: false };
+        return { ...entry, mesh, effect, label, stellar, color: tint, screen: null, textureRequested: false };
       });
       const available = this.nodes.some(n => n.body.id === this.selected) ? this.selected : this.nodes[0]?.body.id;
       this.select(available, false); this.fit();
@@ -199,13 +162,7 @@
       this.framing = "selected";
       this.target.set(node.x, 0, 0); this.viewHalf = node.radius * 1.65 / Math.min(1, this.aspect); this.yaw = this.pitch = 0; this.placeEye(); this.motion.reset(); this.updateCamera();
     }
-    stellarColor(body) {
-      // Aproximación visual de cuerpos negros: rojizo, blanco cálido y blanco azulado.
-      const stops=[[2500,"#ff8f52"],[3050,"#ffad78"],[3700,"#ffbc8f"],[4300,"#ffd3a8"],[5772,"#fff5e7"],[8000,"#e8efff"],[10000,"#cfddff"]];
-      const temperature=body.temperatureK || 5772;
-      for(let i=1;i<stops.length;i++)if(temperature<=stops[i][0])return new T.Color(stops[i-1][1]).lerp(new T.Color(stops[i][1]),clamp((temperature-stops[i-1][0])/(stops[i][0]-stops[i-1][0]),0,1));
-      return new T.Color(stops[stops.length-1][1]);
-    }
+    stellarColor(body) { return root.PlanetaryStellarRenderer.color(body); }
     placeEye() { const d=this.viewHalf/Math.tan(this.camera.fov*Math.PI/360); this.eye.copy(this.target).add(new T.Vector3(0,0,d)); }
     zoom(factor) {
       if (!this.camera) return;
@@ -218,16 +175,43 @@
     pulse(axis, sign) { if(this.free)this.motion.pulse(axis,sign*this.flightSpeed()*1.8); }
     flightSpeed() {
       const nearest=Math.min(...this.nodes.map(n=>Math.max(n.radius*.1,this.eye.distanceTo(n.mesh.position)-n.radius)));
-      return clamp(nearest*.65,1e-8,Math.max(2,this.layout.span))*(this.getFlightInput().speed||1);
+      return clamp(nearest*1.05,1e-8,Math.max(3,this.layout.span*1.5))*(this.getFlightInput().speed||1);
+    }
+    showOptions(open) {
+      this.optionsOpen = !!open && this.active && this.compact;
+      this.optionsToggle.setAttribute("aria-expanded", String(this.optionsOpen));
+      this.optionsToggle.textContent = this.optionsOpen ? "Cerrar controles" : "Comparar";
+      this.dialog.hidden = !this.active || (this.compact && !this.optionsOpen);
+      if (this.optionsOpen) {
+        this.info.open = false;
+        document.getElementById("focus-settings").hidden = true;
+        document.getElementById("focus-options").setAttribute("aria-expanded", "false");
+      }
+    }
+    syncCompactControls() {
+      const compact = innerWidth <= 900;
+      if (this.compact !== compact) {
+        this.compact = compact; this.optionsOpen = false;
+        if (compact) { this.viewport.append(this.dialog); this.info.open = false; }
+        else this.card.insertBefore(this.dialog, this.viewport);
+      }
+      this.card.classList.toggle("comparison-compact", this.active && compact);
+      this.optionsToggle.hidden = !this.active || !compact;
+      this.showOptions(this.optionsOpen);
     }
     resize() {
       if (!this.active || !this.canvas) return;
+      this.syncCompactControls();
       const floating=innerWidth<=900 || this.card.classList.contains("focus-mode");
       const parent=floating?this.host:this.infoHome;
       if(this.info.parentElement!==parent){parent.append(this.info);if(floating)this.info.open=false;}
       this.info.classList.toggle("floating",floating);
       const rect=this.host.getBoundingClientRect();this.width=Math.max(1,rect.width);this.height=Math.max(1,rect.height);this.aspect=this.width/this.height;
-      if(this.renderer)this.renderer.setSize(this.width,this.height,false);
+      if(this.renderer) {
+        // Presupuesto de píxeles: mantiene la interacción ligera también en pantallas 4K.
+        this.pixelRatio=Math.min(devicePixelRatio||1,this.coarse?1.25:1.5,Math.sqrt((this.coarse?900000:2200000)/(this.width*this.height)));
+        this.renderer.setPixelRatio(this.pixelRatio);this.renderer.setSize(this.width,this.height,false);
+      }
       else{this.canvas.width=Math.round(this.width);this.canvas.height=Math.round(this.height);}
       if(this.layout && this.framing==="all")this.fit();
       else if(this.layout && this.framing==="selected")this.focus();
@@ -253,6 +237,7 @@
     installGestures() {
       const canvas = this.canvas; canvas.style.touchAction = "none";
       canvas.addEventListener("pointerdown", event => {
+        this.showOptions(false);
         canvas.focus({ preventScroll: true }); this.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
         if (this.pointers.size === 1) { this.travel = 0; this.multi = false; }
         else this.multi = true;
@@ -281,7 +266,7 @@
       canvas.addEventListener("keydown", event => {
         if (event.key === "+" || event.key === "=") { event.preventDefault(); this.zoom(.8); }
         else if (event.key === "-") { event.preventDefault(); this.zoom(1.25); }
-        else if (event.key === "Escape") { event.preventDefault(); this.close(); }
+        else if (event.key === "Escape") { event.preventDefault(); if(this.optionsOpen)this.showOptions(false);else this.close(); }
         else if (event.key === "Home") { event.preventDefault(); this.fit(); }
         else if (["ArrowLeft", "ArrowRight"].includes(event.key)) { event.preventDefault(); const index = this.nodes.findIndex(n => n.body.id === this.selected), delta = event.key === "ArrowLeft" ? -1 : 1; this.select(this.nodes[(index + delta + this.nodes.length) % this.nodes.length].body.id, true); }
       });
@@ -324,9 +309,12 @@
       }
     }
     frame(now) {
-      if (!this.active || !this.camera || document.hidden || now - this.lastFrame < (this.coarse ? 33 : 22)) return;
+      if (!this.active || !this.camera || document.hidden) return;
+      const controls=this.getFlightInput(),moving=this.pointers.size>0 || Math.hypot(...controls.input)>.001 || Math.hypot(...this.motion.velocity)>.00001;
+      // PC dibuja cada cuadro del navegador; el ahorro móvil solo se aplica sin movimiento.
+      if(this.coarse && !moving && now-this.lastFrame<30)return;
       const dt=Number.isFinite(this.lastFrame)?Math.min(.1,(now-this.lastFrame)/1000):0;this.lastFrame=now;
-      if(this.free){const {input}=this.getFlightInput(),delta=this.motion.update(dt,input,this.flightSpeed());if(Math.hypot(...delta)>1e-15)this.framing=null;this.eye.add(new T.Vector3(...delta).applyQuaternion(this.camera.quaternion));this.updateCamera();}
+      if(this.free){const {input}=controls,delta=this.motion.update(dt,input,this.flightSpeed());if(Math.hypot(...delta)>1e-15)this.framing=null;this.eye.add(new T.Vector3(...delta).applyQuaternion(this.camera.quaternion));this.updateCamera();}
       this.sky?.position.copy(this.camera.position);
       const time = this.reduced.matches ? 0 : now / 1000;
       const visible = [];
@@ -335,12 +323,12 @@
         const p=node.mesh.position.clone().project(this.camera),x=(p.x+1)*this.width/2,y=(1-p.y)*this.height/2;
         const radiusPx=node.radius/Math.max(1e-12,depth)*this.height/(2*Math.tan(this.camera.fov*Math.PI/360));
         const shown = depth > 0 && p.z >= -1 && p.z <= 1 && x + radiusPx > 0 && x - radiusPx < this.width && y + radiusPx > 0 && y - radiusPx < this.height && radiusPx >= .35;
-        node.mesh.visible = shown; if (node.corona) node.corona.visible = shown; if(node.halo)node.halo.visible=shown;
+        node.mesh.visible = shown; if(node.effect){node.effect.group.visible=shown;node.effect.update(time,radiusPx,this.glowGain);}
         node.screen = { x, y, radiusPx }; node.label.hidden = true;
         if (shown) {
           visible.push(node);
           if (node.mesh.material.uniforms) node.mesh.material.uniforms.time.value = time;
-          if (node.corona) node.corona.material.uniforms.time.value = time;
+
         }
       }
       // Priorizar lo que se ve y limitar solicitudes antes de llenar la caché.
@@ -381,15 +369,17 @@
     close() {
       if (!this.active) return;
       this.active = false; this.pointers.clear(); this.clearScene();
-      this.geometry?.dispose(); this.skyGeometry?.dispose(); this.skyMaterial?.dispose(); this.glowTexture?.dispose(); this.motion.reset(); this.renderer?.dispose(); this.renderer?.forceContextLoss();
+      this.geometry?.dispose(); this.skyGeometry?.dispose(); this.skyMaterial?.dispose(); this.stellar?.dispose(); this.stellar=null; this.motion.reset(); this.renderer?.dispose(); this.renderer?.forceContextLoss();
       this.canvas?.remove(); this.canvas = null; this.camera = null; this.scene = null; this.context = null; this.renderer = null;
       this.dialog.hidden=true;this.host.hidden=true;this.info.hidden=true;this.card.classList.remove("comparing");document.querySelector(".workspace").classList.remove("comparing");
+      this.optionsToggle.hidden=true;this.optionsOpen=false;this.optionsToggle.setAttribute("aria-expanded","false");this.card.classList.remove("comparison-compact");
+      this.card.insertBefore(this.dialog,this.viewport);this.compact=undefined;
       document.getElementById("view-label").textContent=this.savedLabels[0];document.getElementById("scale-label").textContent=this.savedLabels[1];document.getElementById("compare-sizes").classList.remove("active");
       for(const [id,active] of this.originalModeButtons || [])document.getElementById(id).classList.toggle("active",active);
       this.onClose(); if (this.opener?.isConnected) this.opener.focus({ preventScroll: true });
     }
     getState() {
-      return { active: this.active, mode: this.mode, selected: this.selected, renderer: this.renderer ? "webgl" : "canvas", projection:"perspective", freeCamera:this.free, cameraPosition:this.camera?.position.toArray(), viewHalf: this.viewHalf, target: this.target?.toArray(), textureCount: this.textures.size, loadingTextures: this.loading, omitted: this.omitted, entries: (this.nodes || []).map(n => ({ id: n.body.id, radiusKm: n.body.radius, modelRadius: n.radius, color:n.mesh.material.uniforms?.tint.value.getHexString() || n.color.getHexString(), temperatureK:n.body.temperatureK || (n.body.id==="sun"?5772:null), x: n.x, screen: n.screen, visible: n.mesh.visible })), proportional: true };
+      return { active: this.active, mode: this.mode, selected: this.selected, renderer: this.renderer ? "webgl" : "canvas", projection:"perspective", freeCamera:this.free, cameraPosition:this.camera?.position.toArray(), viewHalf: this.viewHalf, target: this.target?.toArray(), pixelRatio:this.pixelRatio, renderBudgetPixels:this.coarse?900000:2200000, textureCount: this.textures.size, loadingTextures: this.loading, omitted: this.omitted, entries: (this.nodes || []).map(n => ({ id: n.body.id, radiusKm: n.body.radius, modelRadius: n.radius, color:n.mesh.material.uniforms?.tint.value.getHexString() || n.color.getHexString(), plasma:n.effect?{seed:n.effect.seed,profile:n.effect.profile,cellScale:n.effect.cellScale}:null, temperatureK:n.body.temperatureK || (n.body.id==="sun"?5772:null), x: n.x, screen: n.screen, visible: n.mesh.visible })), proportional: true };
     }
   }
   root.PlanetarySizeComparison = SizeComparison;

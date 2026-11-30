@@ -1,17 +1,18 @@
 /* Música opcional y comparación en el espacio principal. */
+.milky-way-settings{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:12px 18px;border-top:1px solid var(--border);font-size:14px}
+.milky-way-settings select{min-height:44px;min-width:0;max-width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:9px;background:#191b2a;color:var(--text);font:inherit}
+.milky-way-settings small{color:var(--muted);font-size:12px}
+.milky-way-settings small:last-child{flex-basis:100%}
+.milky-way-settings a{color:inherit}
+#milky-way-settings[hidden],.scene-card.comparing #milky-way-settings,.scene-card.sky-view #milky-way-settings,.scene-card.comparing #focus-settings #milky-way-settings,.scene-card.sky-view #focus-settings #milky-way-settings{display:none!important}
+.scene-card.focus-mode #focus-settings .milky-way-settings{padding:8px}
+@media(max-width:600px){.milky-way-settings{padding:10px 12px}.milky-way-settings label{flex-basis:100%}.milky-way-settings select{flex:1}}
 .experience-settings{margin:14px 18px;padding:12px 15px;border:1px solid var(--border);border-radius:12px;background:#10131e}
 .experience-settings>summary{cursor:pointer;font-weight:600;min-height:28px}
 .experience-options{display:grid;gap:14px;padding-top:14px;max-width:560px}
 .experience-options>label{display:grid;gap:6px;font-size:14px}
-#music-volume-row[hidden],#youtube-music[hidden],#photo-video[hidden]{display:none}
 .experience-options select,.comparison-selectors select{width:100%;min-width:0;max-width:100%;min-height:44px;border:1px solid var(--border);border-radius:9px;background:#191b2a;color:var(--text);padding:8px;font:inherit}
-.experience-options>.music-switch{display:flex;align-items:center;gap:10px;min-height:44px}
-.music-switch input{width:20px;height:20px;accent-color:var(--primary)}
 #music-volume{width:100%;min-height:34px;accent-color:var(--primary)}
-#music-status,#youtube-music p{font-size:14px;color:var(--muted);margin:0}
-#youtube-player-slot iframe{display:block;width:100%;height:230px;min-height:200px;min-width:200px;border:0;border-radius:10px;background:#080a10}
-#youtube-music{display:grid;gap:12px}
-#youtube-music a{font-size:14px}
 .scene-card.focus-mode>#focus-settings .experience-settings{margin:0;background:transparent;max-width:100%}
 #size-comparison{padding:12px 18px;border-block:1px solid var(--border);background:#10131d;color:var(--text)}
 #size-comparison[hidden],.comparison-stage[hidden],.comparison-info[hidden]{display:none!important}
@@ -96,4 +97,71 @@
  .scene-card.focus-mode .comparison-toolbar{display:inline-flex;margin:0 0 0 8px;vertical-align:middle}
  .scene-card.focus-mode .comparison-toolbar button{min-height:38px}
  .scene-card.focus-mode .comparison-zoom,.scene-card.focus-mode #comparison-status{display:none}
+}
+
+/* Reproductor local, sin servicios externos ni menú de canciones. */
+.music-player{display:grid;gap:12px;padding:15px;border:1px solid var(--border);border-radius:12px;background:#151824;min-width:0}
+.music-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.music-heading>div{display:grid;gap:5px;min-width:0}
+.music-label{font-size:12px;color:var(--muted);letter-spacing:.08em}
+#music-title{font-size:18px;overflow-wrap:anywhere}
+#music-position{font-size:13px;color:var(--muted);white-space:nowrap}
+.music-controls{display:flex;gap:8px}
+.music-controls button{flex:1;min-height:44px;padding:8px;min-width:0;font-size:14px}
+#music-toggle{background:var(--primary);min-width:110px}
+.music-timeline{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:8px;align-items:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.music-volume-row{display:flex!important;align-items:center;gap:9px;font-size:14px}
+.music-volume-row input{flex:1;min-width:0}
+.music-volume-row output{font-size:12px;color:var(--muted);width:36px;text-align:right}
+#music-progress,#stellar-glow{width:100%;min-width:0;min-height:32px;accent-color:var(--primary)}
+#music-status,.music-credit{margin:0;font-size:12px;color:var(--muted);line-height:1.5}
+.music-credit a{color:inherit;text-decoration:underline}
+#music-audio{display:none}
+#focus-music-toggle{width:44px;min-width:44px!important;height:44px;padding:10px!important;flex:none}
+#focus-music-toggle svg,.quick-music-controls svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#focus-music-toggle.music-playing{color:var(--accent);border-color:#8956df88}
+#focus-music{position:absolute;right:8px;bottom:calc(100% + 8px);width:min(240px,calc(100% - 16px));padding:10px;box-sizing:border-box;background:#111522f5;border:1px solid #645073;border-radius:12px;box-shadow:0 8px 24px #0009;z-index:22}
+#focus-music[hidden],#focus-music svg [hidden]{display:none!important}
+#focus-music-title{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:8px;color:var(--muted)}
+.quick-music-controls{display:flex;gap:6px;justify-content:space-between}
+#focus-dock .quick-music-controls button{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:10px}
+#focus-music-play[aria-pressed=true],#focus-music-mute[aria-pressed=true]{background:var(--primary)}
+@media(max-width:360px){
+ .scene-card.focus-mode #focus-dock{gap:2px;padding-inline:4px}
+ .scene-card.focus-mode #focus-clock #speed{width:65px}
+ .scene-card.focus-mode #focus-clock .primary{min-width:44px;padding-inline:4px}
+ .scene-card.focus-mode #focus-flight,.scene-card.focus-mode #focus-options{min-width:44px;padding-inline:5px}
+}
+#photo-video[hidden]{display:none}
+@media(max-width:400px){.music-player{padding:10px}.music-controls{gap:5px}.music-controls button{font-size:12px}#music-toggle{min-width:94px}}
+
+/* En teléfonos los controles se despliegan sobre el visor solo cuando se necesitan. */
+#comparison-options-toggle{position:absolute;top:8px;left:8px;z-index:7;min-height:44px;padding:8px 12px;font-size:14px;background:#151927ed;box-shadow:0 3px 12px #0005}
+#comparison-options-toggle[aria-expanded=true]{background:var(--primary)}
+.scene-card.comparison-compact #size-comparison{position:absolute;top:60px;left:8px;z-index:12;width:min(420px,calc(100% - 16px));max-height:calc(100% - 72px);overflow:auto;overscroll-behavior:contain;padding:12px;box-sizing:border-box;border:1px solid #645073;border-radius:12px;background:#111522f5;box-shadow:0 10px 28px #0009}
+.scene-card.comparison-compact #size-comparison .comparison-header{float:none;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.scene-card.comparison-compact #comparison-title{display:block;font-size:16px}
+.scene-card.comparison-compact #comparison-close{max-width:160px;min-height:44px}
+.scene-card.comparison-compact #size-comparison .comparison-selectors{display:grid;width:100%;max-width:none;grid-template-columns:minmax(0,1fr);gap:10px}
+.scene-card.comparison-compact .comparison-selectors label{display:grid;gap:4px;font-size:14px}
+.scene-card.comparison-compact .comparison-selectors select{min-height:44px;font-size:16px;padding:8px}
+.scene-card.comparison-compact #size-comparison .comparison-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.scene-card.comparison-compact #size-comparison .comparison-toolbar button{min-height:44px;font-size:13px;padding:7px 10px}
+.scene-card.comparison-compact #size-comparison .comparison-zoom{display:flex;margin-left:auto}
+.scene-card.comparison-compact #comparison-hint{display:none}
+.scene-card.comparison-compact #comparison-status{display:block;font-size:12px}
+.scene-card.comparison-compact .comparison-info.floating{top:8px;right:8px;max-height:55%;max-width:calc(100% - 16px)}
+.scene-card.comparison-compact .comparison-info.floating:not([open]){width:max-content;max-width:calc(100% - 155px);padding:0 10px}
+.scene-card.comparison-compact .comparison-info.floating>summary{min-height:44px;box-sizing:border-box;font-size:14px;line-height:24px;padding:10px 0}
+.scene-card.comparison-compact #focus-search,.scene-card.comparison-compact #focus-search-toggle{display:none!important}
+.scene-card.comparison-compact:not(.focus-mode)>#viewport{height:clamp(360px,68svh,700px)}
+@media(pointer:coarse){
+ .scene-card.comparison-compact #flight-stick{width:64px;height:64px;opacity:.7}
+ .scene-card.comparison-compact #flight-stick:active{opacity:1}
+ .scene-card.comparison-compact .touch-height{opacity:.75}
+ .scene-card.comparison-compact #flight-controls button{display:none}
+}
+@media(max-height:500px){
+ .scene-card.comparison-compact #size-comparison{top:58px;max-height:calc(100% - 66px)}
+ .scene-card.comparison-compact #size-comparison .comparison-selectors{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
 }

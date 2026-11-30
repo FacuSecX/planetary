@@ -1,7 +1,8 @@
 /* Local velocity smoothing; integrated in seconds, independent of keyboard repeat. */
 (function (root) {
   class SmoothFlight {
-    constructor() {
+    constructor(response = 5) {
+      this.response = Math.max(1, Math.min(30, response));
       this.velocity = [0, 0, 0];
       this.nudge = [0, 0, 0];
     }
@@ -16,7 +17,7 @@
       dt = Math.max(0, Math.min(0.1, dt));
       const len = Math.hypot(...input),
         u = input.map((x) => x / Math.max(1, len));
-      const k = 5,
+      const k = this.response,
         decay = Math.exp(-k * dt),
         out = [];
       for (let i = 0; i < 3; i++) {

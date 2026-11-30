@@ -649,6 +649,7 @@
       x.globalAlpha = 1;
       x.fillStyle = "#070910";
       x.fillRect(0, 0, this.width, this.height);
+      this.backgroundPainter?.(x,camera,this.width,this.height);
       const lines = [],
         points = [],
         bodies = [];

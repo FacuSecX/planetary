@@ -1,0 +1,7 @@
+Stars and Milky Way all-sky equirectangular texture: Solar System Scope / INOVE.
+https://www.solarsystemscope.com/textures/
+Source: https://www.solarsystemscope.com/textures/download/8k_stars_milky_way.jpg
+Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/
+Downloaded 2026-11-30. Original dimensions 8192 x 4096.
+Changes: reduced to device-specific sizes and converted to WebP; no invented structure or enlargement.
+Rendered on a complete camera-centered celestial sphere with restrained brightness; the image is not a foreground billboard.

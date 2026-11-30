@@ -1,0 +1,8 @@
+Solar texture reference: NASA / Solar Dynamics Observatory / AIA, 304 angstroms.
+Source: https://sdo.gsfc.nasa.gov/assets/img/latest/latest_2048_0304.jpg
+Reference: https://sdo.gsfc.nasa.gov/data/
+Downloaded: 2026-11-30. Stored locally; not a live solar feed.
+The observation records extreme ultraviolet light, displayed in false color.
+The renderer uses solar detail as a visual reference for illustrative stellar surfaces;
+these are not resolved photographs of the other stars or a physical plasma simulation.
+The existing equirectangular sun.jpg texture retains its original project attribution.

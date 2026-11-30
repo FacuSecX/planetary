@@ -251,12 +251,21 @@
       pumpTextures();
       return job;
     }
-    const textureQuality = { m301: "auto", mars: "auto", mercury: "auto" };
+    const planetProfiles = { earth:["earth.jpg"], saturn:["saturn.jpg","saturn-ring.png"], venus:["venus.jpg","venus-surface.jpg"], neptune:["neptune.jpg"] };
+    const controlledTexture = body => body === "mercury" || !!planetProfiles[body];
+    const nativeLimit = body => Math.max(...(planetProfiles[body]||[]).flatMap(file=>Object.keys(window.TextureAssets[file]?.variants||{}).map(Number)),512);
+    const textureQuality = { m301: "auto", mars: "auto", mercury: "auto", ...Object.fromEntries(Object.keys(planetProfiles).map(id=>[id,touch?"eco":"standard"])) };
     function detailPlan(
       request = "auto",
       body = selected,
       angularRadiusPx = 0,
     ) {
+      if (planetProfiles[body]) {
+        const cap = renderer.capabilities.maxTextureSize || 4096;
+        const wanted = touch || request === "eco" ? 1080 : request === "high" ? 8192 : 4096;
+        const size = [512,1080,2048,4096,8192].filter(n => n <= Math.min(wanted,cap,nativeLimit(body))).pop() || 512;
+        return { size, normalSize: Math.min(size, touch ? 1080 : size >= 8192 ? 4096 : 2048) };
+      }
       return LunarDetail.choose(request, {
         touch,
         body,
@@ -321,18 +330,19 @@
       const detailed =
         selected === m.body.id && !system && m.angularRadiusPx >= 35;
       const request =
-        detailed && ["mercury"].includes(m.body.id)
+        detailed && controlledTexture(m.body.id)
           ? $("lunar-quality").value
           : "auto";
       const nativeDesktop =
-        !touch && !["mercury"].includes(m.body.id) && !m.lowMemoryFallback;
-      const size = nativeDesktop
+        !touch && !controlledTexture(m.body.id) && !m.lowMemoryFallback;
+      let size = nativeDesktop
         ? renderer.capabilities.maxTextureSize || 4096
         : detailed
           ? detailPlan(m.lowMemoryFallback ? "eco" : request, m.body.id).size
           : 512;
+      if (planetProfiles[m.body.id] && m.surfaceFallbackSize) size = Math.min(size,m.surfaceFallbackSize);
       const jobs = m.surfaceJobs.filter(
-        (j) => nativeDesktop || detailed || j.kind !== "normal",
+        (j) => (nativeDesktop || detailed || j.kind !== "normal") && (m.body.id !== "venus" || ($("atmospheres").checked ? j.file !== "venus-surface.jpg" && j.kind !== "normal" : j.file !== "venus.jpg")),
       );
       const files = jobs.map((j) =>
         assetVariant(
@@ -340,18 +350,21 @@
           nativeDesktop
             ? size
             : j.kind === "normal"
-              ? Math.min(touch ? 1024 : 2048, size)
+              ? m.body.id === "earth"
+                ? Math.min(size,touch ? 1080 : size >= 8192 ? 4096 : 2048)
+                : Math.min(touch ? 1024 : 2048, size)
               : size,
         ),
       );
-      const key = size + ":" + detailed;
+      const key = size + ":" + detailed + (m.body.id === "venus" ? ":"+$("atmospheres").checked : "");
       if (m.surfaceKey === key) return;
       replaceSurface(m, files);
       m.surfaceKey = key;
       const token = m.surfaceToken;
       m.surfaceLoading = true;
-      if (detailed && ["mercury"].includes(m.body.id)) {
-        $("lunar-status").textContent = `Cargando ${size / 1024}K…`;
+      const qualityLabel = value => value === 1080 ? "1080 px" : `${value / 1024}K`;
+      if (detailed && controlledTexture(m.body.id)) {
+        $("lunar-status").textContent = `Cargando ${qualityLabel(size)}…`;
         $("lunar-status").dataset.loadedWidth = "0";
         $("lunar-status").dataset.loadedFile = "";
       }
@@ -360,7 +373,7 @@
           const tex = await loadTexture(files[i]);
           if (m.surfaceToken !== token) return;
           job.fn(tex);
-          if (job.file === m.body.texture) {
+          if (job.file === (m.body.id === "venus" && !$("atmospheres").checked ? "venus-surface.jpg" : m.body.texture)) {
             m.surfaceSourceWidth = tex.image?.width || 0;
             m.surfaceSourceFile = files[i];
           }
@@ -371,11 +384,11 @@
           if (
             m.surfaceToken === token &&
             detailed &&
-            ["mercury"].includes(m.body.id)
+            controlledTexture(m.body.id)
           ) {
             const actual = m.surfaceSourceWidth || 0;
             $("lunar-status").textContent =
-              `${actual / 1024}K global · cargado`;
+              m.body.id === "saturn" ? `${qualityLabel(actual)} cuerpo · ${qualityLabel(m.ring?.material.map?.image?.width||0)} anillos` : m.body.id === "venus" ? `${qualityLabel(actual)} ${$("atmospheres").checked?"atmósfera":"superficie"} · cargado` : `${qualityLabel(actual)} global · cargado`;
             $("lunar-status").dataset.loadedWidth = String(actual);
             $("lunar-status").dataset.loadedFile = m.surfaceSourceFile || "";
             $("lunar-status").title =
@@ -384,7 +397,8 @@
         })
         .catch((e) => {
           if (m.surfaceToken === token && e.name !== "AbortError") {
-            if (size > 1024) m.lowMemoryFallback = true;
+            if (planetProfiles[m.body.id] && size > 512) m.surfaceFallbackSize = size > 1080 ? 1080 : 512;
+            else if (size > 1024) m.lowMemoryFallback = true;
             else Q.errors.push(e.message);
           }
         })
@@ -552,18 +566,22 @@
       }
     }
     function syncTextureControls(b) {
-      $("lunar-controls").hidden = !["m301", "mercury"].includes(b.id);
+      $("lunar-controls").hidden = b.id !== "m301" && !controlledTexture(b.id);
       if ($("lunar-controls").hidden) return;
-      const moon = b.id === "m301",
+      const moon = b.id === "m301", modern = !!planetProfiles[b.id], maximum = modern ? nativeLimit(b.id) : 8192,
         cap = renderer.capabilities.maxTextureSize || 4096;
+      const standard = $("lunar-quality").querySelector('[value="standard"]');
+      standard.hidden = !modern; standard.disabled = !modern || touch || cap < Math.min(4096,maximum);standard.textContent=maximum<4096?"Original · 2K":"4K";
+      $("lunar-quality").querySelector('[value="eco"]').textContent = modern ? "Ligera · 1080 px" : "Ahorro · 1K";
+      $("lunar-quality").querySelector('[value="auto"]').textContent = modern ? `Automático · ${touch ? "1080 px" : maximum<4096?"2K":"4K"}` : "Automático";
       const high = $("lunar-quality").querySelector('[value="high"]');
       const full = $("lunar-quality").querySelector('[value="full"]');
-      high.textContent = moon
+      high.textContent = modern ? b.id === "saturn"?"8K anillos · cuerpo 4K":b.id==="venus"?"8K superficie · atmósfera 4K":"Máximo · 8K" : moon
         ? "Alto · 8K"
         : touch
           ? "Detalle · 2K"
           : "Detalle · 4K";
-      high.disabled = moon ? touch || cap < 8192 : cap < (touch ? 2048 : 4096);
+      high.disabled = modern || moon ? touch || cap < 8192 || maximum < 8192 : cap < (touch ? 2048 : 4096);
       full.hidden = !moon;
       full.disabled = !moon || touch || cap < 16384;
       $("lunar-quality").value = textureQuality[b.id] || "auto";
@@ -572,7 +590,7 @@
       const m = models.get(selected);
       if (!m) return;
       textureQuality[selected] = $("lunar-quality").value;
-      m.lowMemoryFallback = false;
+      m.lowMemoryFallback = false; m.surfaceFallbackSize = 0;
       if (m.lunar) updateLunar(m);
       else updateSurface(m);
     };
@@ -663,7 +681,7 @@
           if (b.id === "m301") {
             mat.normalMapType = T.ObjectSpaceNormalMap;
             mat.normalScale.set(1, 1);
-          } else mat.normalScale.set(0.65, 0.65);
+          } else mat.normalScale.set(b.id === "earth" ? 0.32 : 0.65, b.id === "earth" ? 0.32 : 0.65);
           mat.needsUpdate = true;
           Q.textures[b.normal] = "loaded";
         });
@@ -826,6 +844,7 @@
           }),
         );
         ring.rotation.x = Math.PI / 2;
+        m.ring = ring;
         axis.add(ring);
         if (b.id === "saturn")
           texture("saturn-ring.png", (tex) => {
@@ -1192,9 +1211,10 @@
         1.08
       );
     }
-    let comparison = null;
+    let comparison = null, sky = null, skySavedRate = null, skyOpenedAt = 0;
     function go(id, overview = false, moonView = false, preserve = false) {
       if (comparison?.active) comparison.close();
+      if (sky?.active) sky.close();
       const b = byId.get(id);
       if (!b) return;
       const now = performance.now(),
@@ -1376,6 +1396,7 @@
       camera.updateProjectionMatrix();
     }
     function zoom(factor) {
+      if (sky?.active) { sky.zoom(factor); return; }
       if (comparison?.active) { comparison.zoom(factor); return; }
       if (flight) return;
       if (freeCamera) {
@@ -1389,18 +1410,43 @@
       );
     }
     function tap(x, y) {
+      // Los puntos lejanos y sus nombres tienen una zona de selección en píxeles;
+      // sus dimensiones físicas y la escala del sistema solar permanecen reales.
+      camera.updateMatrixWorld(true); scene.updateMatrixWorld(true);
       const r = canvas.getBoundingClientRect(),
         mouse = new T.Vector2(
           ((x - r.left) / r.width) * 2 - 1,
           (-(y - r.top) / r.height) * 2 + 1,
         ),
         ray = new T.Raycaster();
+      const visible = [...models.values()].filter(m => m.group.visible && m.mesh.visible);
+      const projected = visible.map(m => {
+        const p = m.group.position.clone(), view = p.clone().applyMatrix4(camera.matrixWorldInverse), q = p.project(camera);
+        const depth = -view.z;
+        return { m, x:r.left+(q.x+1)*r.width/2, y:r.top+(1-q.y)*r.height/2, depth,
+          radius:m.radius/Math.max(1e-12,depth)*r.height/(2*Math.tan(camera.fov*Math.PI/360)), inFront:depth>0&&q.z>=-1&&q.z<=1 };
+      }).filter(p => p.inFront);
+      const occluded = p => projected.some(other => other !== p && other.depth < p.depth && other.radius > 1 && Math.hypot(other.x-p.x,other.y-p.y)<other.radius*.98);
+      const named = projected.filter(p => {
+        const label = labels.get(p.m.body.id); if (!label || label.hidden || occluded(p)) return false;
+        const b = label.getBoundingClientRect(), pad = touch ? 7 : 3;
+        p.labelDistance = Math.hypot(Math.max(b.left-x,0,x-b.right),Math.max(b.top-y,0,y-b.bottom));
+        return x>=b.left-pad&&x<=b.right+pad&&y>=b.top-pad&&y<=b.bottom+pad;
+      }).sort((a,b) => a.labelDistance-b.labelDistance || a.depth-b.depth);
+      if (named.length) { go(named[0].m.body.id); return; }
       ray.setFromCamera(mouse, camera);
       const hit = ray.intersectObjects(
-        [...models.values()].filter((m) => m.group.visible).map((m) => m.mesh),
+        visible.map((m) => m.mesh),
         false,
       )[0];
-      if (hit) go(hit.object.userData.id);
+      if (hit) { go(hit.object.userData.id); return; }
+      const tolerance = touch ? 22 : 12;
+      const nearby = projected.filter(p => {
+        if(p.x<r.left||p.x>r.right||p.y<r.top||p.y>r.bottom||occluded(p))return false;
+        p.gap = Math.max(0,Math.hypot(p.x-x,p.y-y)-p.radius);
+        return p.gap<=tolerance;
+      }).sort((a,b) => a.gap-b.gap || a.depth-b.depth);
+      if(nearby.length)go(nearby[0].m.body.id);
     }
     const gesture = new P.TouchOrbit(
       (dx, dy) => {
@@ -1547,7 +1593,7 @@
     $("moon-system").onclick = () => go(primary().id, false, true);
     $("zoom-in").onclick = () => zoom(0.8);
     $("zoom-out").onclick = () => zoom(1.25);
-    $("reset-camera").onclick = () => comparison?.active ? comparison.fit() : go(selected, system);
+    $("reset-camera").onclick = () => sky?.active ? sky.focusTarget(sky.targetId) : comparison?.active ? comparison.fit() : go(selected, system);
     for (const id of ["moon-orbits", "all-moons"])
       $(id).onchange = () => refreshMoons(clock.at(performance.now()));
     $("orbits").onchange = () => (solarLines.visible = $("orbits").checked);
@@ -2271,6 +2317,7 @@
         e.key.toLowerCase()
       ];
     document.addEventListener("keydown", (e) => {
+      if (sky?.active) return;
       if (
         /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) ||
         document.querySelector("dialog[open]")
@@ -2391,6 +2438,8 @@
           $("region-filters"),
           $("advanced-time"),
           $("experience-settings"),
+          $("sky-controls"),
+          $("milky-way-settings"),
         ])
           moveToFocus(element, $("focus-settings"));
         $("advanced-time").open = false;
@@ -2481,7 +2530,9 @@
       normalMap: byId.get(selected)?.normal,
       demLoaded: !!models.get(selected)?.demLoaded,
       comparison: comparison.getState(),
+      sky: sky.getState(),
       audio: ambientMusic.getState(),
+      milkyWay: milkyWay.getState(),
       resources: {
         cachedTextures: textureCache.size,
         queued: textureQueue.length,
@@ -2550,6 +2601,7 @@
     });
     Q.whenIdle = () =>
       !flight &&
+      !milkyWay.loading &&
       !models.get(selected)?.surfaceLoading &&
       (selected !== "m301" || !models.get("m301")?.lunar?.loading);
     if (qa)
@@ -2585,15 +2637,25 @@
         pitch = goalPitch = -Math.atan2(eye.y, Math.hypot(eye.x, eye.z));
         goalDistance = distance = r * 10;
       };
-    const ambientMusic = new PlanetaryAmbientMusic({
-      toggle: $("ambient-music"), volume: $("music-volume"), status: $("music-status"),
-      source: $("music-source"), youtubePanel: $("youtube-music"),
-      youtubeSlot: $("youtube-player-slot"), volumeRow: $("music-volume-row"),
+    const ambientMusic = new PlanetaryAmbientMusic({ root: $("music-player"), onOpenControls: () => {
+      closeFocusSearch(); $("focus-settings").hidden=true; $("focus-options").setAttribute("aria-expanded","false"); comparison?.showOptions(false);
+    } });
+    const milkyWay = new PlanetaryMilkyWay({scene,camera,renderer,stars:starPoints,mobile:touch});
+    sky = new PlanetarySkyView({
+      onOpen: () => {
+        if(comparison?.active)comparison.close();
+        skyOpenedAt=performance.now();skySavedRate=clock.rate;clock.setRate(0,skyOpenedAt);
+        stopFree();gesture.points.clear();gesture.multi=false;closeSearch();closeFocusSearch();
+      },
+      onClose: () => {
+        const now=performance.now();if(flight)flight.start+=now-skyOpenedAt;
+        clock.setRate(skySavedRate??clock.rate,now);skySavedRate=null;cameraTime=null;force=true;syncComparisonFlight();
+      },
     });
     comparison = new PlanetarySizeComparison({
       bodies: all, dialog: $("size-comparison"),
       getFlightInput: () => { const input=[...stickInput]; for(const direction of held){const [axis,sign]=flightAxes[direction];input[axis]+=sign;} return {input,speed:Number($("flight-speed").value)*(shiftFlight?3:1)}; },
-      onOpen: () => { stopFree(); gesture.points.clear(); gesture.multi = false; syncComparisonFlight(); $("focus-settings").hidden=true; $("focus-options").setAttribute("aria-expanded","false"); },
+      onOpen: () => { if(sky?.active)sky.close(); stopFree(); gesture.points.clear(); gesture.multi = false; syncComparisonFlight(); $("focus-settings").hidden=true; $("focus-options").setAttribute("aria-expanded","false"); },
       onClose: () => { stopFree(); cameraTime = null; force = true; syncComparisonFlight(); },
     });
     function syncComparisonFlight() {
@@ -2608,7 +2670,9 @@
     function frame(now) {
       requestAnimationFrame(frame);
       Q.frames++;
+      milkyWay.update({suspended:comparison.active||sky.active});
       if (comparison.active) { comparison.frame(now); return; }
+      if (sky.active) { sky.frame(now); return; }
       if (document.hidden) return;
       let ms = clock.at(now),
         min = Date.UTC(1800, 0, 1),
@@ -2631,6 +2695,7 @@
         moonLines.position.copy(positions.get(primary().id));
       moonLines.visible = $("moon-orbits").checked;
       cameraFrame(now);
+      milkyWay.update();
       scene.updateMatrixWorld(true);
       appearanceFrame();
       labelFrame();

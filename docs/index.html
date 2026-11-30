@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#080a10" />
+    <meta name="application-version" content="2.0" />
     <title>Planetario Solar | FacuSecX</title>
     <meta
       name="description"
@@ -18,18 +19,24 @@
     <script defer src="body-facts.js?v=11-mars-original"></script>
     <script defer src="Photos.js?v=12-experience-be779e79a037"></script>
     <script defer src="science.js?v=11-mars-original"></script>
-    <script defer src="surfaces.js?v=11-mars-original"></script>
-    <script defer src="texture-assets.js?v=11-mars-original"></script>
+    <script defer src="surfaces.js?v=2.0-11aeea826f96"></script>
+    <script defer src="texture-assets.js?v=2.0-11aeea826f96"></script>
     <script defer src="lunar-detail.js?v=11-mars-original"></script>
     <script defer src="rendering.js?v=11-mars-original"></script>
     <script defer src="physics.js?v=11-mars-original"></script>
-    <script defer src="navigation.js?v=11-mars-original"></script>
-    <script defer src="compatible-renderer.js?v=11-mars-original"></script>
-    <link rel="stylesheet" href="experience.css?v=12-experience-be779e79a037" />
-    <script defer src="stellar-data.js?v=12-experience-be779e79a037"></script>
-    <script defer src="ambient-music.js?v=12-experience-be779e79a037"></script>
-    <script defer src="size-comparison.js?v=12-experience-be779e79a037"></script>
-    <script defer src="app.js?v=12-experience-be779e79a037"></script>
+    <script defer src="navigation.js?v=2.0-11aeea826f96"></script>
+    <script defer src="compatible-renderer.js?v=2.0-11aeea826f96"></script>
+    <link rel="stylesheet" href="experience.css?v=2.0-11aeea826f96" />
+    <script defer src="stellar-data.js?v=2.0-11aeea826f96"></script>
+    <script defer src="ambient-music.js?v=2.0-11aeea826f96"></script>
+    <script defer src="stellar-presets.js?v=2.0-11aeea826f96"></script>
+    <script defer src="stellar-renderer.js?v=2.0-11aeea826f96"></script>
+    <script defer src="size-comparison.js?v=2.0-11aeea826f96"></script>
+    <link rel="stylesheet" href="sky-view.css?v=2.0-11aeea826f96" />
+    <script defer src="sky-catalog.js?v=2.0-11aeea826f96"></script>
+    <script defer src="sky-view.js?v=2.0-11aeea826f96"></script>
+    <script defer src="milky-way.js?v=2.0-11aeea826f96"></script>
+    <script defer src="app.js?v=2.0-11aeea826f96"></script>
   </head>
   <body>
     <header>
@@ -37,7 +44,7 @@
         ><span class="brand-icon">◎</span
         ><span
           >Facu<span class="accent">SecX</span
-          ><small>PLANETARIO SOLAR</small></span
+          ><small>PLANETARIO SOLAR · V2</small></span
         ></a
       >
       <div>
@@ -116,6 +123,12 @@
               </div>
             </div>
             <div id="scene-error" role="alert" hidden></div>
+            <button id="comparison-options-toggle" type="button" aria-expanded="false" aria-controls="size-comparison" hidden>Comparar</button>
+            <div id="sky-stage" hidden>
+              <div id="sky-labels" aria-hidden="true"></div>
+              <div id="sky-toolbar"><button id="sky-browse" type="button" aria-expanded="false" aria-controls="sky-picker">Constelaciones</button><button id="sky-exit" type="button">Volver</button></div>
+              <div id="sky-picker" hidden><label><span id="sky-target-label">Elegir constelación</span><select id="sky-target"></select></label></div>
+            </div>
           </div>
           <div class="flight-bar">
             <button id="free-camera" aria-pressed="false">Volar libre</button
@@ -170,7 +183,21 @@
               ><input id="photos" type="checkbox" />Fotografías reales</label
             ><label
               ><input id="regions" type="checkbox" />Marcar regiones</label
+            ><label
+              ><input id="milky-way" type="checkbox" />Mostrar Vía Láctea</label
             >
+          </div>
+          <div id="milky-way-settings" class="milky-way-settings" hidden>
+            <label for="milky-way-quality">Detalle de la Vía Láctea</label>
+            <select id="milky-way-quality">
+              <option value="auto">Automático</option>
+              <option value="1080">HD · móviles</option>
+              <option value="2048">2K</option>
+              <option value="4096">4K</option>
+              <option value="8192">8K</option>
+            </select>
+            <small id="milky-way-status" role="status"></small>
+            <small>Textura: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener noreferrer">Solar System Scope / INOVE</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></small>
           </div>
           <div class="flare-settings">
             <label for="flare-gain">Intensidad del destello</label
@@ -183,26 +210,27 @@
               value="1"
             /><output id="flare-gain-value" for="flare-gain">100 %</output>
           </div>
+          <div id="sky-controls" class="sky-controls" role="group" aria-label="Explorar el cielo">
+            <label><input id="enable-constellations" type="checkbox" />Habilitar constelaciones</label>
+            <label><input id="enable-galaxies" type="checkbox" />Ver galaxias</label>
+            <small id="sky-status" role="status"></small>
+          </div>
           <details id="experience-settings" class="experience-settings">
             <summary>Ajustes de experiencia</summary>
             <div class="experience-options">
-              <label for="music-source">Música
-                <select id="music-source">
-                  <option value="ambient">Ambiente espacial · original</option>
-                  <option value="youtube">Stellardrone · Eternity (YouTube)</option>
-                </select>
-              </label>
-              <label class="music-switch"><input id="ambient-music" type="checkbox" /> Activar música</label>
-              <label id="music-volume-row" for="music-volume">Volumen
-                <input id="music-volume" type="range" min="0" max="100" value="35" />
-              </label>
-              <p id="music-status" role="status">Desactivada. Podés activarla cuando quieras.</p>
-              <div id="youtube-music" hidden>
-                <div id="youtube-player-slot"></div>
-                <p>Usá los controles de YouTube para reproducir y ajustar el volumen.</p>
-                <a href="https://www.youtube.com/watch?v=FJmAGSTchtM&amp;list=RDXPT-rcxykfM&amp;index=5" target="_blank" rel="noopener noreferrer">Abrir Eternity y su mezcla en YouTube</a>
-              </div>
+              <section id="music-player" class="music-player" aria-label="Reproductor de música">
+                <div class="music-heading"><div><span class="music-label">MÚSICA AMBIENTAL</span><strong id="music-title" aria-live="polite">Eternity</strong></div><span id="music-position">1 / 5</span></div>
+                <div class="music-controls"><button id="music-prev" type="button" aria-label="Canción anterior">Anterior</button><button id="music-toggle" type="button" aria-pressed="false">Reproducir</button><button id="music-next" type="button" aria-label="Canción siguiente">Siguiente</button></div>
+                <div class="music-timeline"><span id="music-elapsed">0:00</span><input id="music-progress" type="range" min="0" max="1000" step="1" value="0" aria-label="Posición de la canción" disabled /><span id="music-duration">0:00</span></div>
+                <label class="music-volume-row" for="music-volume">Volumen <input id="music-volume" type="range" min="0" max="100" value="35" /><output id="music-volume-value" for="music-volume">35 %</output></label>
+                <p id="music-status" role="status">En pausa · MP3 local</p>
+                <p class="music-credit"><a href="https://stellardrone.bandcamp.com/album/light-years" target="_blank" rel="noopener noreferrer">Stellardrone · Light Years</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+                <audio id="music-audio" preload="none"></audio>
+              </section>
               <button id="comparison-settings-open" type="button">Comparar tamaños</button>
+              <label for="stellar-glow">Resplandor estelar <output id="stellar-glow-value" for="stellar-glow">100 %</output>
+                <input id="stellar-glow" type="range" min="0" max="150" step="5" value="100" />
+              </label>
             </div>
           </details>
 
@@ -211,6 +239,7 @@
             ><select id="lunar-quality">
               <option value="auto">Automático</option>
               <option value="eco">Ahorro · 1K</option>
+              <option value="standard" hidden>4K</option>
               <option value="high">Alto · 8K</option>
               <option value="full">Máximo · 16K</option></select
             ><span id="lunar-status" role="status"></span>
@@ -244,6 +273,15 @@
           <div id="focus-dock" hidden>
             <div id="focus-search" hidden></div>
             <div id="focus-clock"></div>
+            <div id="focus-music" role="group" aria-label="Música" hidden>
+              <span id="focus-music-title">Eternity</span>
+              <div class="quick-music-controls">
+                <button id="focus-music-prev" type="button" aria-label="Canción anterior" title="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5l-10 7 10 7Z"/></svg></button>
+                <button id="focus-music-play" type="button" aria-label="Reproducir música" title="Reproducir"><svg viewBox="0 0 24 24" aria-hidden="true"><path data-play d="m8 5 11 7-11 7Z"/><path data-pause d="M8 5v14M16 5v14" hidden/></svg></button>
+                <button id="focus-music-mute" type="button" aria-label="Silenciar música" aria-pressed="false" title="Silenciar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z"/><path data-sound d="M17 8a6 6 0 0 1 0 8M20 5a10 10 0 0 1 0 14"/><path data-muted d="m17 9 5 6m0-6-5 6" hidden/></svg></button>
+                <button id="focus-music-next" type="button" aria-label="Canción siguiente" title="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7Z"/></svg></button>
+              </div>
+            </div>
             <button
               id="focus-search-toggle"
               aria-label="Buscar destino"
@@ -254,6 +292,7 @@
               ⌕<span>Buscar</span>
             </button>
             <button id="focus-flight" aria-pressed="false">Volar</button>
+            <button id="focus-music-toggle" type="button" aria-label="Controles de música" aria-expanded="false" aria-controls="focus-music" title="Música"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg></button>
             <button
               id="focus-zoom-out"
               aria-label="Alejar en pantalla completa"
@@ -291,6 +330,7 @@
                   </optgroup>
                   <optgroup label="Estrellas">
                     <option value="stellar">Del Sol a las gigantes</option>
+                    <option value="hot">Del Sol a las estrellas azules</option>
                     <option value="giants">Gigantes y supergigantes</option>
                     <option value="stars">Todas las estrellas de la comparativa</option>
                   </optgroup>
@@ -305,7 +345,7 @@
                 <div class="comparison-info-body">
                   <dl id="comparison-facts"></dl>
                   <p id="comparison-notes"></p>
-                  <p class="comparison-visual-note">Los tamaños corresponden al disco. Plasma y resplandor son efectos visuales; los colores se aproximan según la temperatura de cada estrella.</p>
+                  <p class="comparison-visual-note">Los tamaños corresponden al disco; el resplandor queda fuera de la escala. Colores aproximados por temperatura, con convección y arcos de plasma ilustrativos.</p>
                   <div id="comparison-sources"></div>
                 </div>
               </details>
@@ -330,6 +370,10 @@
           </details>
         </section>
         <aside class="info-card">
+          <details id="sky-info" class="sky-info" hidden>
+            <summary><span id="sky-info-name">Cielo</span><small id="sky-info-kind"></small></summary>
+            <dl id="sky-info-facts"></dl><p id="sky-info-note"></p><div id="sky-info-sources"></div>
+          </details>
           <div class="info-title">
             <span id="body-type" class="eyebrow">ESTRELLA</span
             ><span id="body-swatch"></span>
