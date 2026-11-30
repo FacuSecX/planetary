@@ -1,0 +1,285 @@
+{
+  "updatedAt": "2026-11-30",
+  "tracks": [
+    {
+      "title": "Eternity",
+      "file": "assets/audio/eternity.mp3",
+      "artist": "Stellardrone",
+      "mood": "Calma · inmensidad",
+      "creditUrl": "https://stellardrone.bandcamp.com/album/light-years",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://archive.org/download/stasis017/03_eternity.mp3",
+      "sha256": "208d47a2561b73539afa495fc6849c271d90213cb6132b2343382902debe7d9f",
+      "durationSeconds": 380.996,
+      "bytes": 7621110,
+      "processing": {
+        "note": "Existing published audio retained byte-for-byte."
+      }
+    },
+    {
+      "title": "Light Years",
+      "file": "assets/audio/light-years.mp3",
+      "artist": "Stellardrone",
+      "mood": "Inspiración · exploración",
+      "creditUrl": "https://stellardrone.bandcamp.com/album/light-years",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://archive.org/download/stasis017/04_light_years.mp3",
+      "sha256": "97f6ac4bf578ad996a10f3d5f452f3a2570386cee553ab493a113e3dbfffe30c",
+      "durationSeconds": 364.643,
+      "bytes": 7294060,
+      "processing": {
+        "note": "Existing published audio retained byte-for-byte."
+      }
+    },
+    {
+      "title": "Airglow",
+      "file": "assets/audio/airglow.mp3",
+      "artist": "Stellardrone",
+      "mood": "Asombro · serenidad",
+      "creditUrl": "https://stellardrone.bandcamp.com/album/light-years",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://archive.org/download/stasis017/02_airglow.mp3",
+      "sha256": "3e028e070dd4c9e1d5eb1a1ddbec0b7866f75a9cd5a5dca1c10a1288fe7de7a4",
+      "durationSeconds": 316.944,
+      "bytes": 6340064,
+      "processing": {
+        "note": "Existing published audio retained byte-for-byte."
+      }
+    },
+    {
+      "title": "Red Giant",
+      "file": "assets/audio/red-giant.mp3",
+      "artist": "Stellardrone",
+      "mood": "Misterio · energía",
+      "creditUrl": "https://stellardrone.bandcamp.com/album/light-years",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://archive.org/download/stasis017/01_red_giant.mp3",
+      "sha256": "2363aa678157db5e55fea66a78796e7e0c09e04c70235bac1fad7cad75dd069a",
+      "durationSeconds": 195.736,
+      "bytes": 3915903,
+      "processing": {
+        "note": "Existing published audio retained byte-for-byte."
+      }
+    },
+    {
+      "title": "In Time",
+      "file": "assets/audio/in-time.mp3",
+      "artist": "Stellardrone",
+      "mood": "Introspección · calma",
+      "creditUrl": "https://stellardrone.bandcamp.com/album/light-years",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://archive.org/download/stasis017/05_in_time.mp3",
+      "sha256": "ed6af50afe3e010da2731aacd3674652c7c7512684e74e5286a89db40b7c0cfc",
+      "durationSeconds": 226.952,
+      "bytes": 4540227,
+      "processing": {
+        "note": "Existing published audio retained byte-for-byte."
+      }
+    },
+    {
+      "title": "Cepheid",
+      "file": "assets/audio/cepheid.mp3",
+      "artist": "Stellardrone",
+      "mood": "Curiosidad · viaje espacial",
+      "creditUrl": "https://stellardrone.bandcamp.com/album/light-years",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://archive.org/download/stasis017/06_cepheid.mp3",
+      "sourceSha256": "69bce7b2e2e9664f5146c60b0dbcd5fa6fd9c5aadba499d4edb9d578a8be4f98",
+      "sha256": "f8e49a067ef210423ef155dba8b32fc85cb05ca7c4f2df8e29b44e07f8d8ccc2",
+      "durationSeconds": 272.771,
+      "bytes": 5456618,
+      "processing": {
+        "codec": "MP3",
+        "bitrateKbps": 160,
+        "sampleRateHz": 44100,
+        "gainDb": -0.5,
+        "trailingSilentPaddingRemovedSeconds": 0.0,
+        "musicalContent": "Full composition; no remix or audible section removed."
+      }
+    },
+    {
+      "title": "Celestial",
+      "file": "assets/audio/celestial.mp3",
+      "artist": "Scott Buckley",
+      "mood": "Asombro · emoción",
+      "creditUrl": "https://www.scottbuckley.com.au/library/celestial/",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://www.scottbuckley.com.au/library/wp-content/uploads/2021/06/sb_celestial.mp3",
+      "sourceSha256": "ab5eda0070d01631691eb0e71f9c55dd4229eb07897e5430a666d1f1944f2191",
+      "sha256": "9e4fd7ab6ef5fbb6cb552bbd284b521fcba39a311577e043e337225d632d7ae5",
+      "durationSeconds": 337.294,
+      "bytes": 6747591,
+      "processing": {
+        "codec": "MP3",
+        "bitrateKbps": 160,
+        "sampleRateHz": 44100,
+        "gainDb": -0.47,
+        "trailingSilentPaddingRemovedSeconds": 0.0,
+        "musicalContent": "Full composition; no remix or audible section removed."
+      }
+    },
+    {
+      "title": "Comet Halley",
+      "file": "assets/audio/comet-halley.mp3",
+      "artist": "Stellardrone",
+      "mood": "Movimiento · descubrimiento",
+      "creditUrl": "https://stellardrone.bandcamp.com/album/light-years",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://archive.org/download/stasis017/07_comet_halley.mp3",
+      "sourceSha256": "10744eb87282d5f29e0da5569c0ca8698cc71715f0c316019966e6092a88a0eb",
+      "sha256": "c8cd06850f3094e8a9bc0e4568e132e99b77e3979c2ead2f13f71760510e264f",
+      "durationSeconds": 222.38,
+      "bytes": 4448819,
+      "processing": {
+        "codec": "MP3",
+        "bitrateKbps": 160,
+        "sampleRateHz": 44100,
+        "gainDb": -0.67,
+        "trailingSilentPaddingRemovedSeconds": 0.0,
+        "musicalContent": "Full composition; no remix or audible section removed."
+      }
+    },
+    {
+      "title": "A Kind Of Hope",
+      "file": "assets/audio/a-kind-of-hope.mp3",
+      "artist": "Scott Buckley",
+      "mood": "Esperanza · inspiración",
+      "creditUrl": "https://www.scottbuckley.com.au/library/a-kind-of-hope/",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://www.scottbuckley.com.au/library/wp-content/uploads/2022/10/AKindOfHope.mp3",
+      "sourceSha256": "d0dc554c0db9ea208b4f59e4f0c1b4446aa7ef622c7bfeffca278130a46c51f1",
+      "sha256": "3d145b5904fe384031db6abba5d35acc5b1eb0261ff67d3dab6efc47deccd064",
+      "durationSeconds": 342.623,
+      "bytes": 6854181,
+      "processing": {
+        "codec": "MP3",
+        "bitrateKbps": 160,
+        "sampleRateHz": 44100,
+        "gainDb": -0.46,
+        "trailingSilentPaddingRemovedSeconds": 0.0,
+        "musicalContent": "Full composition; no remix or audible section removed."
+      }
+    },
+    {
+      "title": "Ultra Deep Field",
+      "file": "assets/audio/ultra-deep-field.mp3",
+      "artist": "Stellardrone",
+      "mood": "Relajación · profundidad",
+      "creditUrl": "https://stellardrone.bandcamp.com/album/light-years",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://archive.org/download/stasis017/08_ultra_deep_field.mp3",
+      "sourceSha256": "ae3b034f3435c817c809653e1f63e11559cccf650ec78392fec887a8a00bc964",
+      "sha256": "29114cc604364e79cbd6bf1bbe62d1afbb130e9b5b26382d8f4d041ef553911e",
+      "durationSeconds": 344.869,
+      "bytes": 6898586,
+      "processing": {
+        "codec": "MP3",
+        "bitrateKbps": 160,
+        "sampleRateHz": 44100,
+        "gainDb": -0.5,
+        "trailingSilentPaddingRemovedSeconds": 0.0,
+        "musicalContent": "Full composition; no remix or audible section removed."
+      }
+    },
+    {
+      "title": "Signal to Noise",
+      "file": "assets/audio/signal-to-noise.mp3",
+      "artist": "Scott Buckley",
+      "mood": "Misterio · reflexión",
+      "creditUrl": "https://www.scottbuckley.com.au/library/signal-to-noise/",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://www.scottbuckley.com.au/library/wp-content/uploads/2020/04/sb_signaltonoise.mp3",
+      "sourceSha256": "47a2f15ecd65f1d7ef0418ee17ae31f4e724bdf73b2c2838aaa39ac1703d094e",
+      "sha256": "fe7014d3ab88a4051353ace5c28df9fab8311ede27cdc2185c394b36683a199a",
+      "durationSeconds": 353.516,
+      "bytes": 7072044,
+      "processing": {
+        "codec": "MP3",
+        "bitrateKbps": 160,
+        "sampleRateHz": 44100,
+        "gainDb": -0.5,
+        "trailingSilentPaddingRemovedSeconds": 0.0,
+        "musicalContent": "Full composition; no remix or audible section removed."
+      }
+    },
+    {
+      "title": "Ascension",
+      "file": "assets/audio/ascension.mp3",
+      "artist": "Scott Buckley",
+      "mood": "Superación · impulso",
+      "creditUrl": "https://www.scottbuckley.com.au/library/ascension/",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/02/sb_ascension.mp3",
+      "sourceSha256": "72cce153866fbb5b0c5d8ffb0be2ea73bf64190e2b70a50cbcc8c83b5a8e0dbf",
+      "sha256": "3f3c56d6251cc3fb104ab49bdfad93614c76e82e343b6ce12c9f9c663b579ff7",
+      "durationSeconds": 371.253,
+      "bytes": 7426775,
+      "processing": {
+        "codec": "MP3",
+        "bitrateKbps": 160,
+        "sampleRateHz": 44100,
+        "gainDb": 0.47,
+        "trailingSilentPaddingRemovedSeconds": 0.0,
+        "musicalContent": "Full composition; no remix or audible section removed."
+      }
+    },
+    {
+      "title": "Messier 45",
+      "file": "assets/audio/messier-45.mp3",
+      "artist": "Stellardrone",
+      "mood": "Serenidad · descanso",
+      "creditUrl": "https://stellardrone.bandcamp.com/album/light-years",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://archive.org/download/stasis017/10_messier_45.mp3",
+      "sourceSha256": "fd60e70fa2a1c4ad9351a38b2bbc0b66680704e4a598bbd650f2d4b9cf4850e1",
+      "sha256": "f3bd31d9f9f944873940b138c72b9351a93b2b778053db747e72f9d4ba194dd8",
+      "durationSeconds": 146.469,
+      "bytes": 2930580,
+      "processing": {
+        "codec": "MP3",
+        "bitrateKbps": 160,
+        "sampleRateHz": 44100,
+        "gainDb": -0.51,
+        "trailingSilentPaddingRemovedSeconds": 0.0,
+        "musicalContent": "Full composition; no remix or audible section removed."
+      }
+    },
+    {
+      "title": "Hiraeth",
+      "file": "assets/audio/hiraeth.mp3",
+      "artist": "Scott Buckley",
+      "mood": "Nostalgia · contemplación",
+      "creditUrl": "https://www.scottbuckley.com.au/library/hiraeth/",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://www.scottbuckley.com.au/library/wp-content/uploads/2020/06/sb_hiraeth.mp3",
+      "sourceSha256": "f790c7d53b8d802981ff7cdd8c59e22cdfe103ea66aba296c6cf1a65fe7fcf01",
+      "sha256": "eada839a7c5918ed4b3b004a210cba960a22a03e8aaca984cdd3182ce385b8ab",
+      "durationSeconds": 346.202,
+      "bytes": 6925742,
+      "processing": {
+        "codec": "MP3",
+        "bitrateKbps": 160,
+        "sampleRateHz": 44100,
+        "gainDb": -0.58,
+        "trailingSilentPaddingRemovedSeconds": 0.0,
+        "musicalContent": "Full composition; no remix or audible section removed."
+      }
+    }
+  ],
+  "attribution": "Music by Stellardrone and Scott Buckley. Each track is licensed under CC BY 4.0 and credited in the player. No artist endorsement is implied.",
+  "scope": "Music synchronized with this interactive planetarium; no NCS tracks."
+}

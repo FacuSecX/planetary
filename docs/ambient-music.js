@@ -1,13 +1,134 @@
-/* Reproductor MP3 local: lista continua, controles y atribución de Stellardrone. */
+/* Reproductor MP3 local: lista continua, ambientes y atribución por pista. */
 (function(root){
   "use strict";
   const TRACKS=Object.freeze([
-    {title:"Eternity",file:"assets/audio/eternity.mp3"},
-    {title:"Light Years",file:"assets/audio/light-years.mp3"},
-    {title:"Airglow",file:"assets/audio/airglow.mp3"},
-    {title:"Red Giant",file:"assets/audio/red-giant.mp3"},
-    {title:"In Time",file:"assets/audio/in-time.mp3"},
-  ]);
+  {
+    "title": "Eternity",
+    "file": "assets/audio/eternity.mp3",
+    "artist": "Stellardrone",
+    "mood": "Calma · inmensidad",
+    "creditUrl": "https://stellardrone.bandcamp.com/album/light-years",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "title": "Light Years",
+    "file": "assets/audio/light-years.mp3",
+    "artist": "Stellardrone",
+    "mood": "Inspiración · exploración",
+    "creditUrl": "https://stellardrone.bandcamp.com/album/light-years",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "title": "Airglow",
+    "file": "assets/audio/airglow.mp3",
+    "artist": "Stellardrone",
+    "mood": "Asombro · serenidad",
+    "creditUrl": "https://stellardrone.bandcamp.com/album/light-years",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "title": "Red Giant",
+    "file": "assets/audio/red-giant.mp3",
+    "artist": "Stellardrone",
+    "mood": "Misterio · energía",
+    "creditUrl": "https://stellardrone.bandcamp.com/album/light-years",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "title": "In Time",
+    "file": "assets/audio/in-time.mp3",
+    "artist": "Stellardrone",
+    "mood": "Introspección · calma",
+    "creditUrl": "https://stellardrone.bandcamp.com/album/light-years",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "title": "Cepheid",
+    "file": "assets/audio/cepheid.mp3",
+    "artist": "Stellardrone",
+    "mood": "Curiosidad · viaje espacial",
+    "creditUrl": "https://stellardrone.bandcamp.com/album/light-years",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "title": "Celestial",
+    "file": "assets/audio/celestial.mp3",
+    "artist": "Scott Buckley",
+    "mood": "Asombro · emoción",
+    "creditUrl": "https://www.scottbuckley.com.au/library/celestial/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "title": "Comet Halley",
+    "file": "assets/audio/comet-halley.mp3",
+    "artist": "Stellardrone",
+    "mood": "Movimiento · descubrimiento",
+    "creditUrl": "https://stellardrone.bandcamp.com/album/light-years",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "title": "A Kind Of Hope",
+    "file": "assets/audio/a-kind-of-hope.mp3",
+    "artist": "Scott Buckley",
+    "mood": "Esperanza · inspiración",
+    "creditUrl": "https://www.scottbuckley.com.au/library/a-kind-of-hope/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "title": "Ultra Deep Field",
+    "file": "assets/audio/ultra-deep-field.mp3",
+    "artist": "Stellardrone",
+    "mood": "Relajación · profundidad",
+    "creditUrl": "https://stellardrone.bandcamp.com/album/light-years",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "title": "Signal to Noise",
+    "file": "assets/audio/signal-to-noise.mp3",
+    "artist": "Scott Buckley",
+    "mood": "Misterio · reflexión",
+    "creditUrl": "https://www.scottbuckley.com.au/library/signal-to-noise/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "title": "Ascension",
+    "file": "assets/audio/ascension.mp3",
+    "artist": "Scott Buckley",
+    "mood": "Superación · impulso",
+    "creditUrl": "https://www.scottbuckley.com.au/library/ascension/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "title": "Messier 45",
+    "file": "assets/audio/messier-45.mp3",
+    "artist": "Stellardrone",
+    "mood": "Serenidad · descanso",
+    "creditUrl": "https://stellardrone.bandcamp.com/album/light-years",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "title": "Hiraeth",
+    "file": "assets/audio/hiraeth.mp3",
+    "artist": "Scott Buckley",
+    "mood": "Nostalgia · contemplación",
+    "creditUrl": "https://www.scottbuckley.com.au/library/hiraeth/",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  }
+]);
   const time=value=>Number.isFinite(value)?Math.floor(value/60)+":"+String(Math.floor(value%60)).padStart(2,"0"):"0:00";
   class LocalMusic{
     constructor({root:host,onOpenControls=()=>{}}){
@@ -70,17 +191,22 @@
     pause(){this.generation++;this.wantPlay=false;this.audio.pause();this.status.textContent="En pausa · MP3 local";this.render();}
     showControls(open){this.quick.hidden=!open;this.quickToggle.setAttribute("aria-expanded",String(open));if(open)this.onOpenControls();}
     render(){
-      this.title.textContent=TRACKS[this.index].title;this.position.textContent=(this.index+1)+" / "+TRACKS.length;
+      const track=TRACKS[this.index];
+      this.title.textContent=track.title;this.position.textContent=(this.index+1)+" / "+TRACKS.length;
+      this.host.querySelector("#music-mood").textContent=track.mood;
+      const credit=this.host.querySelector("#music-credit-artist"),license=this.host.querySelector("#music-credit-license");
+      credit.textContent=track.title+" — "+track.artist;credit.href=track.creditUrl;
+      license.textContent=track.license;license.href=track.licenseUrl;
       this.button.textContent=this.wantPlay?"Pausar":"Reproducir";this.button.setAttribute("aria-pressed",String(this.wantPlay));
       this.host.querySelector("#music-volume-value").value=Math.round(this.volume*100)+" %";
-      document.getElementById("focus-music-title").textContent=TRACKS[this.index].title;
+      const quickTitle=document.getElementById("focus-music-title");quickTitle.textContent=track.title+" · "+track.artist;quickTitle.title=quickTitle.textContent+" · "+track.mood;
       const quickPlay=document.getElementById("focus-music-play"),mute=document.getElementById("focus-music-mute"),muted=this.audio.muted;
       quickPlay.setAttribute("aria-label",this.wantPlay?"Pausar música":"Reproducir música");quickPlay.title=this.wantPlay?"Pausar":"Reproducir";
       quickPlay.querySelector("[data-play]").toggleAttribute("hidden",this.wantPlay);quickPlay.querySelector("[data-pause]").toggleAttribute("hidden",!this.wantPlay);
       quickPlay.setAttribute("aria-pressed",String(this.wantPlay));mute.setAttribute("aria-pressed",String(muted));
       mute.setAttribute("aria-label",muted?"Activar sonido":"Silenciar música");mute.title=muted?"Activar sonido":"Silenciar";
       mute.querySelector("[data-sound]").toggleAttribute("hidden",muted);mute.querySelector("[data-muted]").toggleAttribute("hidden",!muted);
-      this.quickToggle.classList.toggle("music-playing",this.wantPlay&&!muted);this.quickToggle.title=TRACKS[this.index].title+(muted?" · silenciada":this.wantPlay?" · reproduciendo":" · en pausa");
+      this.quickToggle.classList.toggle("music-playing",this.wantPlay&&!muted);this.quickToggle.title=track.title+" · "+track.artist+(muted?" · silenciada":this.wantPlay?" · reproduciendo":" · en pausa");
     }
     renderProgress(){
       const duration=this.audio.duration,current=this.audio.currentTime;
@@ -89,7 +215,7 @@
       this.host.querySelector("#music-elapsed").textContent=time(current);
       this.host.querySelector("#music-duration").textContent=time(duration);
     }
-    getState(){return {source:"local",enabled:this.wantPlay&&!this.audio.paused,currentTrack:this.index,title:TRACKS[this.index].title,tracks:TRACKS.length,volume:this.volume,muted:this.audio.muted,currentTime:this.audio.currentTime,duration:Number.isFinite(this.audio.duration)?this.audio.duration:null,readyState:this.audio.readyState,paused:this.audio.paused};}
+    getState(){return {source:"local",enabled:this.wantPlay&&!this.audio.paused,currentTrack:this.index,title:TRACKS[this.index].title,artist:TRACKS[this.index].artist,mood:TRACKS[this.index].mood,tracks:TRACKS.length,volume:this.volume,muted:this.audio.muted,currentTime:this.audio.currentTime,duration:Number.isFinite(this.audio.duration)?this.audio.duration:null,readyState:this.audio.readyState,paused:this.audio.paused};}
   }
   root.PlanetaryAmbientMusic=LocalMusic;
 })(window);

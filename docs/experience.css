@@ -105,6 +105,7 @@
 .music-heading>div{display:grid;gap:5px;min-width:0}
 .music-label{font-size:12px;color:var(--muted);letter-spacing:.08em}
 #music-title{font-size:18px;overflow-wrap:anywhere}
+#music-mood{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
 #music-position{font-size:13px;color:var(--muted);white-space:nowrap}
 .music-controls{display:flex;gap:8px}
 .music-controls button{flex:1;min-height:44px;padding:8px;min-width:0;font-size:14px}

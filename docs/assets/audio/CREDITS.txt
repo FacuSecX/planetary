@@ -1,16 +1,119 @@
-Eternity, Light Years, Airglow — Stellardrone
-Album: Light Years (2013), Energostatic Records.
-Artist and license: https://stellardrone.bandcamp.com/album/light-years
-License linked by the artist: Creative Commons Attribution 4.0 International
+Planetario Solar — música integrada
+Actualizado: 2026-11-30
+Licencia de las pistas: Creative Commons Attribution 4.0 International
 https://creativecommons.org/licenses/by/4.0/
-Official download mirror linked by the artist: https://archive.org/details/stasis017
-Files: 03_eternity.mp3, 04_light_years.mp3, 02_airglow.mp3.
-Changes: converted to 160 kbps MP3 / 44.1 kHz for web playback, metadata normalized.
-The compositions have not been remixed, shortened or otherwise edited.
-No endorsement by the artist is implied.
 
-Additional V2 tracks: Red Giant; In Time — Stellardrone, Light Years (2013).
-https://archive.org/download/stasis017/01_red_giant.mp3
-https://archive.org/download/stasis017/05_in_time.mp3
-Same CC BY 4.0 license linked by the artist at https://stellardrone.bandcamp.com/album/light-years
-Converted to 160 kbps MP3 / 44.1 kHz, metadata normalized; compositions complete and unaltered.
+Las pistas se incorporan como acompañamiento del simulador interactivo.
+No se implica apoyo ni asociación de los autores con este proyecto.
+
+Eternity — Stellardrone
+Página del autor: https://stellardrone.bandcamp.com/album/light-years
+Descarga: https://archive.org/download/stasis017/03_eternity.mp3
+Archivo: assets/audio/eternity.mp3
+Licencia: CC BY 4.0
+Archivo publicado previamente, conservado sin cambios.
+
+Light Years — Stellardrone
+Página del autor: https://stellardrone.bandcamp.com/album/light-years
+Descarga: https://archive.org/download/stasis017/04_light_years.mp3
+Archivo: assets/audio/light-years.mp3
+Licencia: CC BY 4.0
+Archivo publicado previamente, conservado sin cambios.
+
+Airglow — Stellardrone
+Página del autor: https://stellardrone.bandcamp.com/album/light-years
+Descarga: https://archive.org/download/stasis017/02_airglow.mp3
+Archivo: assets/audio/airglow.mp3
+Licencia: CC BY 4.0
+Archivo publicado previamente, conservado sin cambios.
+
+Red Giant — Stellardrone
+Página del autor: https://stellardrone.bandcamp.com/album/light-years
+Descarga: https://archive.org/download/stasis017/01_red_giant.mp3
+Archivo: assets/audio/red-giant.mp3
+Licencia: CC BY 4.0
+Archivo publicado previamente, conservado sin cambios.
+
+In Time — Stellardrone
+Página del autor: https://stellardrone.bandcamp.com/album/light-years
+Descarga: https://archive.org/download/stasis017/05_in_time.mp3
+Archivo: assets/audio/in-time.mp3
+Licencia: CC BY 4.0
+Archivo publicado previamente, conservado sin cambios.
+
+Cepheid — Stellardrone
+Página del autor: https://stellardrone.bandcamp.com/album/light-years
+Descarga: https://archive.org/download/stasis017/06_cepheid.mp3
+Archivo: assets/audio/cepheid.mp3
+Licencia: CC BY 4.0
+Adaptación: MP3 160 kbps/44,1 kHz; ajuste de nivel -0.5 dB.
+Relleno silencioso final eliminado: 0.0 s. No se eliminó música audible ni se hizo un remix.
+
+Celestial — Scott Buckley
+Página del autor: https://www.scottbuckley.com.au/library/celestial/
+Descarga: https://www.scottbuckley.com.au/library/wp-content/uploads/2021/06/sb_celestial.mp3
+Archivo: assets/audio/celestial.mp3
+Licencia: CC BY 4.0
+'Celestial' by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+Adaptación: MP3 160 kbps/44,1 kHz; ajuste de nivel -0.47 dB.
+Relleno silencioso final eliminado: 0.0 s. No se eliminó música audible ni se hizo un remix.
+
+Comet Halley — Stellardrone
+Página del autor: https://stellardrone.bandcamp.com/album/light-years
+Descarga: https://archive.org/download/stasis017/07_comet_halley.mp3
+Archivo: assets/audio/comet-halley.mp3
+Licencia: CC BY 4.0
+Adaptación: MP3 160 kbps/44,1 kHz; ajuste de nivel -0.67 dB.
+Relleno silencioso final eliminado: 0.0 s. No se eliminó música audible ni se hizo un remix.
+
+A Kind Of Hope — Scott Buckley
+Página del autor: https://www.scottbuckley.com.au/library/a-kind-of-hope/
+Descarga: https://www.scottbuckley.com.au/library/wp-content/uploads/2022/10/AKindOfHope.mp3
+Archivo: assets/audio/a-kind-of-hope.mp3
+Licencia: CC BY 4.0
+'A Kind Of Hope' by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+Adaptación: MP3 160 kbps/44,1 kHz; ajuste de nivel -0.46 dB.
+Relleno silencioso final eliminado: 0.0 s. No se eliminó música audible ni se hizo un remix.
+
+Ultra Deep Field — Stellardrone
+Página del autor: https://stellardrone.bandcamp.com/album/light-years
+Descarga: https://archive.org/download/stasis017/08_ultra_deep_field.mp3
+Archivo: assets/audio/ultra-deep-field.mp3
+Licencia: CC BY 4.0
+Adaptación: MP3 160 kbps/44,1 kHz; ajuste de nivel -0.5 dB.
+Relleno silencioso final eliminado: 0.0 s. No se eliminó música audible ni se hizo un remix.
+
+Signal to Noise — Scott Buckley
+Página del autor: https://www.scottbuckley.com.au/library/signal-to-noise/
+Descarga: https://www.scottbuckley.com.au/library/wp-content/uploads/2020/04/sb_signaltonoise.mp3
+Archivo: assets/audio/signal-to-noise.mp3
+Licencia: CC BY 4.0
+'Signal to Noise' by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+Adaptación: MP3 160 kbps/44,1 kHz; ajuste de nivel -0.5 dB.
+Relleno silencioso final eliminado: 0.0 s. No se eliminó música audible ni se hizo un remix.
+
+Ascension — Scott Buckley
+Página del autor: https://www.scottbuckley.com.au/library/ascension/
+Descarga: https://www.scottbuckley.com.au/library/wp-content/uploads/2019/02/sb_ascension.mp3
+Archivo: assets/audio/ascension.mp3
+Licencia: CC BY 4.0
+'Ascension' by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+Adaptación: MP3 160 kbps/44,1 kHz; ajuste de nivel 0.47 dB.
+Relleno silencioso final eliminado: 0.0 s. No se eliminó música audible ni se hizo un remix.
+
+Messier 45 — Stellardrone
+Página del autor: https://stellardrone.bandcamp.com/album/light-years
+Descarga: https://archive.org/download/stasis017/10_messier_45.mp3
+Archivo: assets/audio/messier-45.mp3
+Licencia: CC BY 4.0
+Adaptación: MP3 160 kbps/44,1 kHz; ajuste de nivel -0.51 dB.
+Relleno silencioso final eliminado: 0.0 s. No se eliminó música audible ni se hizo un remix.
+
+Hiraeth — Scott Buckley
+Página del autor: https://www.scottbuckley.com.au/library/hiraeth/
+Descarga: https://www.scottbuckley.com.au/library/wp-content/uploads/2020/06/sb_hiraeth.mp3
+Archivo: assets/audio/hiraeth.mp3
+Licencia: CC BY 4.0
+'Hiraeth' by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au
+Adaptación: MP3 160 kbps/44,1 kHz; ajuste de nivel -0.58 dB.
+Relleno silencioso final eliminado: 0.0 s. No se eliminó música audible ni se hizo un remix.

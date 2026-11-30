@@ -26,9 +26,9 @@
     <script defer src="physics.js?v=2.1-worlds-172e13832083"></script>
     <script defer src="navigation.js?v=2.0-11aeea826f96"></script>
     <script defer src="compatible-renderer.js?v=2.0-11aeea826f96"></script>
-    <link rel="stylesheet" href="experience.css?v=2.1-worlds-172e13832083" />
+    <link rel="stylesheet" href="experience.css?v=2.1-music-8860fbe7ca6b" />
     <script defer src="stellar-data.js?v=2.0-11aeea826f96"></script>
-    <script defer src="ambient-music.js?v=2.0-11aeea826f96"></script>
+    <script defer src="ambient-music.js?v=2.1-music-8860fbe7ca6b"></script>
     <script defer src="stellar-presets.js?v=2.0-11aeea826f96"></script>
     <script defer src="stellar-renderer.js?v=2.1-worlds-172e13832083"></script>
     <script defer src="size-comparison.js?v=2.1-worlds-172e13832083"></script>
@@ -187,12 +187,12 @@
             ><label
               ><input id="regions" type="checkbox" />Marcar regiones</label
             ><label
-              ><input id="milky-way" type="checkbox" />Mostrar Vía Láctea</label
+              ><input id="milky-way" type="checkbox" checked />Mostrar Vía Láctea</label
             >
           </div>
           <div id="milky-way-settings" class="milky-way-settings" hidden>
             <label for="milky-way-style">Estilo del cielo</label>
-            <select id="milky-way-style"><option value="natural">Natural · banda galáctica</option><option value="blue">Azulado · estilo original</option></select>
+            <select id="milky-way-style"><option value="natural" selected>Natural · banda galáctica</option><option value="blue">Azulado · estilo original</option></select>
             <label for="milky-way-quality">Detalle de la Vía Láctea</label>
             <select id="milky-way-quality">
               <option value="auto">Automático</option>
@@ -225,12 +225,12 @@
             <summary>Ajustes de experiencia</summary>
             <div class="experience-options">
               <section id="music-player" class="music-player" aria-label="Reproductor de música">
-                <div class="music-heading"><div><span class="music-label">MÚSICA AMBIENTAL</span><strong id="music-title" aria-live="polite">Eternity</strong></div><span id="music-position">1 / 5</span></div>
+                <div class="music-heading"><div><span class="music-label">MÚSICA AMBIENTAL</span><strong id="music-title" aria-live="polite">Eternity</strong><span id="music-mood">Calma · inmensidad</span></div><span id="music-position">1 / 14</span></div>
                 <div class="music-controls"><button id="music-prev" type="button" aria-label="Canción anterior">Anterior</button><button id="music-toggle" type="button" aria-pressed="false">Reproducir</button><button id="music-next" type="button" aria-label="Canción siguiente">Siguiente</button></div>
                 <div class="music-timeline"><span id="music-elapsed">0:00</span><input id="music-progress" type="range" min="0" max="1000" step="1" value="0" aria-label="Posición de la canción" disabled /><span id="music-duration">0:00</span></div>
                 <label class="music-volume-row" for="music-volume">Volumen <input id="music-volume" type="range" min="0" max="100" value="35" /><output id="music-volume-value" for="music-volume">35 %</output></label>
                 <p id="music-status" role="status">En pausa · MP3 local</p>
-                <p class="music-credit"><a href="https://stellardrone.bandcamp.com/album/light-years" target="_blank" rel="noopener noreferrer">Stellardrone · Light Years</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+                <p class="music-credit"><a id="music-credit-artist" href="https://stellardrone.bandcamp.com/album/light-years" target="_blank" rel="noopener noreferrer">Eternity — Stellardrone</a> · <a id="music-credit-license" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
                 <audio id="music-audio" preload="none"></audio>
               </section>
               <button id="comparison-settings-open" type="button">Comparar tamaños</button>
