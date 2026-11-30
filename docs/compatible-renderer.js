@@ -4,12 +4,14 @@
 (function (root) {
   "use strict";
   class CompatibleRenderer {
-    constructor() {
+    constructor({ maxTextureSize = 4096, mobile = false } = {}) {
       this.domElement = document.createElement("canvas");
       this.context = this.domElement.getContext("2d", { alpha: false });
       if (!this.context)
         throw Error("Este navegador no ofrece WebGL ni Canvas 2D.");
-      this.capabilities = { getMaxAnisotropy: () => 1 };
+      this.capabilities = { getMaxAnisotropy: () => 1, maxTextureSize };
+      this.mobile = mobile;
+      this.surfaceDisks = new WeakMap();
       this.mode = "compatible";
       this.width = 1;
       this.height = 1;
@@ -30,23 +32,202 @@
         this.domElement.height = this.height;
       }
     }
-    texture(image) {
+    texture(image, maximum = 1024) {
       if (!image || !image.width || !image.height) return null;
-      if (this.images.has(image)) return this.images.get(image);
+      const limit = Math.min(image.width, maximum);
+      let levels = this.images.get(image);
+      if (!levels) {
+        levels = new Map();
+        this.images.set(image, levels);
+      }
+      if (levels.has(limit)) return levels.get(limit);
       try {
         const c = document.createElement("canvas"),
-          scale = Math.min(1, 1024 / image.width);
+          scale = limit / image.width;
         c.width = Math.round(image.width * scale);
         c.height = Math.round(image.height * scale);
         const x = c.getContext("2d", { willReadFrequently: true });
         x.drawImage(image, 0, 0, c.width, c.height);
         const result = x.getImageData(0, 0, c.width, c.height);
-        this.images.set(image, result);
+        levels.set(limit, result);
         return result;
       } catch (_) {
-        this.images.set(image, null);
+        levels.set(limit, null);
         return null;
       }
+    }
+    sample(texture, u, v, out) {
+      const w = texture.width,
+        h = texture.height,
+        data = texture.data;
+      const x = u * w - 0.5,
+        y = Math.max(0, Math.min(h - 1, v * h - 0.5)),
+        ix = Math.floor(x),
+        iy = Math.floor(y),
+        fx = x - ix,
+        fy = y - iy;
+      const x0 = ((ix % w) + w) % w,
+        x1 = (x0 + 1) % w,
+        y1 = Math.min(h - 1, iy + 1);
+      const a = (iy * w + x0) * 4,
+        b = (iy * w + x1) * 4,
+        c = (y1 * w + x0) * 4,
+        d = (y1 * w + x1) * 4;
+      for (let k = 0; k < 3; k++)
+        out[k] =
+          (1 - fy) * ((1 - fx) * data[a + k] + fx * data[b + k]) +
+          fy * ((1 - fx) * data[c + k] + fx * data[d + k]);
+    }
+    // Ray/sphere sampling of the visible rectangle. A tiny whole-globe sprite
+    // stretched across a close-up loses detail even when the source map is4K.
+    surfaceDisk(mesh, camera, sun, center, radius, projected, pixels) {
+      const T = THREE,
+        eye = camera.position.clone().sub(center),
+        distance = eye.length();
+      if (distance <= radius) return;
+      const bound =
+        ((pixels * distance) /
+          Math.sqrt(distance * distance - radius * radius)) *
+        1.25;
+      const left = Math.max(0, Math.floor(projected.x - bound)),
+        top = Math.max(0, Math.floor(projected.y - bound));
+      const rw = Math.min(this.width, Math.ceil(projected.x + bound)) - left,
+        rh = Math.min(this.height, Math.ceil(projected.y + bound)) - top;
+      if (rw <= 0 || rh <= 0) return;
+      const budget = this.mobile ? 98304 : 196608,
+        scale = Math.min(1, Math.sqrt(budget / (rw * rh)));
+      const width = Math.max(1, Math.ceil(rw * scale)),
+        height = Math.max(1, Math.ceil(rh * scale));
+      let disk = this.surfaceDisks.get(mesh);
+      if (!disk || disk.width !== width || disk.height !== height) {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        disk = {
+          canvas,
+          ctx,
+          width,
+          height,
+          image: ctx.createImageData(width, height),
+        };
+        this.surfaceDisks.set(mesh, disk);
+      }
+      const color = this.texture(
+        mesh.material.map?.image,
+        this.capabilities.maxTextureSize,
+      );
+      const normal = this.texture(
+        mesh.material.normalMap?.image,
+        Math.min(2048, this.capabilities.maxTextureSize),
+      );
+      const rotation = new T.Matrix4().makeRotationFromQuaternion(
+        mesh.getWorldQuaternion(new T.Quaternion()).invert(),
+      ).elements;
+      const m = camera.matrixWorld.elements,
+        projection = camera.projectionMatrix.elements,
+        light = sun.clone().sub(center).normalize();
+      const raw = new Float32Array(3),
+        norm = new Float32Array(3),
+        data = disk.image.data,
+        c = eye.lengthSq() - radius * radius;
+      const atmosphere = mesh.parent.children.find(
+          (n) => n.visible && n.material?.uniforms?.tint,
+        ),
+        profile = atmosphere?.userData.profile,
+        tint = atmosphere?.material.uniforms.tint.value;
+      const base = mesh.material.color,
+        exposure = mesh.userData.photometry?.surfaceExposure ?? 1,
+        gain = mesh.userData.atmosphereGain || 1;
+      data.fill(0);
+      for (let row = 0; row < height; row++) {
+        const sy =
+          (1 - (2 * (top + ((row + 0.5) * rh) / height)) / this.height) /
+          projection[5];
+        for (let col = 0; col < width; col++) {
+          const sx =
+            ((2 * (left + ((col + 0.5) * rw) / width)) / this.width - 1) /
+            projection[0];
+          const dx = m[0] * sx + m[4] * sy - m[8],
+            dy = m[1] * sx + m[5] * sy - m[9],
+            dz = m[2] * sx + m[6] * sy - m[10];
+          const a = dx * dx + dy * dy + dz * dz,
+            b = eye.x * dx + eye.y * dy + eye.z * dz,
+            discriminant = b * b - a * c;
+          if (discriminant < 0) continue;
+          const t = (-b - Math.sqrt(discriminant)) / a;
+          if (t <= 0) continue;
+          const nx = (eye.x + t * dx) / radius,
+            ny = (eye.y + t * dy) / radius,
+            nz = (eye.z + t * dz) / radius;
+          const lx = rotation[0] * nx + rotation[4] * ny + rotation[8] * nz,
+            ly = rotation[1] * nx + rotation[5] * ny + rotation[9] * nz,
+            lz = rotation[2] * nx + rotation[6] * ny + rotation[10] * nz;
+          const lon = Math.atan2(-lz, lx),
+            u = lon / (2 * Math.PI) + 0.5,
+            v = Math.acos(Math.max(-1, Math.min(1, ly))) / Math.PI;
+          let red = base.r * 255,
+            green = base.g * 255,
+            blue = base.b * 255,
+            dot = nx * light.x + ny * light.y + nz * light.z;
+          if (color) {
+            this.sample(color, u, v, raw);
+            red = raw[0];
+            green = raw[1];
+            blue = raw[2];
+          }
+          if (normal) {
+            this.sample(normal, u, v, norm);
+            const tx =
+                (norm[0] / 127.5 - 1) * (mesh.material.normalScale?.x ?? 1),
+              ty = (norm[1] / 127.5 - 1) * (mesh.material.normalScale?.y ?? 1),
+              tz = norm[2] / 127.5 - 1;
+            const sn = Math.sin(lon),
+              co = Math.cos(lon),
+              cl = Math.sqrt(Math.max(0, 1 - ly * ly));
+            const ax = -sn * tx - ly * co * ty + lx * tz,
+              ay = cl * ty + ly * tz,
+              az = -co * tx + ly * sn * ty + lz * tz,
+              length = Math.hypot(ax, ay, az) || 1;
+            const wx =
+                (rotation[0] * ax + rotation[1] * ay + rotation[2] * az) /
+                length,
+              wy =
+                (rotation[4] * ax + rotation[5] * ay + rotation[6] * az) /
+                length,
+              wz =
+                (rotation[8] * ax + rotation[9] * ay + rotation[10] * az) /
+                length;
+            dot = wx * light.x + wy * light.y + wz * light.z;
+          }
+          const shade = (0.035 + 0.965 * Math.max(0, dot)) * exposure,
+            at = (row * width + col) * 4;
+          const viewCos = Math.max(
+            0,
+            -(nx * dx + ny * dy + nz * dz) / Math.sqrt(a),
+          );
+          const air = profile
+            ? Visuals.atmosphereAlpha(
+                viewCos,
+                nx * light.x + ny * light.y + nz * light.z,
+                profile,
+              )
+            : 0;
+          data[at] = red * shade * gain + (tint?.r || 0) * air * 255;
+          data[at + 1] = green * shade * gain + (tint?.g || 0) * air * 255;
+          data[at + 2] = blue * shade * gain + (tint?.b || 0) * air * 255;
+          data[at + 3] = 255;
+        }
+      }
+      disk.ctx.putImageData(disk.image, 0, 0);
+      this.context.drawImage(disk.canvas, left, top, rw, rh);
+      mesh.userData.sampledSurfaceWidth = color?.width || 0;
+      mesh.userData.surfaceRasterWidth = width;
+      mesh.userData.surfaceRasterHeight = height;
+      this.domElement.dataset.surfaceBody = mesh.userData.id;
+      this.domElement.dataset.sampledWidth = String(color?.width || 0);
+      this.domElement.dataset.rasterWidth = String(width);
+      this.domElement.dataset.rasterHeight = String(height);
     }
     project(v, camera) {
       const p = v.clone().project(camera);
@@ -223,6 +404,10 @@
         );
         x.fill();
         x.globalAlpha = 1;
+        return;
+      }
+      if (["mars", "mercury"].includes(mesh.userData.id) && pixels >= 2) {
+        this.surfaceDisk(mesh, camera, sun, center, r, projected, pixels);
         return;
       }
       if (pixels < 0.2) return;

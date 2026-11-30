@@ -22,7 +22,12 @@
     $("announcement").textContent = s;
   };
   try {
-    if (!window.THREE || !window.Astronomy || !window.Catalog)
+    if (
+      !window.THREE ||
+      !window.Astronomy ||
+      !window.Catalog ||
+      !window.TextureAssets
+    )
       throw Error(
         "Faltan archivos de la aplicación. Extraé y copiá el proyecto completo, conservando la carpeta docs.",
       );
@@ -94,7 +99,10 @@
       });
       Q.renderer = "webgl";
     } catch (_) {
-      renderer = new CompatibleRenderer();
+      renderer = new CompatibleRenderer({
+        maxTextureSize: touch ? 2048 : 4096,
+        mobile: touch,
+      });
       Q.renderer = "compatible";
     }
     renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.5 : 2));
@@ -296,6 +304,8 @@
         if (changed) node.material.needsUpdate = true;
       });
       m.surfaceMap = m.cloudMap = null;
+      m.surfaceSourceWidth = 0;
+      m.surfaceSourceFile = "";
       trimTextures();
     }
     function replaceSurface(m, files) {
@@ -342,11 +352,20 @@
       m.surfaceKey = key;
       const token = m.surfaceToken;
       m.surfaceLoading = true;
+      if (detailed && ["mars", "mercury"].includes(m.body.id)) {
+        $("lunar-status").textContent = `Cargando ${size / 1024}K…`;
+        $("lunar-status").dataset.loadedWidth = "0";
+        $("lunar-status").dataset.loadedFile = "";
+      }
       Promise.all(
         jobs.map(async (job, i) => {
           const tex = await loadTexture(files[i]);
           if (m.surfaceToken !== token) return;
           job.fn(tex);
+          if (job.file === m.body.texture) {
+            m.surfaceSourceWidth = tex.image?.width || 0;
+            m.surfaceSourceFile = files[i];
+          }
           Q.textures[job.file] = "loaded";
         }),
       )
@@ -355,8 +374,15 @@
             m.surfaceToken === token &&
             detailed &&
             ["mars", "mercury"].includes(m.body.id)
-          )
-            $("lunar-status").textContent = `${size / 1024}K · mapa de misión`;
+          ) {
+            const actual = m.surfaceSourceWidth || 0;
+            $("lunar-status").textContent =
+              `${actual / 1024}K global · cargado`;
+            $("lunar-status").dataset.loadedWidth = String(actual);
+            $("lunar-status").dataset.loadedFile = m.surfaceSourceFile || "";
+            $("lunar-status").title =
+              `Mapa global cargado: ${actual} × ${actual / 2} píxeles; ≈${((2 * Math.PI * m.body.radius) / actual).toFixed(2)} km/píxel en el ecuador. El detalle de un mapa global tiene un límite al acercarse.`;
+          }
         })
         .catch((e) => {
           if (m.surfaceToken === token && e.name !== "AbortError") {
@@ -2461,6 +2487,16 @@
           0,
         ),
         selectedFiles: [...(models.get(selected)?.surfaceFiles || [])],
+      },
+      surfaceDetail: {
+        file: models.get(selected)?.surfaceSourceFile,
+        sourceWidth: models.get(selected)?.mesh.material.map?.image?.width || 0,
+        sampledWidth:
+          models.get(selected)?.mesh.userData.sampledSurfaceWidth || null,
+        rasterWidth:
+          models.get(selected)?.mesh.userData.surfaceRasterWidth || null,
+        rasterHeight:
+          models.get(selected)?.mesh.userData.surfaceRasterHeight || null,
       },
       lunarNormalMapType: models.get("m301")?.mesh.material.normalMapType,
       lunarDetail: models.get("m301")?.lunar
