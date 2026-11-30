@@ -37,11 +37,13 @@
     <script defer src="sky-catalog.js?v=2.1-sky-2b1a66473e01"></script>
     <script defer src="sky-view.js?v=2.2-99a89ab01b0c"></script>
     <script defer src="sky-field.js?v=2.1-f14169014b8d"></script>
-    <script defer src="milky-way.js?v=2.2-milky-542176c307c4"></script>
+    <script defer src="milky-way.js?v=2.3-credits-af06aa44202b"></script>
     <script defer src="sky-shortcuts.js?v=2.2-99a89ab01b0c"></script>
     <script defer src="focus-dock.js?v=2.1-worlds-172e13832083"></script>
     <script defer src="auroras.js?v=2.2-99a89ab01b0c"></script>
-    <script defer src="app.js?v=2.2-quality-97cecea30ff3"></script>
+    <script defer src="credits.js?v=2.3-credits-af06aa44202b"></script>
+    <link rel="stylesheet" href="credits.css?v=2.3-credits-af06aa44202b" />
+    <script defer src="app.js?v=2.3-credits-af06aa44202b"></script>
     <script defer src="mobile-layout.js?v=2.2-99a89ab01b0c"></script>
   </head>
   <body>
@@ -55,7 +57,7 @@
       <div>
         <a href="https://facusecx.github.io/" target="_blank" rel="noopener"
           >Portafolio</a
-        ><button id="help">Cómo navegar</button>
+        ><button id="help" aria-label="Cómo navegar">Cómo navegar</button><button id="show-credits" type="button">Créditos</button>
       </div>
     </header>
     <main>
@@ -135,6 +137,19 @@
               <div id="sky-picker" hidden><label><span id="sky-target-label">Elegir constelación</span><select id="sky-target"></select></label></div>
             </div>
           </div>
+          <section id="credits-overlay" role="dialog" aria-modal="true" aria-labelledby="credits-title" hidden>
+            <h2 id="credits-title" class="sr-only">Créditos del Planetario Solar</h2>
+            <div class="credits-top"><span>PLANETARIO SOLAR · CRÉDITOS</span><button id="credits-close" type="button" aria-label="Volver al planetario" title="Volver al planetario">×</button></div>
+            <div id="credits-roll"><div id="credits-text"></div></div>
+            <div id="credits-end" hidden><p>GRACIAS POR EXPLORAR</p><strong>FacuSecX</strong><a href="https://github.com/FacuSecX" target="_blank" rel="noopener noreferrer">github.com/FacuSecX</a><blockquote id="credits-final-quote">Somos parte del cosmos. Nuestra curiosidad nos lleva más lejos.</blockquote><svg class="credits-heart" viewBox="0 0 120 110" role="img" aria-label="Corazón"><defs><linearGradient id="credits-heart-color" x1="10" y1="10" x2="105" y2="105" gradientUnits="userSpaceOnUse"><stop stop-color="#9fc7ff"/><stop offset=".5" stop-color="#e1c8ff"/><stop offset="1" stop-color="#aa86eb"/></linearGradient></defs><path class="credits-heart-trace" pathLength="1" d="M60 99C50 90 13 67 13 40C13 19 38 11 52 27L60 37L68 27C82 11 107 19 107 40C107 67 70 90 60 99Z"/></svg></div>
+            <div class="credits-bottom"><p id="credits-audio-status" role="status">Eternity · Stellardrone</p><div class="credits-controls">
+              <button id="credits-pause" type="button" aria-label="Pausar créditos" title="Pausar créditos">Ⅱ</button>
+              <button id="credits-mute" type="button" aria-pressed="false" aria-label="Silenciar música" title="Silenciar música"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h5l5 4V5L8 9Z"/><path class="credits-sound" d="M17 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="credits-silent" d="m17 9 5 6m0-6-5 6"/></svg></button>
+              <button id="credits-sources" type="button">Fuentes completas</button><button id="credits-replay" type="button" title="Repetir créditos" aria-label="Repetir créditos" hidden>↻</button>
+              <span id="credits-time">0:00 / 1:45</span>
+            </div><progress id="credits-progress" max="1" value="0" aria-label="Progreso de los créditos"></progress></div>
+            <audio id="credits-audio" preload="none"></audio>
+          </section>
           <div class="flight-bar">
             <button id="free-camera" aria-pressed="false">Volar libre</button
             ><span id="camera-distance"></span>
@@ -213,7 +228,7 @@
             <small>Animación ilustrativa con brillo adaptado para explorar. Las emisiones UV, IR y de rayos X se distinguen como falso color. <a id="aurora-source" target="_blank" rel="noopener noreferrer">Observaciones y fuente</a></small>
           </div>
           <div class="flare-settings">
-            <label for="flare-gain">Intensidad del destello</label
+            <label for="flare-gain">Intensidad Brillo del sol</label
             ><input
               id="flare-gain"
               type="range"
@@ -625,7 +640,7 @@
       <footer>
         <span>FacuSecX · Planetario Solar</span
         ><a href="https://facusecx.github.io/">Portafolio</a>
-      </footer>
+      <button id="footer-credits" type="button">Créditos</button></footer>
     </main>
     <dialog id="help-dialog">
       <button data-close class="close" aria-label="Cerrar">×</button>
@@ -659,6 +674,12 @@
         En tamaños y distancias reales, los planetas se ven muy pequeños desde
         la vista general: es el comportamiento esperado.
       </p>
+    </dialog>
+    <dialog id="credits-sources-dialog" aria-labelledby="credits-sources-title">
+      <button id="credits-sources-close" type="button" class="close" aria-label="Cerrar fuentes">×</button>
+      <h2 id="credits-sources-title">Fuentes y atribuciones</h2>
+      <p>Autores, equipos, licencias y procedencia de los recursos incorporados al proyecto.</p>
+      <div id="credits-source-list"></div>
     </dialog>
     <dialog id="photo-dialog">
       <button data-close class="close" aria-label="Cerrar fotografía">×</button>

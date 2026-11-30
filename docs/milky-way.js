@@ -29,7 +29,8 @@
       else {
         const material=new T.ShaderMaterial({
           uniforms:{skyMap:{value:null},galactic:{value:this.basis},skyGain:{value:gain},blueStyle:{value:0},blurRadius:{value:0}},
-          vertexShader:"varying vec3 ray;void main(){ray=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+          // Keep the sky on the far plane even when close-up cameras use a tiny near plane.
+          vertexShader:"varying vec3 ray;void main(){ray=position;vec4 clip=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=clip.xyww;}",
           fragmentShader:`uniform sampler2D skyMap;uniform mat3 galactic;uniform float skyGain,blueStyle,blurRadius;varying vec3 ray;
             void main(){vec3 g=normalize(galactic*normalize(ray));
               vec2 uv=vec2(.5-atan(g.y,g.x)/6.28318530718,.5+asin(clamp(g.z,-1.,1.))/3.14159265359);
