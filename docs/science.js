@@ -98,6 +98,7 @@
     m606: 0.22,
   };
   function habitability(b) {
+    if (b.habitability) return b.habitability;
     if (life[b.id]) return life[b.id];
     if (["jupiter", "saturn", "uranus", "neptune"].includes(b.id))
       return {

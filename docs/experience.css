@@ -290,7 +290,7 @@
 /* Ficha de consulta: legible sin ocupar el panel lateral completo. */
 #focus-body-info[hidden]{display:none!important}
 #focus-body-info{display:none}
-.scene-card.focus-mode>#focus-body-info{display:block;position:absolute;right:max(12px,env(safe-area-inset-right));top:76px;z-index:7;box-sizing:border-box;width:258px;max-width:calc(100% - 24px);max-height:calc(100% - 160px);overflow:auto;overscroll-behavior:contain;padding:13px 14px 10px;border:1px solid #ad93ce99;border-radius:14px;background:#111422ed;color:#f1edf8;box-shadow:0 8px 30px #0009;backdrop-filter:blur(5px);font-size:12px;line-height:1.4;text-shadow:0 1px 2px #0006}
+.scene-card.focus-mode>#focus-body-info{display:block;position:absolute;right:max(12px,env(safe-area-inset-right));top:76px;z-index:7;box-sizing:border-box;width:258px;max-width:calc(100% - 24px);max-height:calc(100% - 160px);overflow:auto;overscroll-behavior:contain;padding:13px 14px 10px;border:1px solid #ad93ce99;border-radius:14px;background:rgba(17,20,34,.78);color:#f1edf8;box-shadow:0 8px 30px #0009;backdrop-filter:blur(5px);font-size:12px;line-height:1.4;text-shadow:0 1px 2px #0006}
 #focus-body-info>header{display:flex;align-items:start;justify-content:space-between;gap:8px;padding:0 0 9px;border:0;background:transparent}
 #focus-body-info>header>div{display:block}
 #focus-body-kind{color:#c4b7d8;font-size:10px}

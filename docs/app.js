@@ -46,6 +46,7 @@
         b.texture = surface.texture;
         b.normal = surface.normal;
         b.cloudTexture = surface.cloudTexture;
+        b.nightTexture = surface.nightTexture;
         b.dem = surface.dem;
       }
     }
@@ -330,7 +331,7 @@
       m.axis.traverse((node) => {
         if (!node.material) return;
         let changed = false;
-        for (const key of ["map", "normalMap", "bumpMap", "alphaMap"])
+        for (const key of ["map", "normalMap", "bumpMap", "alphaMap", "emissiveMap"])
           if (node.material[key]?.userData.assetFile) {
             node.material[key] = null;
             if (key === "alphaMap") {
@@ -341,6 +342,7 @@
           }
         if (changed) node.material.needsUpdate = true;
       });
+      m.nightLights?.clear();
       m.surfaceMap = m.cloudMap = null;
       m.surfaceSourceWidth = 0;
       m.surfaceSourceFile = "";
@@ -758,6 +760,8 @@
         mat.needsUpdate = true;
       });
       if (b.id === "earth") {
+        m.nightLights = new EarthNightLights(m);
+        texture(b.nightTexture, tex => m.nightLights.setMap(tex));
         const clouds = new T.Mesh(
           sphere,
           new T.MeshStandardMaterial({
@@ -1149,7 +1153,7 @@
           ? `Satélite natural de ${pb.get(b.parent).name}, registrado por JPL como ${b.name}. ${b.a && b.period ? `Su órbita media tiene un semieje de ${number(b.a)} km y un período de ${number(b.period)} días.` : "La información observacional disponible es limitada."}`
           : "");
       $("fact-radius").textContent = b.radius
-        ? number(b.radius) + " km"
+        ? (b.radiusEstimated ? "≈ " : "") + number(b.radius) + " km"
         : "Sin radio medido en estas referencias";
       $("fact-rotation").textContent = b.rotation
         ? number(Math.abs(b.rotation)) +
@@ -1193,6 +1197,7 @@
         flags.push("Superficie ilustrativa");
       if (b.orbit) flags.push("Órbita aproximada");
       if (!b.radius) flags.push("Tamaño ilustrativo");
+      else if (b.radiusEstimated) flags.push("Tamaño estimado");
       if (b.locked) flags.push("Rotación acoplada");
       $("body-badges").replaceChildren(
         ...flags.map((s) => {
@@ -1456,7 +1461,7 @@
       $("focus-body-name").textContent = b.name;
       $("focus-body-kind").textContent = b.parent ? "Luna de " + pb.get(b.parent).name : b.type;
       const rows = [
-        ["Radio", b.radius ? number(b.radius) + " km" : null],
+        ["Radio", b.radius ? (b.radiusEstimated ? "≈ " : "") + number(b.radius) + " km" : null],
         ["Temperatura", b.temperature],
         ["Presión", b.pressure],
         ["Atmósfera", b.atmosphere],
@@ -2219,6 +2224,7 @@
               .normalize()
               .transformDirection(camera.matrixWorldInverse);
         }
+        m.nightLights?.update(positions.get("sun") || new T.Vector3(), $("city-lights").checked, performance.now());
       }
     }
     function solarDistanceAu() {
@@ -2648,6 +2654,7 @@
             segments: models.get("m301").lunar.segments,
           }
         : null,
+      nightLights: models.get("earth")?.nightLights?.getState() || null,
       clouds: models.get("earth")?.atmospheres.filter(at=>at.material.alphaMap).map(at=>({visible:at.visible,width:at.material.alphaMap.image?.width||0,ready:at.userData.ready})),
       atmosphereProfile: Visuals.atmospheres[selected],
       flare: Q.flare,
@@ -2687,6 +2694,22 @@
       !milkyWay.loading &&
       !models.get(selected)?.surfaceLoading &&
       (selected !== "m301" || !models.get("m301")?.lunar?.loading);
+    if (qa) {
+      Q.viewSurface = (id,latitude,longitude,multiples=4.5) => {
+        go(id); flight=null; freeCamera=false;
+        const m=models.get(id),a=SurfaceAnchors.sample(m.mesh.geometry,latitude,longitude,m.body.surface?.centerLongitude||0);
+        m.axis.updateWorldMatrix(true,false);
+        const outward=a.point.clone().normalize().applyQuaternion(m.axis.getWorldQuaternion(new T.Quaternion()));
+        target.copy(m.group.position);distance=goalDistance=m.radius*multiples;
+        yaw=goalYaw=Math.atan2(outward.x,outward.z);pitch=goalPitch=-Math.asin(outward.y);
+      };
+      Q.nightAt = (latitude,longitude) => {
+        const m=models.get("earth");if(!m?.nightLights)return null;
+        const a=SurfaceAnchors.sample(m.mesh.geometry,latitude,longitude,0),cos=a.point.clone().normalize().dot(m.nightLights.data.direction);
+        const world=m.axis.localToWorld(a.point.clone()),screen=project(world);
+        return {latitude,longitude,uv:a.uv,solarCos:cos,solarAltitude:Math.asin(Math.max(-1,Math.min(1,cos)))*180/Math.PI,visibility:EarthNightLights.visibility(cos),screen};
+      };
+    }
     if (qa)
       Q.observeSun = (id, offsetDegrees = 0, eclipse = false) => {
         go(id);

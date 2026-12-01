@@ -779,7 +779,21 @@ window.SurfaceMaps={
     "normalSource": "https://www.solarsystemscope.com/textures/download/8k_earth_normal_map.tif",
     "processing": "Reducción y conversión JPEG/WebP. Normales renormalizadas tras reducirlas. No se añadieron detalles artificiales.",
     "cloudTexture": "clouds.jpg",
-    "cloudSource": "https://www.solarsystemscope.com/textures/download/8k_earth_clouds.jpg"
+    "cloudSource": "https://www.solarsystemscope.com/textures/download/8k_earth_clouds.jpg",
+    "nightTexture": "maps/earth/night-lights.png",
+    "nightLights": {
+      "source": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/",
+      "credit": "NASA Earth Observatory / NASA Goddard; NASA/NOAA Suomi NPP VIIRS, Black Marble 2016.",
+      "referenceYear": 2016,
+      "centerLongitude": 0,
+      "derivedFiles": {
+        "maps/earth/earth-night-512.webp": "44a0466de65d596e3818ad7764b1297678f9fa38670029ef76934c2b0b2b06f1",
+        "maps/earth/earth-night-1080.webp": "15f8bd8040e70684e7699fa6c1af92fecc6ba848480d2d07a3988885e5ff81c3",
+        "maps/earth/earth-night-2048.webp": "2224d65bbae31c840ae61579a3560a660133e500b7c8c0b9c217648650b6fb15",
+        "maps/earth/earth-night-4096.webp": "bfb9e07f8da63dcbb8e8a818218a5aba3b2f69585f2d2a5997dd747e766e5e98",
+        "maps/earth/earth-night-8192.webp": "05b37b119d0270499aca8948a24eaffe0c6ffaaf1d826f530310859ddf83a26e"
+      }
+    }
   },
   "mercury": {
     "id": "mercury",

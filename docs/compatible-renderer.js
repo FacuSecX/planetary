@@ -127,6 +127,10 @@
       const m = camera.matrixWorld.elements,
         projection = camera.projectionMatrix.elements,
         light = sun.clone().sub(center).normalize();
+      const nightState=mesh.userData.nightLights,
+        night=this.texture(mesh.material.emissiveMap?.image,this.capabilities.maxTextureSize),
+        cloud=this.texture(nightState?.clouds?.image,Math.min(2048,this.capabilities.maxTextureSize)),
+        urban=new Float32Array(3),cloudSample=new Float32Array(3);
       const raw = new Float32Array(3),
         norm = new Float32Array(3),
         data = disk.image.data,
@@ -213,9 +217,18 @@
                 profile,
               )
             : 0;
-          data[at] = red * shade * gain + (tint?.r || 0) * air * 255;
-          data[at + 1] = green * shade * gain + (tint?.g || 0) * air * 255;
-          data[at + 2] = blue * shade * gain + (tint?.b || 0) * air * 255;
+          let electric=0;
+          if(night&&nightState?.strength){
+            this.sample(night,u,v,urban);
+            const signal=urban[0]/255,t=Math.max(0,Math.min(1,(signal-.012)/.038));
+            const mask=EarthNightLights.visibility(nx*light.x+ny*light.y+nz*light.z);
+            let transmission=1;
+            if(cloud){this.sample(cloud,u,v,cloudSample);transmission-=nightState.cloudOpacity*cloudSample[1]/255;}
+            electric=255*Math.min(1,nightState.strength*Math.pow(Math.max(0,signal-.00392),1.25))*t*t*(3-2*t)*mask*transmission;
+          }
+          data[at] = red * shade * gain + (tint?.r || 0) * air * 255 + electric;
+          data[at + 1] = green * shade * gain + (tint?.g || 0) * air * 255 + electric*.83;
+          data[at + 2] = blue * shade * gain + (tint?.b || 0) * air * 255 + electric*.6;
           data[at + 3] = 255;
         }
       }
@@ -406,7 +419,7 @@
         x.globalAlpha = 1;
         return;
       }
-      if (["mars", "mercury"].includes(mesh.userData.id) && pixels >= 2) {
+      if (["mars", "mercury", "earth"].includes(mesh.userData.id) && pixels >= 2) {
         this.surfaceDisk(mesh, camera, sun, center, r, projected, pixels);
         return;
       }

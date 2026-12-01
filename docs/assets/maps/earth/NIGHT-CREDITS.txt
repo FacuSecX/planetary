@@ -1,0 +1,12 @@
+Earth city lights — NASA Black Marble 2016.
+Source: NASA Earth Observatory / NASA Goddard; VIIRS day-night band, Suomi NPP (NASA/NOAA).
+https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/
+Original: https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144897/BlackMarble_2016_3km_gray.jpg
+Source dimensions: 13500 x 6750; global equirectangular map, longitude -180..180, latitude +90..-90.
+Source SHA256: 3fbc8aae3529dc1ebfcf3aa9361bd3dfc11d19950a6af6d8ed2df61bd8b0134d
+Reference observation: 2016. This is a geographic reference composite, not a live electrical-grid feed.
+Derived assets: global 512, 1080, 2048, 4096 and 8192 pixel maps, Lanczos downsampling and lossless grayscale WebP.
+No invented city lights, geographic warping or changes to the existing daytime, relief or cloud maps.
+Runtime: illustrative warm emission, smooth solar-altitude mask from the simulated Sun, slight local glow.
+NASA imagery use: https://www.nasa.gov/nasa-brand-center/images-and-media/
+No endorsement by NASA or NOAA is implied.

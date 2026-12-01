@@ -1728,5 +1728,45 @@
     "mars_mercury": "Marte: textura original2K en PC/1K móvil, sin opciónHD. Mercurio conserva el perfil y mapas de v10.",
     "entrypoint": "index.html carga texture-assets.js antes de app.js; indicador basado en la imagen cargada, no solo en la opción elegida.",
     "compatibleMarsMercury": "Muestreo de la textura hasta4K en PC/2K móvil según nivel; proyección de la región visible por rayos de cámara, con raster acotado."
+  },
+  "earth_city_lights": {
+    "source": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/",
+    "referenceYear": 2016,
+    "credit": "NASA Earth Observatory / NASA Goddard; Suomi NPP VIIRS (NASA/NOAA)",
+    "processing": "Global grayscale reference; quality variants; warm runtime emission masked by the simulated Sun."
+  },
+  "body_facts_review_2026_12_01": {
+    "scope": "All 475 catalog entries; radius, temperature, pressure, atmosphere and habitability reviewed for missing values.",
+    "counts": {
+      "radius": 182,
+      "temperature": 11,
+      "pressure": 7,
+      "atmosphere": 2,
+      "habitability": 5
+    },
+    "radiusPolicy": "Only absent values filled from NASA/NSSDCA; explicitly approximate. For three published semiaxes use the volume-equivalent radius (a*b*c)^(1/3). Existing measured radii retained.",
+    "thermalPolicy": "Reference, regional and estimated temperatures retain qualifiers; Kelvin converted to Celsius. These are not live or globally uniform surface temperatures.",
+    "pressurePolicy": "Distinguish total references, species partial pressures, regional values and upper limits. Never substitute zero for unknown.",
+    "unknownPolicy": "Missing measurements and characterizations remain unknown. No percentage probability of life is invented.",
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/S0019103508003400",
+      "https://doi.org/10.1016/j.icarus.2016.09.019",
+      "https://doi.org/10.1029/2019JA027485",
+      "https://doi.org/10.1029/2022JE007432",
+      "https://doi.org/10.1051/0004-6361/202348460",
+      "https://doi.org/10.1051/0004-6361/202451599",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+      "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uraniansatfact.html",
+      "https://ntrs.nasa.gov/citations/20040142091",
+      "https://science.nasa.gov/missions/hubble/hubble-finds-oxygen-atmosphere-on-jupiters-moon-europa/",
+      "https://science.nasa.gov/photojournal/bizarre-temperatures-on-mimas/",
+      "https://science.nasa.gov/photojournal/iapetus-temperature-variation-map/",
+      "https://science.nasa.gov/wp-content/uploads/2024/02/rtg-study-d-99657-final-report-june-2017-export-marking-updated1.pdf",
+      "https://www.imcce.fr/news/mimas-ocean",
+      "https://www.jpl.nasa.gov/images/pia07004-iapetus-thermal-radiation-image/",
+      "https://www.nationalacademies.org/read/25357/chapter/3"
+    ]
   }
 }
