@@ -5,7 +5,7 @@
   class SkyShortcuts{
     constructor({sky,beforeOpen=()=>{}}){
       this.sky=sky;this.beforeOpen=beforeOpen;this.host=$("focus-sky-shortcuts");this.popup=$("focus-milky-popup");
-      this.layers=[{id:"atmospheres",label:"atmósferas"},{id:"photos",label:"fotografías reales"},{id:"regions",label:"regiones"},{id:"auroras",label:"auroras"}].map(layer=>({...layer,control:$(layer.id),button:$("focus-"+layer.id)}));
+      this.layers=[{id:"orbits",label:"órbitas"},{id:"atmospheres",label:"atmósferas"},{id:"photos",label:"fotografías reales"},{id:"regions",label:"regiones"},{id:"auroras",label:"auroras"}].map(layer=>({...layer,control:$(layer.id),button:$("focus-"+layer.id)}));
       for(const {control,button} of this.layers){
         button.addEventListener("click",()=>{if(control.disabled)return;this.close();control.checked=!control.checked;control.dispatchEvent(new Event("change",{bubbles:true}));});
         control.addEventListener("change",()=>this.sync());

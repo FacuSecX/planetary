@@ -1,0 +1,49 @@
+PLANETARIO SOLAR — ÓRBITAS Y ORIENTACIÓN
+Revisión: 2026-12-01
+
+Fuentes originales:
+- NASA/JPL Solar System Dynamics, Horizons: https://ssd.jpl.nasa.gov/horizons/
+- NASA/NAIF SPICE, efemérides SPK: https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/
+- IAU/NAIF pck00011: https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc
+- Parámetros gravitacionales DE440: https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/gm_de440.tpc
+- Astronomy Engine: Don Cross, MIT, docs/vendor/astronomy-LICENSE.txt.
+
+El archivo manifest.json identifica cada SPK fuente y sus cuerpos. Se conservan
+los polinomios Chebyshev originales, con cuantización acotada de los coeficientes
+no constantes. Cada segmento declara su cota de error en km. Los paquetes se
+cargan por año y sistema; las lunas menores se cargan por separado.
+
+Cobertura numérica de los paquetes: 2025-01-01 a 2049-12-31 UTC.
+Marco ICRF/J2000, kilómetros, posiciones geométricas simultáneas.
+El tiempo dinámico usa TT como aproximación a TDB (<2 ms de diferencia).
+Desde 2025 se adopta TAI-UTC=37 s, último valor conocido; no se predicen
+futuros segundos intercalares. Los cuatro planetas enanos adicionales usan
+vectores diarios de Horizons e interpolación cúbica de Hermite con velocidades.
+
+La orientación usa polos, meridianos y términos periódicos IAU/NAIF. La Tierra
+usa tiempo sideral, precesión y nutación mediante Astronomy Engine. Los mapas
+de nubes no predicen la meteorología ni la rotación diferencial atmosférica.
+
+Una elipse osculante representa la órbita tangente al estado actual JPL; su
+primer punto es la posición del cuerpo en el mismo instante simulado.
+Fuera de 2025–2049 se conserva el modelo aproximado anterior, identificado
+en el visor: no se presenta como una efeméride de lunas verificada.
+
+Limitaciones de observación:
+- S/2009 S1 no tiene efeméride suficiente: no se le inventa una posición.
+- Dafne usa el modelo analítico JPL SAT393. Horizons no ofrece una efeméride
+  numérica vigente posterior a enero de 2018 para ese satélite.
+- Para muchos satélites pequeños no se conocen polo y meridiano absolutos.
+- Hiperión y las lunas menores de Plutón tienen rotación compleja/caótica;
+  no se afirma disponer de una predicción cartográfica de su orientación.
+- Eris presenta períodos fotométricos discrepantes: no se mantiene 25,9 h
+  como una rotación verificada.
+
+Validación de esta revisión:
+475 cuerpos del catálogo examinados en 38 instantes distribuidos por todos
+los años cubiertos, incluyendo cambios de año y el 29 de febrero de 2028.
+17.860 comparaciones con CSPICE, más referencias independientes de Horizons.
+Las diferencias numéricas de empaquetado no representan la incertidumbre
+observacional de las órbitas originales.
+
+No se implica asociación ni respaldo de NASA, JPL, NAIF o la IAU.

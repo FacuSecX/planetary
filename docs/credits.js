@@ -29,7 +29,7 @@
    const small=document.createElement("p");small.textContent="AUTOR:";const name=document.createElement("h1");name.textContent="FacuSecX";section.append(small,name,link("github.com/FacuSecX","https://github.com/FacuSecX"));return section;
   }
   async load(){
-   if(!this.data){const response=await fetch(new URL("credits-data.json?v=c882d934c7fb",document.baseURI));if(!response.ok)throw Error("credits unavailable");this.data=await response.json();}
+   if(!this.data){const response=await fetch(new URL("credits-data.json?v=92625d83c93f",document.baseURI));if(!response.ok)throw Error("credits unavailable");this.data=await response.json();}
    return this.data;
   }
   setVolume(factor){this.volumeFactor=clamp(factor);if(this.audioGain){this.audio.volume=1;this.audioGain.gain.value=this.baseVolume*this.volumeFactor;}else this.audio.volume=this.baseVolume*this.volumeFactor;}
