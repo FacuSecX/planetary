@@ -73,6 +73,7 @@
       lastOrbitWall = 0,
       activePhoto = null,
       pinSeq = 0,
+      pinLayoutVersion = 0,
       pinEntries = [];
     const target = new T.Vector3(),
       positions = new Map(),
@@ -1766,37 +1767,20 @@
         : Math.max(r * 1.7, Math.min(r * 7, (km / b.radius) * r));
     }
     function pin(p, kind) {
-      const e = document.createElement("button");
-      e.className = kind === "photo" ? "photo-pin" : "region-pin";
-      e.title =
-        (p.title || p.name) + (kind === "photo" ? " · " + p.mission : "");
-      e.setAttribute("aria-label", e.title);
-      if (kind === "photo") {
-        const icon = document.createElement("span");
-        icon.innerHTML =
-          Science.icons[p.placement === "surface" ? "surface" : "orbital"];
-        const name = document.createElement("small");
-        name.textContent = p.mission;
-        e.append(icon, name);
-        e.onclick = () => openPhoto(p);
-      } else {
-        const dot = document.createElement("i"),
-          line = document.createElement("i"),
-          text = document.createElement("span");
-        dot.className = "region-dot";
-        line.className = "region-leader";
-        text.textContent = p.name;
-        e.append(dot, line, text);
-        e.onclick = () => window.open(p.source, "_blank", "noopener");
+      const e=document.createElement(kind==="region"?"div":"button"),entry={data:p,kind,element:e};
+      e.className=kind==="photo"?"photo-pin":"region-pin";
+      e.title=(p.title||p.name)+(kind==="photo"?" · "+p.mission:"");
+      if(kind==="photo"){
+        e.setAttribute("aria-label",e.title);
+        const icon=document.createElement("span"),name=document.createElement("small");
+        icon.innerHTML=Science.icons[p.placement==="surface"?"surface":"orbital"];name.textContent=p.mission;e.append(icon,name);e.onclick=()=>openPhoto(p);
+      }else{
+        const dot=document.createElement("i"),leader=document.createElementNS("http://www.w3.org/2000/svg","svg"),line=document.createElementNS("http://www.w3.org/2000/svg","line"),label=document.createElement("button");
+        dot.className="region-dot";leader.classList.add("region-leader");leader.setAttribute("aria-hidden","true");line.setAttribute("x1","0");line.setAttribute("y1","0");leader.append(line);
+        label.type="button";label.className="region-label";label.textContent=p.name;label.title=p.name;label.setAttribute("aria-label",p.name);label.onclick=()=>window.open(p.source,"_blank","noopener");
+        e.dataset.regionName=p.name;e.dataset.body=p.body;e.dataset.lat=String(p.lat);e.dataset.lon=String(p.lon);e.append(dot,leader,label);e.hidden=true;entry.label=label;entry.line=line;
       }
-      $("pins").append(e);
-      return {
-        data: p,
-        kind,
-        element: e,
-        width: e.offsetWidth,
-        height: e.offsetHeight,
-      };
+      $("pins").append(e);entry.width=e.offsetWidth;entry.height=e.offsetHeight;return entry;
     }
     async function refreshPins() {
       const seq = ++pinSeq;
@@ -1868,98 +1852,58 @@
     document
       .querySelectorAll("[data-region]")
       .forEach((e) => (e.onchange = refreshPins));
+    document.fonts?.ready.then(()=>{pinLayoutVersion++;});
+    function regionBox(pin,q,occupied) {
+      const e=pin.element;e.hidden=false;
+      if(pin.layoutVersion!==pinLayoutVersion){const w=pin.label.offsetWidth,h=pin.label.offsetHeight;if(w&&h){pin.width=w;pin.height=h;pin.layoutVersion=pinLayoutVersion;}}
+      const w=pin.width||Math.min(178,pin.data.name.length*7.3+14),h=pin.height||(touch?44:28);
+      const offsets=[[14,-h/2],[-w-14,-h/2],[-w/2,-h-14],[-w/2,14]],order=[pin.placement??0,...[0,1,2,3].filter(i=>i!==(pin.placement??0))];
+      for(const i of order){
+        const x=Math.max(3,Math.min(width-w-3,q.x+offsets[i][0])),y=Math.max(3,Math.min(height-h-3,q.y+offsets[i][1]));
+        if(q.x>x-7&&q.x<x+w+7&&q.y>y-7&&q.y<y+h+7)continue;
+        if(occupied.some(b=>x<b.x+b.w+8&&x+w+8>b.x&&y<b.y+b.h+6&&y+h+6>b.y))continue;
+        pin.placement=i;e.style.transform=`translate(${q.x}px,${q.y}px)`;pin.label.style.transform=`translate(${x-q.x}px,${y-q.y}px)`;
+        pin.line.setAttribute("x2",String(Math.max(x,Math.min(x+w,q.x))-q.x));pin.line.setAttribute("y2",String(Math.max(y,Math.min(y+h,q.y))-q.y));
+        return {x,y,w,h};
+      }
+      return null;
+    }
     function pinsFrame() {
-      const occupied = [];
-      let regionCount = 0,
-        regionInkArea = 0,
-        photoCount = 0;
-      for (const pin of pinEntries) {
-        const b = byId.get(pin.data.body),
-          m = models.get(b?.id);
-        if (!m?.group.visible) {
-          pin.element.hidden = true;
+      const occupied=[],frames=new Map();let regionCount=0,regionInkArea=0,photoCount=0;
+      for(const pin of pinEntries){
+        const b=byId.get(pin.data.body),m=models.get(b?.id);
+        if(!m?.group.visible){pin.element.hidden=true;continue;}
+        const surface=pin.kind==="region"||pin.data.placement==="surface";let point;
+        if(surface){
+          let frame=frames.get(m);
+          if(!frame){frame={eye:camera.position.clone().applyMatrix4(m.mesh.matrixWorld.clone().invert())};frames.set(m,frame);}
+          const anchor=SurfaceAnchors.sample(m.mesh.geometry,pin.data.lat,pin.data.lon,b.surface?.centerLongitude||0);
+          if(!anchor||!SurfaceAnchors.facing(anchor,frame.eye,!!m.demLoaded)){pin.element.hidden=true;continue;}
+          point=anchor.point.clone().applyMatrix4(m.mesh.matrixWorld);
+        }else{
+          const angle=.6+photoCount*1.1,offset=new T.Vector3(Math.cos(angle),Math.sin(angle)*.5,Math.sin(angle)).normalize().multiplyScalar(pin.data.distanceKm||pin.data.altitudeKm?photoRadius(pin.data,b):radius(b)*1.8);
+          offset.applyQuaternion(camera.quaternion);point=m.group.position.clone().add(offset);photoCount++;
+        }
+        const q=project(point);
+        if(pin.kind==="region"){
+          if(!q.inFront||q.x<3||q.x>width-3||q.y<3||q.y>height-3||m.angularRadiusPx<24||regionCount>=(touch?5:10)){pin.element.hidden=true;continue;}
+          const box=regionBox(pin,q,occupied);
+          const show=!!box&&(regionCount===0||regionInkArea+box.w*box.h<Math.PI*Math.pow(m.angularRadiusPx,2)*.18);
+          pin.element.hidden=!show;
+          if(show){occupied.push(box);regionCount++;regionInkArea+=box.w*box.h;}
           continue;
         }
-        const surface =
-          pin.kind === "region" || pin.data.placement === "surface";
-        let point;
-        if (surface) {
-          point = new T.Vector3(
-            ...P.surface(pin.data.lat, pin.data.lon, 1.008),
-          );
-          m.axis.localToWorld(point);
-          if (
-            point
-              .clone()
-              .sub(m.group.position)
-              .dot(camera.position.clone().sub(m.group.position)) < 0
-          ) {
-            pin.element.hidden = true;
-            continue;
-          }
-        } else {
-          const angle = 0.6 + photoCount * 1.1;
-          const offset = new T.Vector3(
-            Math.cos(angle),
-            Math.sin(angle) * 0.5,
-            Math.sin(angle),
-          )
-            .normalize()
-            .multiplyScalar(
-              pin.data.distanceKm || pin.data.altitudeKm
-                ? photoRadius(pin.data, b)
-                : radius(b) * 1.8,
-            );
-          offset.applyQuaternion(camera.quaternion);
-          point = m.group.position.clone().add(offset);
-          photoCount++;
-        }
-        const q = project(point),
-          w =
-            pin.width ||
-            (pin.kind === "photo"
-              ? 112
-              : Math.min(170, Math.max(65, pin.data.name.length * 7.3 + 32))),
-          h = pin.height || (touch ? 44 : 38);
-        const x = Math.round(
-            Math.max(
-              3,
-              Math.min(width - w - 3, q.x + (pin.kind === "region" ? 10 : 0)),
-            ),
-          ),
-          y = Math.round(Math.max(3, Math.min(height - h - 3, q.y - 10)));
-        const overlaps = occupied.some(
-          (b) =>
-            x < b.x + b.w + 8 &&
-            x + w + 8 > b.x &&
-            y < b.y + b.h + 6 &&
-            y + h + 6 > b.y,
-        );
-        const show =
-          (q.visible || (pin.kind === "photo" && q.inFront)) &&
-          !overlaps &&
-          (pin.kind === "photo" ||
-            (regionCount < (touch ? 5 : 10) &&
-              (regionCount === 0 ||
-                regionInkArea + w * 24 <
-                  Math.PI * Math.pow(m.angularRadiusPx || 1, 2) * 0.18)));
-
-        pin.element.hidden = !show;
-        if (show) {
-          pin.element.classList.toggle("offscreen", !q.visible);
-          if (pin.kind === "region") {
-            regionCount++;
-            regionInkArea += w * 24;
-          }
-          occupied.push({ x, y, w, h });
-          pin.element.style.transform = "translate(" + x + "px," + y + "px)";
-        }
+        const w=pin.width||112,h=pin.height||(touch?44:38),x=Math.round(Math.max(3,Math.min(width-w-3,q.x))),y=Math.round(Math.max(3,Math.min(height-h-3,q.y-10)));
+        const overlaps=occupied.some(b=>x<b.x+b.w+8&&x+w+8>b.x&&y<b.y+b.h+6&&y+h+6>b.y),show=(q.visible||q.inFront)&&!overlaps;
+        pin.element.hidden=!show;
+        if(show){pin.element.classList.toggle("offscreen",!q.visible);occupied.push({x,y,w,h});pin.element.style.transform=`translate(${x}px,${y}px)`;}
       }
     }
     function resize() {
       const r = host.getBoundingClientRect();
       width = Math.max(1, r.width);
       height = Math.max(1, r.height);
+      pinLayoutVersion++;
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();

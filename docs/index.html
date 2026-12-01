@@ -11,7 +11,7 @@
       content="Explorá planetas y lunas en 3D con un reloj simulado compartido, fotografías históricas y datos NASA/JPL."
     />
     <link rel="icon" type="image/svg+xml" href="assets/brand-saturn.svg?v=bce82511e0ca" />
-    <link rel="stylesheet" href="styles.css?v=2.2-brand-94c589a495dc" />
+    <link rel="stylesheet" href="styles.css?v=2.5-regions-ee384602317e" />
     <script defer src="vendor/three.min.js?v=11-mars-original"></script>
     <script defer src="vendor/astronomy.min.js?v=11-mars-original"></script>
     <script defer src="data.js?v=2.1-worlds-172e13832083"></script>
@@ -38,13 +38,14 @@
     <script defer src="sky-view.js?v=2.2-99a89ab01b0c"></script>
     <script defer src="sky-field.js?v=2.1-f14169014b8d"></script>
     <script defer src="milky-way.js?v=2.3-credits-c70e05f19b26"></script>
-    <script defer src="sky-shortcuts.js?v=2.2-99a89ab01b0c"></script>
+    <script defer src="sky-shortcuts.js?v=2.5-regions-ee384602317e"></script>
     <script defer src="focus-dock.js?v=2.1-worlds-172e13832083"></script>
     <script defer src="auroras.js?v=2.2-99a89ab01b0c"></script>
     <script defer src="credits-camera.js?v=2.4-cinema-a89be14d8053"></script>
     <script defer src="credits.js?v=2.4-cinema-a89be14d8053"></script>
     <link rel="stylesheet" href="credits.css?v=2.4-cinema-a89be14d8053" />
-    <script defer src="app.js?v=2.4-cinema-a89be14d8053"></script>
+    <script defer src="surface-anchors.js?v=2.5-regions-ee384602317e"></script>
+    <script defer src="app.js?v=2.5-regions-ee384602317e"></script>
     <script defer src="mobile-layout.js?v=2.2-99a89ab01b0c"></script>
   </head>
   <body>
@@ -325,6 +326,7 @@
               <button id="focus-atmospheres" type="button" aria-label="Ocultar atmósferas" aria-pressed="true" title="Ocultar atmósferas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M4.4 16.4a8.8 8.8 0 0 1 0-8.8M19.6 7.6a8.8 8.8 0 0 1 0 8.8M7.6 4.4a8.8 8.8 0 0 1 8.8 0M16.4 19.6a8.8 8.8 0 0 1-8.8 0"/></svg></button>
               <button id="focus-auroras" type="button" aria-label="Mostrar auroras" aria-pressed="false" title="Mostrar auroras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-7 5 5 9-1s6-4 9-5M3 8v7m3-5v8m3-8v10m3-13v11m3-14v11m3-13v9m3-13v8M3 21c6-3 12-3 18 0"/></svg></button>
               <button id="focus-photos" type="button" aria-label="Mostrar fotografías reales" aria-pressed="false" title="Mostrar fotografías reales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg></button>
+              <button id="focus-regions" type="button" aria-label="Mostrar regiones" aria-pressed="false" title="Mostrar regiones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></button>
               <button id="focus-galaxies" type="button" aria-label="Ver galaxias" aria-pressed="false" title="Ver galaxias"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><ellipse cx="12" cy="12" rx="6" ry="2.5" transform="rotate(-30 12 12)"/><path d="m11 10 2 4"/></svg></button>
               <button id="focus-constellations" type="button" aria-label="Mostrar constelaciones" aria-pressed="false" title="Mostrar constelaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 8 3 7-5-3 14-10 3Z"/><circle cx="4" cy="5" r="1.5"/><circle cx="12" cy="8" r="1.5"/><circle cx="19" cy="3" r="1.5"/><circle cx="16" cy="17" r="1.5"/><circle cx="6" cy="20" r="1.5"/></svg></button>
               <button id="focus-milky-toggle" type="button" aria-label="Vía Láctea y estilos" aria-expanded="false" aria-controls="focus-milky-popup" title="Vía Láctea y estilos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20C4 8 12 14 21 3M3 16c8-2 6-9 18-9M6 21c1-10 8-6 14-17"/><path d="m3 3 1 2-1 2-1-2Zm17 14 1 2-1 2-1-2Z"/></svg></button>
