@@ -26,10 +26,10 @@
   }
   creator(){
    const section=document.createElement("section");section.className="credits-creator";
-   const small=document.createElement("p");small.textContent="AUTOR:";const name=document.createElement("h1");name.textContent="FacuSecX";section.append(small,name,link("github.com/FacuSecX","https://github.com/FacuSecX"));return section;
+   const small=document.createElement("p");small.textContent="AUTOR:";const name=document.createElement("h1");name.textContent="FacuSecX";section.append(small,name);return section;
   }
   async load(){
-   if(!this.data){const response=await fetch(new URL("credits-data.json?v=712aa2085e7f",document.baseURI));if(!response.ok)throw Error("credits unavailable");this.data=await response.json();}
+   if(!this.data){const response=await fetch(new URL("credits-data.json?v=7c6dd6ff82d7",document.baseURI));if(!response.ok)throw Error("credits unavailable");this.data=await response.json();}
    return this.data;
   }
   setVolume(factor){this.volumeFactor=clamp(factor);if(this.audioGain){this.audio.volume=1;this.audioGain.gain.value=this.baseVolume*this.volumeFactor;}else this.audio.volume=this.baseVolume*this.volumeFactor;}
@@ -74,7 +74,7 @@
   showSources(){
    if(!this.data)return;if(!this.catalogBuilt){
     const host=$("credits-source-list"),group=(label,count)=>{const details=document.createElement("details"),summary=document.createElement("summary");summary.textContent=label+(count?" ("+count+")":"");details.append(summary);host.append(details);return details;};
-    const authors=group("Autor y programación");this.record(authors,"AUTOR: FacuSecX",{source:"https://github.com/FacuSecX",programmers:"Programadores: Facundo Salgado y Cesar Gutierrez"});
+    const authors=group("Autor y programación");this.record(authors,"AUTOR: FacuSecX",{programmers:"Programadores: Facundo Salgado y Cesar Gutierrez"});
     let box=group("Fotografías y equipos de las misiones",this.data.photos.length);for(const p of this.data.photos)this.record(box,p.title,{mission:p.mission,date:p.dateLabel,credit:p.credit,accuracy:p.accuracy,source:p.source});
     box=group("Texturas de superficie, nubes y relieve",this.data.surfaces.length);for(const m of this.data.surfaces)this.record(box,this.bodyName(m.body),Object.fromEntries(Object.entries(m).filter(([k])=>k!=="body")));
     box=group("Mapas y derivados cartográficos",Object.keys(this.data.maps).length);for(const [id,m] of Object.entries(this.data.maps))this.record(box,this.bodyName(id),m);
