@@ -5,7 +5,7 @@
   const desktop=matchMedia("(min-width:901px) and (hover:hover) and (pointer:fine)");
   let pinned=true,eligible=false,timer=0;
   try{pinned=localStorage.getItem("planetary.focusDockPinned")!=="false";}catch(_){}
-  const panelOpen=()=>["focus-settings","focus-music","focus-milky-popup"].some(id=>!document.getElementById(id).hidden)||document.getElementById("focus-search-toggle").getAttribute("aria-expanded")==="true";
+  const panelOpen=()=>document.getElementById("focus-time-display").classList.contains("focus-time-open")||["focus-settings","focus-music","focus-milky-popup"].some(id=>!document.getElementById(id).hidden)||document.getElementById("focus-search-toggle").getAttribute("aria-expanded")==="true";
   const keyboardInside=()=>dock.contains(document.activeElement)&&document.activeElement.matches(":focus-visible");
   function show(){clearTimeout(timer);card.classList.remove("focus-dock-hidden");}
   function hideLater(){clearTimeout(timer);timer=setTimeout(()=>{if(eligible&&!pinned&&!panelOpen()&&!keyboardInside())card.classList.add("focus-dock-hidden");},180);}

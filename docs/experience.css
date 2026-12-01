@@ -63,7 +63,7 @@
 .scene-card.focus-mode #comparison-title{display:none}
 .scene-card.focus-mode #size-comparison .comparison-selectors{max-width:720px}
 .photo-actions{flex-wrap:wrap;gap:10px}
-@media(max-width:900px){
+@media(max-width:900px), (pointer:coarse) and (max-width:1200px){
  .workspace.comparing>.info-card{display:none}
  .experience-settings{margin:10px 12px}
  #size-comparison{padding:10px 12px}
@@ -226,7 +226,7 @@
 /* Móvil: ajustes plegables debajo del visor y barra flotante de iconos. */
 #focus-time-toggle{display:none}
 .mobile-control-group[hidden]{display:none!important}
-@media(max-width:900px){
+@media(max-width:900px), (pointer:coarse) and (max-width:1200px){
  header{padding:9px 12px;gap:10px}.brand{font-size:21px}.brand small{font-size:9px;letter-spacing:.12em}header #help{min-height:44px;font-size:12px;padding:7px 10px}
  main{padding-inline:10px}.toolbar{gap:7px;margin-bottom:8px}.toolbar #search-form{padding:3px 4px 3px 10px;min-height:48px;width:100%;box-sizing:border-box}.toolbar #search{font-size:16px;padding-block:6px}.toolbar #search-form>.primary{min-height:40px;padding:6px 10px;font-size:13px}
  .view-buttons{gap:5px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.view-buttons button{min-height:44px;font-size:12px;line-height:1.2;padding:7px 5px;white-space:normal}
@@ -274,15 +274,64 @@
  .mobile-layout.focus-mode.comparing #focus-time-toggle,.mobile-layout.focus-mode.sky-view #focus-time-toggle{display:none!important}
 }
 @media(max-width:360px){.mobile-layout.focus-mode>#focus-dock{gap:2px;padding:3px}.view-buttons button{font-size:11px}.mobile-layout.focus-mode>.scene-top #scale-label{font-size:8px;letter-spacing:0}}
-@media(max-width:900px) and (max-height:480px){.mobile-layout.focus-mode>.scene-top{height:44px}.mobile-layout.focus-mode>#focus-dock{bottom:max(4px,env(safe-area-inset-bottom))}.mobile-layout.focus-mode #flight-stick,.mobile-layout.focus-mode .touch-height{bottom:64px}.mobile-layout.focus-mode>#focus-settings{max-height:calc(100dvh - 125px)}}
+@media(max-width:900px) and (max-height:480px), (pointer:coarse) and (max-width:1200px) and (max-height:480px){.mobile-layout.focus-mode>.scene-top{height:44px}.mobile-layout.focus-mode>#focus-dock{bottom:max(4px,env(safe-area-inset-bottom))}.mobile-layout.focus-mode #flight-stick,.mobile-layout.focus-mode .touch-height{bottom:64px}.mobile-layout.focus-mode>#focus-settings{max-height:calc(100dvh - 125px)}}
 
 .scene-card.comparing #aurora-settings{display:none!important}
 
-@media(max-width:900px){.mobile-layout.focus-mode #focus-settings .layers{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 7px}.mobile-layout.focus-mode #focus-settings .layers label{font-size:12px;min-height:44px;gap:7px}.mobile-layout.focus-mode #focus-settings .layers input{width:17px;height:17px}}
+@media(max-width:900px), (pointer:coarse) and (max-width:1200px){.mobile-layout.focus-mode #focus-settings .layers{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 7px}.mobile-layout.focus-mode #focus-settings .layers label{font-size:12px;min-height:44px;gap:7px}.mobile-layout.focus-mode #focus-settings .layers input{width:17px;height:17px}}
 @media(min-width:901px) and (max-width:1100px){.scene-card.focus-mode #focus-zoom-in,.scene-card.focus-mode #focus-zoom-out{display:none}.scene-card.focus-mode #focus-dock{gap:4px}.scene-card.focus-mode #focus-sky-shortcuts{gap:4px}}
 
-@media(max-width:900px){
+@media(max-width:900px), (pointer:coarse) and (max-width:1200px){
  .mobile-layout.comparison-compact #size-comparison{top:104px;max-height:calc(100% - 176px)}
  .mobile-layout.comparing #focus-clock{display:none!important}
  .mobile-layout.focus-mode #sky-picker{top:104px;max-height:calc(100% - 172px)}
+}
+
+/* Ficha de consulta: legible sin ocupar el panel lateral completo. */
+#focus-body-info[hidden]{display:none!important}
+#focus-body-info{display:none}
+.scene-card.focus-mode>#focus-body-info{display:block;position:absolute;right:max(12px,env(safe-area-inset-right));top:76px;z-index:7;box-sizing:border-box;width:258px;max-width:calc(100% - 24px);max-height:calc(100% - 160px);overflow:auto;overscroll-behavior:contain;padding:13px 14px 10px;border:1px solid #ad93ce99;border-radius:14px;background:#111422ed;color:#f1edf8;box-shadow:0 8px 30px #0009;backdrop-filter:blur(5px);font-size:12px;line-height:1.4;text-shadow:0 1px 2px #0006}
+#focus-body-info>header{display:flex;align-items:start;justify-content:space-between;gap:8px;padding:0 0 9px;border:0;background:transparent}
+#focus-body-info>header>div{display:block}
+#focus-body-kind{color:#c4b7d8;font-size:10px}
+#focus-body-name{margin:2px 0 0;font-size:21px;line-height:1.2;color:#eee4ff}
+#focus-body-info #focus-body-close{min-width:28px;width:28px;height:28px;min-height:28px;padding:0;border:0;background:#ffffff0d;font-size:20px;color:#ddd3ed;border-radius:7px}
+#focus-body-facts{display:grid;gap:7px;margin:0}
+#focus-body-facts>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:7px;padding-top:7px;border-top:1px solid #b7a4d11f}
+#focus-body-facts dt{color:#b9b5c8;font-size:11px}
+#focus-body-facts dd{margin:0;overflow-wrap:anywhere}
+#focus-body-facts dd[data-tone=good]{color:#90e5c0}
+#focus-body-facts dd[data-tone=potential]{color:#d7c4ff}
+.focus-body-hint{display:block;margin-top:10px;color:#b7b0c8;font-size:10px}
+@media(max-width:900px), (pointer:coarse) and (max-width:1200px){
+ .mobile-layout.focus-mode>#focus-body-info{top:auto;bottom:calc(76px + env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right));max-height:min(260px,calc(100dvh - 136px))}
+ .mobile-layout.focus-mode>#focus-settings{background:rgba(12,16,28,.64);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border-color:#b4a2c47a;box-shadow:0 5px 24px #0006;color:#f4f0fc}
+ .mobile-layout.focus-mode>#focus-settings label,.mobile-layout.focus-mode>#focus-settings summary{color:#f0eafa;text-shadow:0 1px 3px #000}
+ .mobile-layout.focus-mode>#focus-settings>*,.mobile-layout.focus-mode>#focus-settings .experience-settings{background:transparent}
+ .mobile-layout.focus-mode>#focus-settings select,.mobile-layout.focus-mode>#focus-settings button{background-color:#101522d9;color:#f5f1fb}
+ .mobile-layout.focus-mode #focus-clock .time-controls>label{gap:8px}
+ .mobile-layout.focus-mode #focus-time-display{order:initial;width:100%;font-size:12px}
+ .mobile-layout.focus-mode #focus-time-info-toggle{display:none}
+ .mobile-layout.focus-mode #focus-time-readout{display:grid;position:static;width:auto;max-width:none;padding:0 0 9px;border:0;border-bottom:1px solid #b7a4d144;border-radius:0;background:transparent;box-shadow:none}
+ .mobile-layout.focus-mode #focus-time-toggle{order:-10}
+}
+@media(max-width:900px) and (max-height:480px), (pointer:coarse) and (max-width:1200px) and (max-height:480px){
+ .mobile-layout.focus-mode>#focus-body-info{top:54px;bottom:auto;max-height:min(260px,calc(100dvh - 126px))}
+}
+
+#focus-body-facts .fact-brief{display:none}
+@media(max-width:900px), (pointer:coarse) and (max-width:1200px){
+ .mobile-layout.focus-mode>#focus-body-info{width:214px;padding:9px 10px 8px;background:rgba(12,16,28,.7);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);font-size:11px;line-height:1.3;box-shadow:0 4px 18px #0006}
+ .mobile-layout.focus-mode #focus-body-info>header{padding-bottom:6px;align-items:center}
+ .mobile-layout.focus-mode #focus-body-info #focus-body-name{font-size:17px}
+ .mobile-layout.focus-mode #focus-body-kind{display:none}
+ .mobile-layout.focus-mode #focus-body-info #focus-body-close{width:32px;min-width:32px;height:32px;min-height:32px}
+ .mobile-layout.focus-mode #focus-body-facts{gap:3px}
+ .mobile-layout.focus-mode #focus-body-facts>div{grid-template-columns:47px minmax(0,1fr);gap:5px;padding-top:4px}
+ .mobile-layout.focus-mode #focus-body-facts>div[data-fact="Radio"]{display:none}
+ .mobile-layout.focus-mode #focus-body-facts dt{font-size:0}
+ .mobile-layout.focus-mode #focus-body-facts dt::after{content:attr(data-short);font-size:10px}
+ .mobile-layout.focus-mode #focus-body-facts .fact-full{display:none}
+ .mobile-layout.focus-mode #focus-body-facts .fact-brief{display:inline}
+ .mobile-layout.focus-mode .focus-body-hint{font-size:9px;margin-top:7px}
 }

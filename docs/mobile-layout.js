@@ -1,7 +1,7 @@
 /* Adaptación móvil: controles únicos, reagrupados sin duplicar su estado. */
 (function(){
  "use strict";
- const $=id=>document.getElementById(id),card=$("scene-card"),media=matchMedia("(max-width:900px)"),slots=new Map(),groups=[];
+ const $=id=>document.getElementById(id),card=$("scene-card"),media=matchMedia("(max-width:900px), (pointer:coarse) and (max-width:1200px)"),slots=new Map(),groups=[];
  const definitions=[
   ["mobile-layers","Capas y cielo","Vía Láctea, atmósferas y auroras",[".layers","#sky-controls","#milky-way-settings","#aurora-settings","#region-filters"]],
   ["mobile-quality","Calidad y música","Texturas, iluminación y sonido",["#lunar-controls",".flare-settings","#experience-settings"]],
@@ -17,6 +17,8 @@
  function closeTime(){if(card.classList.contains("mobile-time-open"))card.classList.remove("mobile-time-open");$("focus-time-toggle").setAttribute("aria-expanded","false");}
  function sync(){
   const mobile=media.matches,full=card.classList.contains("focus-mode");
+  const time=$("focus-time-display"),timeHome=mobile&&full?$("speed").parentElement:$("focus-dock");
+  if(time.parentElement!==timeHome)timeHome.prepend(time);
   if(card.classList.contains("mobile-layout")!==mobile)card.classList.toggle("mobile-layout",mobile);
   if(mobile&&!full){for(const {group,selectors} of groups)for(const selector of selectors){const element=card.querySelector(selector);if(element&&!group.contains(element))move(element,group);}move(card.querySelector(".scene-zoom-controls"),card.querySelector(".flight-bar"));}
   if(!mobile&&!full&&slots.size)restore();

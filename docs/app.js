@@ -1245,6 +1245,7 @@
     }
     let comparison = null, sky = null, skySavedRate = null, skyOpenedAt = 0, skySavedFov = null, skyShortcuts = null, credits = null, savedCredits = null, creditsTour = null, creditsPrefetch = new Set();
     function go(id, overview = false, moonView = false, preserve = false) {
+      closeBodyInfo();
       if (comparison?.active) comparison.close();
       if (sky?.active) sky.close();
       const b = byId.get(id);
@@ -1441,6 +1442,67 @@
         Math.min(real ? 10000 : 2000, goalDistance * factor),
       );
     }
+    function closeBodyInfo() { $("focus-body-info").hidden = true; }
+    function compactFact(value, limit = 90) {
+      const text = String(value || "Sin datos verificados").replace(/\s+/g, " ").trim();
+      if (text.length <= limit) return text;
+      const cut = text.slice(0, limit - 1).replace(/\s+\S*$/, "");
+      return cut + "…";
+    }
+    function showBodyInfo(id) {
+      const b = byId.get(id);
+      if (!b || !focusActive || sky?.active || comparison?.active || credits?.active) return;
+      const card = $("focus-body-info"), life = Science.habitability(b);
+      $("focus-body-name").textContent = b.name;
+      $("focus-body-kind").textContent = b.parent ? "Luna de " + pb.get(b.parent).name : b.type;
+      const rows = [
+        ["Radio", b.radius ? number(b.radius) + " km" : null],
+        ["Temperatura", b.temperature],
+        ["Presión", b.pressure],
+        ["Atmósfera", b.atmosphere],
+        ["Habitabilidad", life.status, life.tone],
+      ];
+      $("focus-body-facts").replaceChildren(...rows.map(([name, value, tone]) => {
+        const row = document.createElement("div"), label = document.createElement("dt"), data = document.createElement("dd");
+        label.textContent = name; label.dataset.short = {Radio:"Radio",Temperatura:"Temp.",Presión:"Presión",Atmósfera:"Atmósf.",Habitabilidad:"Entorno"}[name];
+        row.dataset.fact = name;
+        const full = document.createElement("span"), brief = document.createElement("span");
+        full.className = "fact-full"; brief.className = "fact-brief";
+        full.textContent = compactFact(value); data.title = value || "Sin datos verificados";
+        let short = String(value || "Sin datos verificados");
+        if (name === "Atmósfera") {
+          short = short.replace(/dióxido de carbono/gi,"CO₂").replace(/helio/gi,"He").replace(/argón/gi,"Ar").replace(/metano/gi,"CH₄").replace(/monóxido de carbono/gi,"CO");
+          // Do not label the Sun's plasma or an atomic exosphere as molecular gas.
+          if (["venus","earth","mars","jupiter","saturn","uranus","neptune","pluto","m606","m801"].includes(b.id))
+            short = short.replace(/nitrógeno/gi,"N₂").replace(/oxígeno/gi,"O₂").replace(/hidrógeno/gi,"H₂");
+        }
+        if (tone) {
+          data.dataset.tone = tone;
+          short = tone === "good" ? "Favorable · vida confirmada" : tone === "potential" ? "Potencial en estudio" : tone === "hostile" ? "Desfavorable" : /[Ss]uperficie.*desfavorable/.test(short) ? "Superficie desfavorable" : "No establecido";
+        }
+        brief.textContent = compactFact(short, name === "Atmósfera" ? 54 : 46);
+        data.append(full, brief); row.append(label, data); return row;
+      }));
+      if (b.id !== "earth") {
+        const note = document.createElement("div"), label = document.createElement("dt"), data = document.createElement("dd");
+        label.textContent = "Vida"; label.dataset.short="Vida"; data.textContent = "Sin vida confirmada"; note.append(label, data); $("focus-body-facts").append(note);
+      }
+      card.dataset.body = b.id; card.hidden = false;
+    }
+    const dismissedInfoPointers = new Set(), pointerButtons = new Map();
+    let tapButton = 0;
+    // Dismiss before the scene handles the same pointer, so the closing click cannot reopen it or start a trip.
+    document.addEventListener("pointerdown", (event) => {
+      if (!$("focus-body-info").hidden) {
+        closeBodyInfo();
+        if (event.target === canvas) dismissedInfoPointers.add(event.pointerId);
+      }
+    }, true);
+    document.addEventListener("pointerup", (event) => { dismissedInfoPointers.delete(event.pointerId); pointerButtons.delete(event.pointerId); });
+    document.addEventListener("pointercancel", (event) => { dismissedInfoPointers.delete(event.pointerId); pointerButtons.delete(event.pointerId); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeBodyInfo(); });
+    $("focus-body-close").onclick = closeBodyInfo;
+    $("focus-body-info").addEventListener("contextmenu", event => event.preventDefault());
     function tap(x, y) {
       // Los puntos lejanos y sus nombres tienen una zona de selección en píxeles;
       // sus dimensiones físicas y la escala del sistema solar permanecen reales.
@@ -1471,14 +1533,21 @@
         visible.map((m) => m.mesh),
         false,
       )[0];
-      if (hit) { go(hit.object.userData.id); return; }
+      if (hit) {
+        if (focusActive && tapButton === 0) showBodyInfo(hit.object.userData.id);
+        else go(hit.object.userData.id);
+        return;
+      }
       const tolerance = touch ? 22 : 12;
       const nearby = projected.filter(p => {
         if(p.x<r.left||p.x>r.right||p.y<r.top||p.y>r.bottom||occluded(p))return false;
         p.gap = Math.max(0,Math.hypot(p.x-x,p.y-y)-p.radius);
         return p.gap<=tolerance;
       }).sort((a,b) => a.gap-b.gap || a.depth-b.depth);
-      if(nearby.length)go(nearby[0].m.body.id);
+      if (nearby.length) {
+        if (focusActive && tapButton === 0) showBodyInfo(nearby[0].m.body.id);
+        else go(nearby[0].m.body.id);
+      }
     }
     const gesture = new P.TouchOrbit(
       (dx, dy) => {
@@ -1494,6 +1563,7 @@
     );
     canvas.addEventListener("contextmenu", (e) => e.preventDefault());
     canvas.addEventListener("pointerdown", (e) => {
+      pointerButtons.set(e.pointerId, e.button);
       if (!flight && gesture.down(e.pointerId, e.clientX, e.clientY))
         try {
           canvas.setPointerCapture(e.pointerId);
@@ -1502,12 +1572,16 @@
     canvas.addEventListener("pointermove", (e) => {
       if (!flight) gesture.move(e.pointerId, e.clientX, e.clientY);
     });
-    canvas.addEventListener("pointerup", (e) => gesture.up(e.pointerId));
+    canvas.addEventListener("pointerup", (e) => {
+      tapButton = pointerButtons.get(e.pointerId) || 0; pointerButtons.delete(e.pointerId);
+      if (dismissedInfoPointers.has(e.pointerId)) { gesture.cancel(e.pointerId); return; }
+      gesture.up(e.pointerId);
+    });
     canvas.addEventListener("pointercancel", (e) =>
-      gesture.cancel(e.pointerId),
+      (pointerButtons.delete(e.pointerId), gesture.cancel(e.pointerId)),
     );
     canvas.addEventListener("lostpointercapture", (e) =>
-      gesture.cancel(e.pointerId),
+      (pointerButtons.delete(e.pointerId), gesture.cancel(e.pointerId)),
     );
     canvas.addEventListener(
       "wheel",
@@ -2431,6 +2505,7 @@
         $("focus-settings").hidden = true;
         $("focus-options").setAttribute("aria-expanded", "false");
       } else if (!full && focusActive) {
+        closeBodyInfo(); closeFocusTime();
         for (const [element, home] of focusHomes) home.after(element);
         card.classList.remove("focus-mode");
         $("focus-dock").hidden = true;
@@ -2468,6 +2543,19 @@
       $("focus-settings").hidden = !open;
       $("focus-options").setAttribute("aria-expanded", String(open));
     };
+    function closeFocusTime() {
+      $("focus-time-display").classList.remove("focus-time-open");
+      $("focus-time-info-toggle").setAttribute("aria-expanded", "false");
+    }
+    $("focus-time-info-toggle").onclick = () => {
+      const open = !$("focus-time-display").classList.contains("focus-time-open");
+      $("focus-time-display").classList.toggle("focus-time-open", open);
+      $("focus-time-info-toggle").setAttribute("aria-expanded", String(open));
+    };
+    document.addEventListener("pointerdown", event => {
+      if (!$("focus-time-display").contains(event.target)) closeFocusTime();
+    });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeFocusTime(); });
     $("focus-zoom-out").onclick = () => zoom(1.25);
     $("focus-zoom-in").onclick = () => zoom(0.8);
     document.addEventListener("fullscreenchange", syncFullscreen);
@@ -2645,6 +2733,7 @@
       },
       onMode:mode=>{milkyWay.update({suspended:mode==="galaxies"});milkyWay.sync();auroraEffects.sync();skyShortcuts?.sync();force=true;},
       onOpen: () => {
+        closeBodyInfo(); closeFocusTime();
         if(comparison?.active)comparison.close();
         skyOpenedAt=performance.now();skySavedRate=clock.rate;skySavedFov=camera.fov;clock.setRate(0,skyOpenedAt);
         stopFree();gesture.points.clear();gesture.multi=false;closeSearch();closeFocusSearch();
@@ -2657,7 +2746,7 @@
     comparison = new PlanetarySizeComparison({
       bodies: all, dialog: $("size-comparison"),
       getFlightInput: () => { const input=[...stickInput]; for(const direction of held){const [axis,sign]=flightAxes[direction];input[axis]+=sign;} return {input,speed:Number($("flight-speed").value)*(shiftFlight?3:1)}; },
-      onOpen: () => { if(sky?.active)sky.close(); stopFree(); gesture.points.clear(); gesture.multi = false; syncComparisonFlight(); $("focus-settings").hidden=true; $("focus-options").setAttribute("aria-expanded","false"); },
+      onOpen: () => { closeBodyInfo(); closeFocusTime(); if(sky?.active)sky.close(); stopFree(); gesture.points.clear(); gesture.multi = false; syncComparisonFlight(); $("focus-settings").hidden=true; $("focus-options").setAttribute("aria-expanded","false"); },
       onClose: () => { stopFree(); cameraTime = null; force = true; syncComparisonFlight(); },
     });
     function syncComparisonFlight() {
@@ -2674,6 +2763,7 @@
       return Promise.all(ids.map(async id=>{const m=model(byId.get(id));if(AuroraProfiles[id]){let effect=auroraEffects.effects.get(id);if(effect&&effect.tier!==auroraEffects.tier()){auroraEffects.remove(effect);effect=null;}if(!effect)auroraEffects.create(m,auroraEffects.tier());}await updateSurface(m);if(!m.surfaceSourceWidth)await updateSurface(m);})).then(()=>renderer.compileAsync?.(scene,camera));
     }
     function creditsStart() {
+      closeBodyInfo(); closeFocusTime();
       const previousSky=sky.active?{mode:sky.mode,target:sky.targetId}:null,previousComparison=comparison.active;
       if(sky.active)sky.close();if(comparison.active)comparison.close();
       const now=performance.now();
@@ -2713,15 +2803,12 @@
     function timeFrame(now,ms,loading=false){
       $("focus-time-display").hidden=!focusActive||credits.active;
       if(now-lastClockUi<200&&!loading)return;
-      const badge=$("focus-time-display");
-      if(!badge.hidden&&badge.offsetParent){
-        let edge=document.querySelector(".scene-top").getBoundingClientRect().bottom+8;
-        if(sky.active)for(const id of ["sky-browse","sky-exit"]){const button=$(id);if(button&&button.getClientRects().length)edge=Math.max(edge,button.getBoundingClientRect().bottom+8);}
-        badge.style.top=Math.max(7,edge-badge.offsetParent.getBoundingClientRect().top)+"px";
-      }
       const label=clockFormatter.format(new Date(ms));$("sim-date").textContent=label;$("focus-sim-date").textContent=label;
       $("focus-sim-date").dateTime=new Date(ms).toISOString();
       $("focus-time-status").textContent=loading?"Actualizando posiciones JPL…":(clock.rate===0?"En pausa":clock.rate<0?"Tiempo en retroceso":"Tiempo en avance")+(!JPLEphemeris.supported(ms)?" · aproximado":"");
+      const timeHint="Tiempo simulado · UTC: "+label+" · "+$("focus-time-status").textContent;
+      $("focus-time-info-toggle").title=timeHint; $("focus-time-info-toggle").setAttribute("aria-label",timeHint);
+      $("focus-time-toggle").title=timeHint; $("focus-time-toggle").setAttribute("aria-label",timeHint+". Ajustar velocidad");
       $("elapsed").textContent=number((ms-start)/P.DAY)+" días desde el inicio";lastClockUi=now;
     }
     function requireEphemeris(ms,now){

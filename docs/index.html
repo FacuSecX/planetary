@@ -11,7 +11,7 @@
       content="Explorá planetas y lunas en 3D con un reloj simulado compartido, fotografías históricas y datos NASA/JPL."
     />
     <link rel="icon" type="image/svg+xml" href="assets/brand-saturn.svg?v=bce82511e0ca" />
-    <link rel="stylesheet" href="styles.css?v=2.6-motion-f7b0cefc45eb" />
+    <link rel="stylesheet" href="styles.css?v=2.7-quickinfo-0ee388c0935e" />
     <script defer src="vendor/three.min.js?v=11-mars-original"></script>
     <script defer src="vendor/astronomy.min.js?v=11-mars-original"></script>
     <script defer src="data.js?v=2.6-motion-f7b0cefc45eb"></script>
@@ -30,7 +30,7 @@
     <script defer src="physics.js?v=2.6-motion-f7b0cefc45eb"></script>
     <script defer src="navigation.js?v=2.0-11aeea826f96"></script>
     <script defer src="compatible-renderer.js?v=2.0-11aeea826f96"></script>
-    <link rel="stylesheet" href="experience.css?v=2.2-99a89ab01b0c" />
+    <link rel="stylesheet" href="experience.css?v=2.7-quickinfo-0ee388c0935e" />
     <script defer src="stellar-data.js?v=2.0-11aeea826f96"></script>
     <script defer src="ambient-music.js?v=2.1-music-8860fbe7ca6b"></script>
     <script defer src="stellar-presets.js?v=2.0-11aeea826f96"></script>
@@ -42,14 +42,14 @@
     <script defer src="sky-field.js?v=2.1-f14169014b8d"></script>
     <script defer src="milky-way.js?v=2.3-credits-c70e05f19b26"></script>
     <script defer src="sky-shortcuts.js?v=2.6-motion-f7b0cefc45eb"></script>
-    <script defer src="focus-dock.js?v=2.1-worlds-172e13832083"></script>
+    <script defer src="focus-dock.js?v=2.7-quickinfo-0ee388c0935e"></script>
     <script defer src="auroras.js?v=2.2-99a89ab01b0c"></script>
     <script defer src="credits-camera.js?v=2.4-cinema-a89be14d8053"></script>
     <script defer src="credits.js?v=2.6-motion-f7b0cefc45eb"></script>
     <link rel="stylesheet" href="credits.css?v=2.4-cinema-a89be14d8053" />
     <script defer src="surface-anchors.js?v=2.5-regions-ee384602317e"></script>
-    <script defer src="app.js?v=2.6-motion-f7b0cefc45eb"></script>
-    <script defer src="mobile-layout.js?v=2.2-99a89ab01b0c"></script>
+    <script defer src="app.js?v=2.7-quickinfo-0ee388c0935e"></script>
+    <script defer src="mobile-layout.js?v=2.7-quickinfo-0ee388c0935e"></script>
   </head>
   <body>
     <header>
@@ -110,7 +110,6 @@
           </div>
           <div id="viewport">
             <canvas id="solar-flare" aria-hidden="true"></canvas>
-            <div id="focus-time-display" role="group" aria-label="Tiempo simulado" hidden><span>TIEMPO SIMULADO · UTC</span><time id="focus-sim-date"></time><small id="focus-time-status"></small></div>
             <div id="labels"></div>
             <div id="pins"></div>
             <div id="boot">
@@ -301,7 +300,16 @@
           </div>
           <div id="scene-time-slot"></div>
           <div id="focus-settings" hidden></div>
+          <aside id="focus-body-info" aria-labelledby="focus-body-name" hidden>
+            <header><div><small id="focus-body-kind"></small><h2 id="focus-body-name"></h2></div><button id="focus-body-close" type="button" title="Cerrar información" aria-label="Cerrar información">×</button></header>
+            <dl id="focus-body-facts"></dl>
+            <small class="focus-body-hint">Otro clic o toque para cerrar</small>
+          </aside>
           <div id="focus-dock" hidden>
+            <div id="focus-time-display" role="group" aria-label="Tiempo simulado" hidden>
+              <button id="focus-time-info-toggle" type="button" aria-label="Ver tiempo simulado" title="Tiempo simulado · UTC" aria-controls="focus-time-readout" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></button>
+              <div id="focus-time-readout"><span>TIEMPO SIMULADO · UTC</span><time id="focus-sim-date"></time><small id="focus-time-status"></small></div>
+            </div>
             <div id="focus-search" hidden></div>
             <div id="focus-clock"></div>
             <button id="focus-time-toggle" type="button" aria-label="Velocidad del tiempo" title="Velocidad del tiempo" aria-expanded="false" aria-controls="speed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></button>
@@ -668,7 +676,7 @@
         disponible. Las velocidades y fechas usan UTC para evitar ambigüedades.
       </p>
       <p>
-        En pantalla completa, el buscador queda en la barra inferior; en celular
+        En pantalla completa, pulsá la superficie de un cuerpo para ver una ficha breve; otro clic o toque la cierra. Pulsar su nombre conserva el viaje hacia él. El reloj de la barra muestra la fecha simulada. El buscador queda en la barra inferior; en celular
         tocá ⌕ para desplegarlo. Se cierra al elegir un destino. La intensidad
         del destello se ajusta en las capas o en «Ajustes» al usar pantalla
         completa.
