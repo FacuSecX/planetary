@@ -24,10 +24,10 @@
     <script defer src="texture-assets.js?v=2.8-night-3e1a1c818c9e"></script>
     <script defer src="lunar-detail.js?v=11-mars-original"></script>
     <script defer src="rendering.js?v=11-mars-original"></script>
-    <script defer src="ephemeris.js?v=2.6-motion-f7b0cefc45eb"></script>
+    <script defer src="ephemeris.js?v=2.9-continuous-d6d2a81bb417"></script>
     <script defer src="rotation-data.js?v=2.6-motion-f7b0cefc45eb"></script>
-    <script defer src="rotation-model.js?v=2.6-motion-f7b0cefc45eb"></script>
-    <script defer src="physics.js?v=2.6-motion-f7b0cefc45eb"></script>
+    <script defer src="rotation-model.js?v=2.9-continuous-d6d2a81bb417"></script>
+    <script defer src="physics.js?v=2.9-continuous-d6d2a81bb417"></script>
     <script defer src="navigation.js?v=2.0-11aeea826f96"></script>
     <script defer src="compatible-renderer.js?v=2.8-night-3e1a1c818c9e"></script>
     <link rel="stylesheet" href="experience.css?v=2.8-night-3e1a1c818c9e" />
@@ -49,7 +49,8 @@
     <link rel="stylesheet" href="credits.css?v=2.4-cinema-a89be14d8053" />
     <script defer src="surface-anchors.js?v=2.5-regions-ee384602317e"></script>
     <script defer src="night-lights.js?v=2.8-night-3e1a1c818c9e"></script>
-    <script defer src="app.js?v=2.8-night-3e1a1c818c9e"></script>
+    <script defer src="continuous-motion.js?v=2.9-continuous-d6d2a81bb417"></script>
+    <script defer src="app.js?v=2.9-continuous-d6d2a81bb417"></script>
     <script defer src="mobile-layout.js?v=2.7-quickinfo-0ee388c0935e"></script>
   </head>
   <body>
@@ -539,8 +540,6 @@
             ><input
               id="date-input"
               type="datetime-local"
-              min="1800-01-01T00:00"
-              max="2050-12-31T23:59"
             /><button id="set-date">Aplicar</button
             ><label class="scale-control"
               >Escala<select id="scale">
@@ -562,11 +561,11 @@
       <details class="method">
         <summary>Cómo funciona · precisión, fuentes y créditos</summary>
         <p>
-          Todos los cuerpos usan un reloj común. Planetas, Luna y lunas
-          galileanas se calculan con Astronomy Engine. Las otras órbitas usan
-          elementos medios JPL congelados en su época: son aproximaciones sin
-          perturbaciones ni precesión completa. Intervalo de navegación de esta
-          versión: 1800–2050.
+          Todos los cuerpos usan un reloj común. Las efemérides JPL de 2025–2049
+          se cargan en segundo plano. Si faltan datos o se navega fuera de ese
+          intervalo, las órbitas continúan mediante aproximaciones matemáticas,
+          sin detener el tiempo. Las fechas lejanas no representan predicciones
+          de precisión. La llegada de datos nuevos se ajusta gradualmente.
         </p>
         <p>
           Distancias y tamaños reales se activan al abrir. «Para navegar» reduce

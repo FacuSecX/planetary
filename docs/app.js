@@ -65,6 +65,7 @@
     }
     const start = Date.now(),
       clock = new P.Clock(start, performance.now(), qa ? 0 : 3600),
+      orbitalMotion = new ContinuousMotion(),
       host = $("viewport");
     let selected = "sun",
       system = true,
@@ -88,11 +89,11 @@
       activePhoto = null,
       pinSeq = 0,
       pinLayoutVersion = 0,
-      ephemerisWait = null,
-      ephemerisFailure = null,
       lastComputedTime = start,
       lastPathWall = 0,
       lastPathTime = NaN,
+      lastPathRevision = -1,
+      lastPathTransitioning = false,
       lastClockUi = 0,
       lastMotionModel = null,
       pinEntries = [];
@@ -926,26 +927,16 @@
         if (c.material !== lineMaterial) c.material?.dispose();
       }
     }
-    function position(b, ms, snapshot) {
-      if (!b.parent)
-        return vec(snapshot.positions.get(b.id)).multiplyScalar(
-          P.pscale(b, real),
-        );
-      const p = pb.get(b.parent),
-        relative = P.relative(b, ms, p, snapshot);
-      return relative
-        ? vec(snapshot.positions.get(p.id))
-            .multiplyScalar(P.pscale(p, real))
-            .add(vec(relative).multiplyScalar(P.mscale(b, p, real)))
-        : null;
-    }
-    function math(ms) {
+    function math(ms,wall=performance.now()) {
       snap = P.snapshot(planets, ms);
       lastComputedTime = ms;
-      for (const b of planets) positions.set(b.id, position(b, ms, snap));
-      for (const b of active) {
-        const p = position(b, ms, snap);
-        if (p) positions.set(b.id, p);
+      for(const b of planets){
+        const point=orbitalMotion.sample(b,ms,wall,null,snap);
+        positions.set(b.id,vec(point).multiplyScalar(P.pscale(b,real)));
+      }
+      for(const b of active){
+        const parent=pb.get(b.parent),relative=orbitalMotion.sample(b,ms,wall,parent,snap);
+        if(relative)positions.set(b.id,positions.get(parent.id).clone().add(vec(relative).multiplyScalar(P.mscale(b,parent,real))));
         else positions.delete(b.id);
       }
       const activeIds = new Set(active.map((b) => b.id));
@@ -987,11 +978,11 @@
       for (const b of planets.filter((b) => b.id !== "sun")) {
         const points = [];
         const orbit = P.orbitPath(b, ms, null, 160);
-        if (orbit) points.push(...orbit.map(q=>vec(q).multiplyScalar(P.pscale(b,real))));
+        if (orbit) points.push(...orbit.map(q=>vec(orbitalMotion.transform(b,q,performance.now())).multiplyScalar(P.pscale(b,real))));
         else for (let n = 0; n <= 120; n++)
           points.push(
             vec(
-              P.heliocentric(b, ms + (b.period * P.DAY * n) / 120),
+              orbitalMotion.transform(b,P.fallbackHeliocentric(b, ms + (b.period * P.DAY * n) / 120),performance.now()),
             ).multiplyScalar(P.pscale(b, real)),
           );
         solarLines.add(
@@ -1028,15 +1019,17 @@
       const vertices=[];
       for(const m of active.filter(b=>b.parent===p.id&&b.period)){
         const exact=P.orbitPath(m,ms,p,160);let old=null;
-        const points=exact||Array.from({length:97},(_,k)=>P.relative(m,ms+m.period*P.DAY*k/96,p,null));
-        for(const r of points){if(!r)break;const point=vec(r).multiplyScalar(P.mscale(m,p,real));if(old)vertices.push(old.x,old.y,old.z,point.x,point.y,point.z);old=point;}
+        const points=exact||Array.from({length:97},(_,k)=>P.fallbackRelative(m,ms+m.period*P.DAY*k/96,p,null));
+        for(const r of points){if(!r)break;const point=vec(orbitalMotion.transform(m,r,performance.now())).multiplyScalar(P.mscale(m,p,real));if(old)vertices.push(old.x,old.y,old.z,point.x,point.y,point.z);old=point;}
       }
       const geometry=new T.BufferGeometry();geometry.setAttribute("position",new T.Float32BufferAttribute(vertices,3));moonLines.add(new T.LineSegments(geometry,lineMaterial));
     }
     function orbitPathsFrame(ms,now) {
-      if(!$("orbits").checked||!JPLEphemeris.supported(ms))return;
-      if(!Number.isFinite(lastPathTime)||(Math.abs(ms-lastPathTime)>1000&&now-lastPathWall>250)){
+      if(!$("orbits").checked)return;
+      const transitioning=orbitalMotion.transitioning(now);
+      if(!Number.isFinite(lastPathTime)||((Math.abs(ms-lastPathTime)>1000||lastPathRevision!==JPLEphemeris.revision||transitioning||transitioning!==lastPathTransitioning)&&now-lastPathWall>250)){
         planetOrbits(ms);drawMoonOrbits(ms);lastPathTime=ms;lastPathWall=now;
+        lastPathRevision=JPLEphemeris.revision;lastPathTransitioning=transitioning;
       }
     }
     const number = (n) =>
@@ -1206,9 +1199,9 @@
           return e;
         }),
       );
-      $("model-note").textContent = (JPLEphemeris.supported(clock.at(performance.now()))
+      $("model-note").textContent = (JPLEphemeris.supported(clock.at(performance.now()))&&JPLEphemeris.ready(clock.at(performance.now()),active)
         ? "Posiciones geométricas calculadas con efemérides JPL (2025–2049), para el mismo instante del reloj simulado. "
-        : "Fuera de 2025–2049: posiciones aproximadas con Astronomy Engine y elementos medios; la precisión de las lunas no está verificada. ") + PlanetaryOrientation.note(b);
+        : "Sin efeméride disponible para este instante: continuación aproximada con Astronomy Engine y órbitas de Kepler; la precisión de las lunas no está verificada. ") + PlanetaryOrientation.note(b);
       if(b.code==="635")$("model-note").textContent+=" Dafne usa el modelo analítico JPL SAT393; Horizons no publica una efeméride numérica vigente para este cuerpo después de 2018.";
       if (["jupiter", "saturn", "uranus"].includes(b.id))
         $("model-note").textContent +=
@@ -1717,7 +1710,7 @@
       go(selected, system);
     };
     function rate() {
-      clock.setRate(ephemerisWait ? 0 : paused ? 0 : speed * direction, performance.now());
+      clock.setRate(paused ? 0 : speed * direction, performance.now());
       $("pause").textContent = paused ? "Continuar" : "Pausar";
       $("pause").setAttribute("aria-label",paused?"Continuar tiempo":"Pausar tiempo");
       $("pause").setAttribute("aria-pressed",String(paused));
@@ -1736,17 +1729,9 @@
       rate();
     };
     function setDate(ms) {
-      if (
-        !Number.isFinite(ms) ||
-        ms < Date.UTC(1800, 0, 1) ||
-        ms >= Date.UTC(2051, 0, 1)
-      ) {
-        announce("Elegí una fecha entre 1800 y 2050.");
-        return;
-      }
+      if(!Number.isFinite(ms)){announce("Elegí una fecha válida.");return;}
       clock.setTime(ms, performance.now());
-      if(ephemerisWait)ephemerisWait.target=ms;
-      ephemerisFailure=null;lastPathTime=NaN;
+      lastPathTime=NaN;
       refreshMoons(ms);
       info(byId.get(selected));
       force = true;
@@ -2596,12 +2581,13 @@
     Q.select = (id) => go(id);
     Q.setTime = ms => setDate(ms);
     Q.motion = (id,ms=lastComputedTime) => {const b=byId.get(id);if(!b)return null;const parent=pb.get(b.parent);return {id,time:ms,relative:b.parent?P.relative(b,ms,parent):null,heliocentric:b.parent?null:P.heliocentric(b,ms),basis:P.basis(b,ms,b.parent?P.relative(b,ms,parent):null,b.parent?P.relative(b,ms+1000,parent):null),orientation:PlanetaryOrientation.angles(b,ms),orbit:P.orbitPath(b,ms,parent,160)};};
+    Q.activePositions = () => [...planets,...active].filter(b=>positions.has(b.id)).map(b=>({id:b.id,position:positions.get(b.id).toArray()}));
     Q.sceneMotion = () => [...models.values()].filter(m=>m.group.visible).map(m=>({id:m.body.id,position:m.group.position.toArray(),quaternion:m.axis.quaternion.toArray(),radius:m.radius}));
     Q.orbitLayers = () => ({planets:solarLines.visible,moons:moonLines.visible,solar:solarLines.children.map((line,i)=>({body:planets.filter(b=>b.id!=="sun")[i]?.id,first:Array.from(line.geometry.attributes.position.array.slice(0,3))})),moonLines:moonLines.children[0]?.geometry.attributes.position.count||0});
     Q.getState = () => ({
       selected,
       computedTime:lastComputedTime,
-      ephemeris:{loading:!!ephemerisWait,error:ephemerisFailure,coverage:JPLEphemeris.supported(lastComputedTime)?"JPL 2025–2049":"Aproximación fuera del intervalo JPL",loadedPackages:JPLEphemeris.cache.size},
+      ephemeris:{loading:JPLEphemeris.workers>0,error:JPLEphemeris.failure,coverage:JPLEphemeris.supported(lastComputedTime)?"JPL 2025–2049":"Aproximación fuera del intervalo JPL",loadedPackages:JPLEphemeris.cache.size,workers:JPLEphemeris.workers,transitions:orbitalMotion.state(performance.now())},
       visibleBodies:[...models.values()].filter(m=>m.group.visible).map(m=>m.body.id),
       system,
       real,
@@ -2689,7 +2675,8 @@
       height,
     });
     Q.whenIdle = () =>
-      !ephemerisWait &&
+      !JPLEphemeris.workers &&
+      !orbitalMotion.transitioning(performance.now()) &&
       !flight &&
       !milkyWay.loading &&
       !models.get(selected)?.surfaceLoading &&
@@ -2823,54 +2810,32 @@
     credits=new PlanetaryCredits({music:ambientMusic,mobile:touch,onStart:creditsStart,onPose:creditsPose,onClose:creditsClose});
     Q.ready = true;
     const clockFormatter=new Intl.DateTimeFormat("es-AR",{timeZone:"UTC",dateStyle:"medium",timeStyle:"medium",hourCycle:"h23"});
-    function timeFrame(now,ms,loading=false){
+    function timeFrame(now,ms){
       $("focus-time-display").hidden=!focusActive||credits.active;
-      if(now-lastClockUi<200&&!loading)return;
-      const label=clockFormatter.format(new Date(ms));$("sim-date").textContent=label;$("focus-sim-date").textContent=label;
-      $("focus-sim-date").dateTime=new Date(ms).toISOString();
-      $("focus-time-status").textContent=loading?"Actualizando posiciones JPL…":(clock.rate===0?"En pausa":clock.rate<0?"Tiempo en retroceso":"Tiempo en avance")+(!JPLEphemeris.supported(ms)?" · aproximado":"");
+      if(now-lastClockUi<200)return;
+      const date=new Date(ms),valid=Number.isFinite(date.getTime()),label=valid?clockFormatter.format(date):"Año aproximado "+number(1970+ms/(365.2425*P.DAY));$("sim-date").textContent=label;$("focus-sim-date").textContent=label;
+      $("focus-sim-date").dateTime=valid?date.toISOString():"";
+      $("focus-time-status").textContent=(clock.rate===0?"En pausa":clock.rate<0?"Tiempo en retroceso":"Tiempo en avance")+(!JPLEphemeris.supported(ms)||!JPLEphemeris.ready(ms,active)?" · aproximado":"");
       const timeHint="Tiempo simulado · UTC: "+label+" · "+$("focus-time-status").textContent;
       $("focus-time-info-toggle").title=timeHint; $("focus-time-info-toggle").setAttribute("aria-label",timeHint);
       $("focus-time-toggle").title=timeHint; $("focus-time-toggle").setAttribute("aria-label",timeHint+". Ajustar velocidad");
       $("elapsed").textContent=number((ms-start)/P.DAY)+" días desde el inicio";lastClockUi=now;
     }
-    function requireEphemeris(ms,now){
-      if(JPLEphemeris.ready(ms,active))return true;
-      timeFrame(now,ms,true);
-      if(!ephemerisWait&&!ephemerisFailure){
-        const wait={target:ms};ephemerisWait=wait;clock.setTime(ms,now);clock.setRate(0,now);
-        $("boot").hidden=false;$("boot").querySelector("strong").textContent="Calculando posiciones de los cuerpos";
-        JPLEphemeris.prepare(ms,active).then(()=>{
-          if(ephemerisWait!==wait)return;ephemerisWait=null;clock.setTime(wait.target,performance.now());rate();force=true;lastPathTime=NaN;info(byId.get(selected));
-        }).catch(error=>{ephemerisWait=null;ephemerisFailure=error.message;paused=true;rate();$("boot").querySelector("strong").textContent=error.message;announce(error.message);});
-      }
-      return false;
-    }
     function frame(now) {
       requestAnimationFrame(frame);
       Q.frames++;
       milkyWay.update({suspended:comparison.active||(sky.active&&!sky.integrated)});
-      timeFrame(now,ephemerisWait?ephemerisWait.target:clock.at(now));
+      timeFrame(now,clock.at(now));
       if (comparison.active) { comparison.frame(now); return; }
       if (sky.active&&!sky.integrated) { sky.frame(now); return; }
       if (document.hidden) return;
       if(credits.active)credits.frame(now);
-      let ms = clock.at(now),
-        min = Date.UTC(1800, 0, 1),
-        max = Date.UTC(2051, 0, 1) - 1;
-      if (ms < min || ms > max) {
-        clock.setTime(Math.max(min, Math.min(max, ms)), now);
-        paused = true;
-        rate();
-        ms = clock.at(now);
-        announce("Se alcanzó el límite temporal de esta versión.");
-      }
-      const preciseModel=JPLEphemeris.supported(ms);
+      const ms = clock.at(now);
+      const preciseModel=JPLEphemeris.supported(ms)&&JPLEphemeris.ready(ms,active);
       if(preciseModel!==lastMotionModel){lastMotionModel=preciseModel;info(byId.get(selected));lastPathTime=NaN;}
-      if(!requireEphemeris(ms,now))return;
-      $("boot").hidden=true;JPLEphemeris.prefetch(ms,active,direction);
-      if (force || now - lastMath > (touch ? 33 : 16)) {
-        math(ms);
+      JPLEphemeris.update(ms,active,clock.rate);
+      if (!credits.active && (force || now - lastMath > (touch ? 33 : 16))) {
+        math(ms,now);
         force = false;
         lastMath = now;
       }
