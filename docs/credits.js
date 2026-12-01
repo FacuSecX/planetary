@@ -1,18 +1,17 @@
-/* Créditos cinematográficos: recorrido del mismo simulador y atribuciones completas. */
+/* Cinematic credits: continuous roll, prepared textures, and a shared picture/audio fade. */
 (function(root){
  "use strict";
- const $=id=>document.getElementById(id),T=root.THREE;
- const itinerary=["neptune","uranus","saturn","jupiter","mars","earth","venus","mercury","sun"];
+ const $=id=>document.getElementById(id),clamp=n=>Math.max(0,Math.min(1,n)),smooth=n=>{const t=clamp(n);return t*t*(3-2*t);};
  const link=(label,url)=>{const a=document.createElement("a");a.textContent=label;a.href=url;a.target="_blank";a.rel="noopener noreferrer";return a;};
  class Credits{
   constructor({music,onStart,onPose,onClose,mobile=false}){
-   this.music=music;this.onStart=onStart;this.onPose=onPose;this.onClose=onClose;this.mobile=mobile;this.active=false;this.duration=105000;this.data=null;this.generation=0;this.elapsed=0;this.finished=false;
-   this.card=$("scene-card");this.overlay=$("credits-overlay");this.roll=$("credits-roll");this.text=$("credits-text");this.audio=$("credits-audio");this.dialog=$("credits-sources-dialog");this.status=$("credits-audio-status");
+   this.music=music;this.onStart=onStart;this.onPose=onPose;this.onClose=onClose;this.mobile=mobile;this.active=false;this.duration=123000;this.tourDuration=105000;this.data=null;this.generation=0;this.elapsed=0;this.finished=false;
+   this.card=$("scene-card");this.overlay=$("credits-overlay");this.roll=$("credits-roll");this.text=$("credits-text");this.audio=$("credits-audio");this.dialog=$("credits-sources-dialog");this.status=$("credits-audio-status");this.end=$("credits-end");this.trace=this.end.querySelector(".credits-heart-trace");this.fade=$("credits-fade");
    for(const id of ["show-credits","footer-credits"])$(id).addEventListener("click",()=>this.open());
    $("credits-close").addEventListener("click",()=>this.close());$("credits-start").addEventListener("click",()=>this.startMotion());
    $("credits-sources").addEventListener("click",()=>this.showSources());$("credits-sources-close").addEventListener("click",()=>this.dialog.close());
    this.dialog.addEventListener("close",()=>{if(this.active){this.paused=this.catalogWasPaused;this.lastWall=performance.now();this.renderButtons();$("credits-sources").focus({preventScroll:true});}});
-   this.audio.addEventListener("playing",()=>{this.status.textContent="Eternity · Stellardrone";this.renderButtons();});this.audio.addEventListener("error",()=>{if(this.active)this.status.textContent="No se pudo iniciar la música.";});
+   this.audio.addEventListener("playing",()=>{this.status.textContent="Eternity \u00b7 Stellardrone";});
    document.addEventListener("keydown",event=>{
     if(!this.active||this.dialog.open)return;
     if(event.key==="Escape"){event.preventDefault();event.stopImmediatePropagation();this.close();return;}
@@ -22,7 +21,8 @@
      if(event.shiftKey&&document.activeElement===first){last.focus();event.preventDefault();}else if(!event.shiftKey&&document.activeElement===last){first.focus();event.preventDefault();}
     }else if(!event.target.closest('button,a,input,select,dialog'))event.stopImmediatePropagation();
    },true);
-   document.addEventListener("visibilitychange",()=>{if(!this.active)return;if(document.hidden){this.hiddenAudioPlaying=!this.audio.paused;this.audio.pause();}else{this.lastWall=performance.now();if(this.hiddenAudioPlaying&&!this.finished)this.playAudio();}});
+   for(const name of ["fullscreenchange","webkitfullscreenchange"])document.addEventListener(name,()=>{const full=document.fullscreenElement||document.webkitFullscreenElement;if(full===this.card)this.enteredNative=true;else if(this.active&&this.enteredNative&&!this.closingFullscreen)this.close();});
+   document.addEventListener("visibilitychange",()=>{if(!this.active)return;if(document.hidden){this.hiddenAudioPlaying=!this.audio.paused;this.audio.pause();}else{this.lastWall=performance.now();if(this.hiddenAudioPlaying)this.playAudio();}});
   }
   creator(){
    const section=document.createElement("section");section.className="credits-creator";
@@ -32,25 +32,37 @@
    if(!this.data){const response=await fetch(new URL("credits-data.json?v=c882d934c7fb",document.baseURI));if(!response.ok)throw Error("credits unavailable");this.data=await response.json();}
    return this.data;
   }
+  setVolume(factor){this.volumeFactor=clamp(factor);if(this.audioGain){this.audio.volume=1;this.audioGain.gain.value=this.baseVolume*this.volumeFactor;}else this.audio.volume=this.baseVolume*this.volumeFactor;}
+  prepareAudio(){
+   try{const Context=root.AudioContext||root.webkitAudioContext;if(Context&&!this.audioContext){this.audioContext=new Context();this.audioSource=this.audioContext.createMediaElementSource(this.audio);this.audioGain=this.audioContext.createGain();this.audioSource.connect(this.audioGain);this.audioGain.connect(this.audioContext.destination);}this.audioContext?.resume().catch(()=>{});}catch(_){}
+   this.setVolume(1);
+  }
   open(){
-   if(this.active)return;this.returnFocus=document.activeElement;this.active=true;this.generation++;const generation=this.generation;this.elapsed=0;this.finished=false;this.loading=true;this.manual=matchMedia("(prefers-reduced-motion:reduce)").matches;this.paused=this.manual;this.lastWall=performance.now();
-   this.savedMusic=this.music.getState();this.music.pause();this.music.showControls(false);this.baseVolume=this.savedMusic.volume;this.audio.volume=this.baseVolume;this.audio.muted=this.savedMusic.muted;this.audio.src=new URL("assets/audio/eternity.mp3",document.baseURI).href;
-   this.overlay.hidden=false;this.card.classList.add("credits-mode");document.body.classList.add("showing-credits");this.card.classList.toggle("credits-manual",this.manual);this.text.replaceChildren(this.creator());$("credits-end").hidden=true;$("credits-sources").disabled=true;this.overlay.setAttribute("aria-busy","true");this.onStart();this.playAudio();this.renderButtons();$("credits-close").focus({preventScroll:true});
-   this.load().then(data=>{if(!this.active||generation!==this.generation)return;this.buildRoll(data);this.loading=false;this.lastWall=performance.now();$("credits-sources").disabled=false;this.overlay.setAttribute("aria-busy","false");}).catch(()=>{if(this.active&&generation===this.generation){this.loading=false;this.lastWall=performance.now();this.status.textContent="No se pudieron cargar todas las fuentes. Podés volver a intentarlo.";}});
+   if(this.active||this.closingFullscreen)return;this.returnFocus=document.activeElement;this.active=true;this.generation++;const generation=this.generation;this.elapsed=0;this.finished=false;this.enteredNative=(document.fullscreenElement||document.webkitFullscreenElement)===this.card;this.loading=true;this.manual=matchMedia("(prefers-reduced-motion:reduce)").matches;this.paused=this.manual;this.lastWall=performance.now();
+   this.returnAnimation?.cancel();this.overlay.append(this.fade);this.fade.hidden=false;this.fade.style.opacity="0";this.end.hidden=true;this.trace.style.strokeDashoffset="1";this.text.style.opacity="1";
+   this.savedMusic=this.music.getState();this.music.pause();this.music.showControls(false);this.baseVolume=this.savedMusic.volume;this.audio.muted=this.savedMusic.muted;this.audio.src=new URL("assets/audio/eternity.mp3",document.baseURI).href;this.prepareAudio();
+   this.overlay.hidden=false;this.card.classList.add("credits-mode","credits-preparing");document.body.classList.add("showing-credits");this.card.classList.toggle("credits-manual",this.manual);this.text.replaceChildren(this.creator());$("credits-sources").disabled=true;this.overlay.setAttribute("aria-busy","true");
+   // Request native full screen directly from the user's click; the fixed layout is the fallback.
+   if(!document.fullscreenElement&&!document.webkitFullscreenElement){try{const entered=this.card.requestFullscreen?.({navigationUI:"hide"})||this.card.webkitRequestFullscreen?.();entered?.catch(()=>{});}catch(_){}}
+   const plan=this.onStart()||{};this.tourDuration=plan.duration||105000;this.duration=this.tourDuration+18000;this.playAudio();this.renderButtons();$("credits-close").focus({preventScroll:true});
+   Promise.all([this.load(),plan.ready]).then(([data])=>{if(!this.active||generation!==this.generation)return;this.buildRoll(data);this.loading=false;this.lastWall=performance.now();this.card.classList.remove("credits-preparing");$("credits-sources").disabled=false;this.overlay.setAttribute("aria-busy","false");}).catch(()=>{if(this.active&&generation===this.generation){this.buildRoll({sections:[]});this.loading=false;this.lastWall=performance.now();this.card.classList.remove("credits-preparing");}});
   }
   buildRoll(data){
    this.text.replaceChildren(this.creator());
-   for(const item of data.sections){const section=document.createElement("section"),heading=document.createElement("h2");heading.textContent=item.title;section.append(heading);for(const value of item.lines||[]){const p=document.createElement("p");p.textContent=value;section.append(p);}const links=document.createElement("div");links.className="credits-links";for(const [label,url] of item.links||[])links.append(link(label,url));section.append(links);this.text.append(section);}
+   for(const item of data.sections){if(item.title==="Gracias por explorar")continue;const section=document.createElement("section"),heading=document.createElement("h2");heading.textContent=item.title;section.append(heading);for(const value of item.lines||[]){const p=document.createElement("p");p.textContent=value;section.append(p);}const links=document.createElement("div");links.className="credits-links";for(const [label,url] of item.links||[])links.append(link(label,url));section.append(links);this.text.append(section);}
+   this.end.hidden=false;this.text.append(this.end);
   }
-  playAudio(){this.audio.play().catch(()=>{if(this.active){this.status.textContent="No se pudo iniciar Eternity.";this.renderButtons();}});}
+  playAudio(){this.audioContext?.resume().catch(()=>{});this.audio.play().catch(()=>{if(this.active)this.status.textContent="No se pudo iniciar Eternity.";});}
   startMotion(){this.manual=false;this.paused=false;this.card.classList.remove("credits-manual");this.lastWall=performance.now();this.renderButtons();}
   frame(now){
-   if(!this.active)return;const delta=Math.max(0,now-this.lastWall);this.lastWall=now;if(!this.paused&&!this.loading&&!this.finished)this.elapsed=Math.min(this.duration,this.elapsed+delta);
-   const progress=this.elapsed/this.duration,index=Math.min(itinerary.length-1,Math.floor(progress*itinerary.length)),phase=Math.min(1,progress*itinerary.length-index),travel=index<itinerary.length-1&&phase>.6?(phase-.6)/.4:0;
-   const approach=Math.min(1,phase/.6),angle=.6*approach*approach*(3-2*approach);
-   this.pose={current:itinerary[index],next:itinerary[Math.min(index+1,itinerary.length-1)],zoom:approach,travel,angle};this.onPose(this.pose);
-   if(!this.manual){const h=this.roll.clientHeight,start=h*.4,end=-this.text.scrollHeight-70,t=Math.max(0,(this.elapsed-3000)/(this.duration-3000));this.text.style.transform=`translateY(${start+(end-start)*t}px)`;}
-   if(!this.finished&&this.elapsed>=this.duration){this.finished=true;$("credits-end").hidden=false;this.renderButtons();}
+   if(!this.active)return;const delta=Math.min(80,Math.max(0,now-this.lastWall));this.lastWall=now;if(!this.paused&&!this.loading&&!this.finished)this.elapsed=Math.min(this.duration,this.elapsed+delta);
+   const progress=Math.min(1,this.elapsed/this.tourDuration),closing=Math.max(0,this.elapsed-this.tourDuration);
+   this.pose=this.onPose({progress,closing});
+   if(!this.manual){const h=this.roll.clientHeight,start=h*.4,end=h*.5-this.end.offsetTop-this.end.offsetHeight*.5,t=root.PlanetaryCreditsCameraTour.ease((this.elapsed-3000)/(this.tourDuration-3000),.035);this.text.style.transform=`translateY(${start+(end-start)*t}px)`;}
+   const heart=smooth((closing-600)/3600),textOpacity=1-smooth((closing-5500)/2500),fade=smooth((closing-15000)/3000);
+   this.trace.style.strokeDashoffset=String(1-heart);this.text.style.opacity=String(textOpacity);this.fade.style.opacity=String(fade);this.setVolume(1-fade);
+   this.endingState={phase:closing<=0?"roll":closing<4200?"heart":closing<8000?"text":closing<15000?"galaxy":"fade",closing,heart,textOpacity,fade,volumeFactor:this.volumeFactor};
+   if(!this.finished&&this.elapsed>=this.duration){this.finished=true;this.close(true);}
   }
   renderButtons(){$("credits-start").hidden=!this.manual;}
   bodyName(id){return root.Data.bodies.find(b=>b.id===id)?.name||root.Catalog.moons.find(m=>m.id===id||"m"+m.code===id)?.name||id;}
@@ -73,10 +85,14 @@
    }
    this.catalogWasPaused=this.paused;this.paused=true;this.lastWall=performance.now();this.dialog.showModal();this.renderButtons();
   }
-  close(){
-   if(!this.active)return;if(this.dialog.open)this.dialog.close();this.active=false;this.generation++;this.audio.pause();this.audio.removeAttribute("src");this.audio.load();this.overlay.hidden=true;this.card.classList.remove("credits-mode","credits-manual");document.body.classList.remove("showing-credits");this.onClose();this.music.pause();this.returnFocus?.focus({preventScroll:true});
+  close(automatic=false){
+   if(!this.active)return;if(this.dialog.open)this.dialog.close();this.active=false;this.closingFullscreen=true;const generation=++this.generation;this.setVolume(0);this.audio.pause();this.audio.removeAttribute("src");this.audio.load();this.audioContext?.suspend().catch(()=>{});this.music.pause();
+   const finish=()=>{this.closingFullscreen=false;this.overlay.hidden=true;this.card.classList.remove("credits-mode","credits-manual","credits-preparing","maximized");document.body.classList.remove("showing-credits","scene-maximized");this.onClose();document.body.append(this.fade);this.returnFocus?.focus({preventScroll:true});
+    if(automatic&&!matchMedia("(prefers-reduced-motion:reduce)").matches){this.returnAnimation=this.fade.animate([{opacity:1},{opacity:0}],{duration:700,easing:"ease-out",fill:"forwards"});this.returnAnimation.finished.then(()=>{if(generation===this.generation)this.fade.hidden=true;}).catch(()=>{});}else this.fade.hidden=true;
+   };
+   if(document.fullscreenElement||document.webkitFullscreenElement){try{const exited=document.exitFullscreen?.()||document.webkitExitFullscreen?.();if(exited?.then)exited.then(finish,finish);else finish();}catch(_){finish();}}else finish();
   }
-  getState(){return {active:this.active,paused:this.paused,manual:this.manual,elapsed:this.elapsed,duration:this.duration,finished:this.finished,loading:this.loading,pose:this.pose||null,music:{title:"Eternity",artist:"Stellardrone",playing:!this.audio.paused,muted:this.audio.muted},catalog:{photos:this.data?.photos.length||0,surfaces:this.data?.surfaces.length||0,documents:this.data?.documents.length||0}};}
+  getState(){return {active:this.active,closingFullscreen:!!this.closingFullscreen,paused:this.paused,manual:this.manual,elapsed:this.elapsed,duration:this.duration,tourDuration:this.tourDuration,finished:this.finished,loading:this.loading,pose:this.pose||null,ending:this.endingState||null,music:{title:"Eternity",artist:"Stellardrone",playing:!this.audio.paused,muted:this.audio.muted,volumeFactor:this.volumeFactor},catalog:{photos:this.data?.photos.length||0,surfaces:this.data?.surfaces.length||0,documents:this.data?.documents.length||0}};}
  }
  root.PlanetaryCredits=Credits;
 })(globalThis);

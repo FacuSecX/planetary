@@ -335,12 +335,9 @@
     }
     function updateSurface(m) {
       if (m.lunar) return;
-      const detailed =
-        selected === m.body.id && !system && m.angularRadiusPx >= 35;
-      const request =
-        detailed && controlledTexture(m.body.id)
-          ? $("lunar-quality").value
-          : "auto";
+      const cinematic = !!credits?.active && creditsPrefetch.has(m.body.id);
+      const detailed = cinematic || (selected === m.body.id && !system && m.angularRadiusPx >= 35);
+      const request = cinematic ? "medium" : detailed && controlledTexture(m.body.id) ? $("lunar-quality").value : "auto";
       const nativeDesktop =
         !touch && !controlledTexture(m.body.id) && !m.lowMemoryFallback;
       let size = nativeDesktop
@@ -365,7 +362,7 @@
         ),
       );
       const key = size + ":" + detailed + (m.body.id === "venus" ? ":"+$("atmospheres").checked : "");
-      if (m.surfaceKey === key) return;
+      if (m.surfaceKey === key) return m.surfacePromise;
       replaceSurface(m, files);
       m.surfaceKey = key;
       const token = m.surfaceToken;
@@ -375,11 +372,12 @@
         $("lunar-status").dataset.loadedWidth = "0";
         $("lunar-status").dataset.loadedFile = "";
       }
-      Promise.all(
+      m.surfacePromise = Promise.all(
         jobs.map(async (job, i) => {
           const tex = await loadTexture(files[i]);
           if (m.surfaceToken !== token) return;
           job.fn(tex);
+          if (cinematic) renderer.initTexture?.(tex);
           if (job.file === (m.body.id === "venus" && !$("atmospheres").checked ? "venus-surface.jpg" : m.body.texture)) {
             m.surfaceSourceWidth = tex.image?.width || 0;
             m.surfaceSourceFile = files[i];
@@ -413,6 +411,7 @@
           if (m.surfaceToken === token) m.surfaceLoading = false;
           trimTextures();
         });
+      return m.surfacePromise;
     }
     async function lunarHeight(m, ppd, signal) {
       if (m.lunar.heightCache.has(ppd)) return m.lunar.heightCache.get(ppd);
@@ -1219,7 +1218,7 @@
         1.08
       );
     }
-    let comparison = null, sky = null, skySavedRate = null, skyOpenedAt = 0, skySavedFov = null, skyShortcuts = null, credits = null, savedCredits = null;
+    let comparison = null, sky = null, skySavedRate = null, skyOpenedAt = 0, skySavedFov = null, skyShortcuts = null, credits = null, savedCredits = null, creditsTour = null, creditsPrefetch = new Set();
     function go(id, overview = false, moonView = false, preserve = false) {
       if (comparison?.active) comparison.close();
       if (sky?.active) sky.close();
@@ -2118,7 +2117,7 @@
         const needsSurface =
           onScreen &&
           m.angularRadiusPx >= (m.surfaceKey || m.lunar?.key ? 1.5 : 3);
-        if (needsSurface) {
+        if (needsSurface || (credits?.active && creditsPrefetch.has(b.id))) {
           if (b.id === "m301") updateLunar(m);
           else updateSurface(m);
         } else if (m.surfaceKey || m.surfaceFiles.size) {
@@ -2691,6 +2690,10 @@
     $("compare-sizes").onclick = () => comparison.open();
     $("comparison-settings-open").onclick = () => comparison.open();
     skyShortcuts=new PlanetarySkyShortcuts({sky,beforeOpen:()=>{closeFocusSearch();ambientMusic.showControls(false);$("focus-settings").hidden=true;$("focus-options").setAttribute("aria-expanded","false");}});
+    function prepareCreditsBodies(ids) {
+      creditsPrefetch=new Set(ids);
+      return Promise.all(ids.map(async id=>{const m=model(byId.get(id));if(AuroraProfiles[id]){let effect=auroraEffects.effects.get(id);if(effect&&effect.tier!==auroraEffects.tier()){auroraEffects.remove(effect);effect=null;}if(!effect)auroraEffects.create(m,auroraEffects.tier());}await updateSurface(m);if(!m.surfaceSourceWidth)await updateSurface(m);})).then(()=>renderer.compileAsync?.(scene,camera));
+    }
     function creditsStart() {
       const previousSky=sky.active?{mode:sky.mode,target:sky.targetId}:null,previousComparison=comparison.active;
       if(sky.active)sky.close();if(comparison.active)comparison.close();
@@ -2698,41 +2701,29 @@
       savedCredits={selected,system,real,freeCamera,yaw,pitch,distance,goalYaw,goalPitch,goalDistance,target:target.clone(),freeTarget:freeTarget.clone(),flight,sim:clock.at(now),rate:clock.rate,fov:camera.fov,started:now,scroll:scrollY,previousSky,previousComparison,qualities:{...textureQuality},controls:[...document.querySelectorAll('.layers input,.milky-way-settings select')].map(element=>({element,checked:element.type==="checkbox"?element.checked:null,value:element.value}))};
       clock.setRate(0,now);stopFree();gesture.points.clear();gesture.multi=false;closeSearch();closeFocusSearch();$("focus-settings").hidden=true;$("focus-options").setAttribute("aria-expanded","false");
       for(const id of ["orbits","moon-orbits","all-moons","names","photos","regions","flare","auroras"])$(id).checked=false;
-      $("atmospheres").checked=true;$("milky-way").checked=true;$("milky-way-style").value="natural";$("milky-way-quality").value=touch?"4096":"8192";
-      const background=milkyWay.getState();if(background.style!=="natural"||background.sourceWidth!==milkyWay.desiredSize())milkyWay.load();else milkyWay.sync();
-      for(const id of ["sun","mercury","venus","earth","mars","jupiter","saturn","uranus","neptune"])textureQuality[id]=touch?"eco":id==="mercury"?"auto":"standard";
-      real=true;camera.fov=42;camera.updateProjectionMatrix();flight=null;freeCamera=false;go("neptune");flight=null;auroraEffects.sync();resize();
+      $("atmospheres").checked=true;$("auroras").checked=true;$("milky-way").checked=true;$("milky-way-style").value="natural";$("milky-way-quality").value=touch?"4096":"8192";
+      const background=milkyWay.getState(),skyReady=background.style!=="natural"||background.sourceWidth!==milkyWay.desiredSize()?milkyWay.load():Promise.resolve();milkyWay.sync();
+      for(const id of PlanetaryCreditsCameraTour.itinerary)textureQuality[id]="medium";
+      real=true;camera.fov=42;camera.updateProjectionMatrix();flight=null;freeCamera=false;selected="neptune";system=false;active=[];for(const id of PlanetaryCreditsCameraTour.itinerary)model(byId.get(id));math(savedCredits.sim);auroraEffects.select(byId.get(selected));resize();
+      creditsTour=new PlanetaryCreditsCameraTour({bodies:PlanetaryCreditsCameraTour.itinerary.map(id=>({id,center:positions.get(id).clone(),radius:radius(byId.get(id)),extent:byId.get(id).ring?.[1]||1.05})),aspect:camera.aspect,fov:42,mobile:touch});
+      return {duration:creditsTour.duration*1000,ready:Promise.all([skyReady,prepareCreditsBodies(PlanetaryCreditsCameraTour.itinerary.slice(0,2))])};
     }
-    function creditsPose(pose) {
-      const smooth=n=>n*n*(3-2*n);
-      const point=(id,zoom,angle)=>{
-        const b=byId.get(id),center=positions.get(id).clone(),r=radius(b);
-        const sun=center.clone().negate();if(sun.lengthSq()<1e-12)sun.set(1,.2,1);sun.normalize();
-        const side=new T.Vector3().crossVectors(sun,new T.Vector3(0,1,0)).normalize();
-        const a=-.45+angle*.8,direction=sun.multiplyScalar(Math.cos(a)).addScaledVector(side,Math.sin(a)).add(new T.Vector3(0,.22,0)).normalize();
-        const limiting=Math.atan(Math.tan(camera.fov*Math.PI/360)*Math.min(1,camera.aspect));
-        const fit=(b.ring?.[1]||1.05)*1.15/Math.sin(limiting),distanceR=fit*(2.2-1.3*smooth(zoom));
-        return {eye:center.clone().addScaledVector(direction,r*distanceR),look:center.clone().addScaledVector(side,touch?0:r*.85),radius:r};
-      };
-      const a=point(pose.current,pose.zoom,pose.angle);let current=pose.current,orientation=null;
-      if(pose.travel>0){
-        const b=point(pose.next,0,0),u=pose.travel,t=u<.5?16*Math.pow(u,5):1-16*Math.pow(1-u,5);
-        const length=b.eye.distanceTo(a.eye),lift=new T.Vector3(0,length*.06,0);
-        const outwardA=a.eye.clone().sub(positions.get(pose.current)).normalize(),outwardB=b.eye.clone().sub(positions.get(pose.next)).normalize(),tangentA=new T.Vector3().crossVectors(outwardA,new T.Vector3(0,1,0)).normalize();
-        const controlA=a.eye.clone().addScaledVector(tangentA,length*.22).addScaledVector(outwardA,length*.12).add(lift),controlB=b.eye.clone().addScaledVector(outwardB,length*.32);
-        const fromRotation=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(a.eye,a.look,new T.Vector3(0,1,0)));
-        const eye=new T.CubicBezierCurve3(a.eye.clone(),controlA,controlB,b.eye).getPoint(t),toRotation=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(b.eye,b.look,new T.Vector3(0,1,0)));
-        orientation=fromRotation.slerp(toRotation,smooth(u));a.eye.copy(eye);a.look.lerp(b.look,t);a.radius=Math.min(a.radius,b.radius);if(t>.5)current=pose.next;
-      }
-      if(selected!==current){go(current);flight=null;}
-      freeCamera=false;flight=null;target.copy(a.look);distance=goalDistance=a.eye.distanceTo(a.look);camera.position.copy(a.eye);camera.up.set(0,1,0);if(orientation)camera.quaternion.copy(orientation);else camera.lookAt(a.look);camera.near=Math.max(1e-9,Math.min(a.radius/100,distance/1000));camera.far=Math.max(7000,distance*10);camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
+    function creditsPose({progress,closing}) {
+      creditsTour.resize(camera.aspect);
+      const sample=creditsTour.sample(progress);
+      if(sample.prefetch.join()!==[...creditsPrefetch].join())prepareCreditsBodies(sample.prefetch);
+      if(selected!==sample.current){selected=sample.current;auroraEffects.select(byId.get(selected));}
+      const galactic=new T.Vector3(1,0,0).applyMatrix3(milkyWay.basis.clone().invert()).normalize();
+      const pose=closing>0?creditsTour.closing(closing/1000,galactic):sample;
+      freeCamera=false;flight=null;target.copy(pose.look);distance=goalDistance=pose.eye.distanceTo(pose.look);camera.position.copy(pose.eye);camera.quaternion.copy(pose.quaternion);camera.fov=pose.fov||42;camera.near=Math.max(1e-9,Math.min(pose.radius/100,distance/1000));camera.far=7000;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
+      return {current:sample.current,next:sample.next,stage:closing>0?"closing":sample.stage,phase:sample.phase,prefetch:sample.prefetch};
     }
     function creditsClose() {
-      const state=savedCredits;if(!state)return;const now=performance.now();
+      const state=savedCredits;if(!state)return;const now=performance.now();creditsPrefetch.clear();creditsTour=null;
       selected=state.selected;system=state.system;real=state.real;freeCamera=state.freeCamera;yaw=state.yaw;pitch=state.pitch;distance=state.distance;goalYaw=state.goalYaw;goalPitch=state.goalPitch;goalDistance=state.goalDistance;target.copy(state.target);freeTarget.copy(state.freeTarget);flight=state.flight;if(flight)flight.start+=now-state.started;
       for(const item of state.controls){if(item.checked!==null)item.element.checked=item.checked;else item.element.value=item.value;}Object.assign(textureQuality,state.qualities);
       clock.setTime(state.sim,now);clock.setRate(state.rate,now);camera.fov=state.fov;camera.updateProjectionMatrix();planetOrbits(state.sim);refreshMoons(state.sim);math(state.sim);info(byId.get(selected));refreshPins();atmosphereFrame();
-      const background=milkyWay.getState();if($("milky-way").checked&&(background.style!==$("milky-way-style").value||background.sourceWidth!==milkyWay.desiredSize()))milkyWay.load();else milkyWay.sync();auroraEffects.sync();skyShortcuts.sync();syncComparisonFlight();cameraTime=null;force=true;savedCredits=null;resize();
+      const background=milkyWay.getState();if($("milky-way").checked&&(background.style!==$("milky-way-style").value||background.sourceWidth!==milkyWay.desiredSize()))milkyWay.load();else milkyWay.sync();auroraEffects.sync();skyShortcuts.sync();syncComparisonFlight();cameraTime=null;force=true;savedCredits=null;syncFullscreen();resize();
       if(state.previousSky){sky.open(state.previousSky.mode);if(state.previousSky.target)sky.focusTarget(state.previousSky.target);}
       else if(state.previousComparison)comparison.open();
       requestAnimationFrame(()=>scrollTo({top:state.scroll,behavior:"instant"}));
