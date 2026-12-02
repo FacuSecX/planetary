@@ -1204,8 +1204,8 @@
           return e;
         }),
       );
-      $("model-note").textContent = (JPLEphemeris.supported(clock.at(performance.now()))&&JPLEphemeris.ready(clock.at(performance.now()),active)
-        ? "Posiciones geométricas calculadas con efemérides JPL (2025–2049), para el mismo instante del reloj simulado. "
+      $("model-note").textContent = (JPLEphemeris.covered(clock.at(performance.now()),active)&&JPLEphemeris.ready(clock.at(performance.now()),active)
+        ? "Posiciones geométricas calculadas con efemérides JPL (hasta 2099 para planetas y lunas principales; hasta 2049 para los demás satélites), para el mismo instante del reloj simulado. "
         : "Sin efeméride disponible para este instante: continuación aproximada con Astronomy Engine y órbitas de Kepler; la precisión de las lunas no está verificada. ") + PlanetaryOrientation.note(b);
       if(b.code==="635")$("model-note").textContent+=" Dafne usa el modelo analítico JPL SAT393; Horizons no publica una efeméride numérica vigente para este cuerpo después de 2018.";
       if (["jupiter", "saturn", "uranus"].includes(b.id))
@@ -1423,7 +1423,7 @@
         orbitalCamera.orientation.slerpQuaternions(f.orientation,f.toOrientation,u);
         if (t === 1) flight = null;
       } else if(system)target.copy(dest);
-      else target.copy(cameraFraming.update(byId.get(selected),{positions}));
+      else target.copy(cameraFraming.update(byId.get(selected),{positions,parent:pb.get(byId.get(selected).parent),real,distance,fov:camera.fov,aspect:camera.aspect,dt}));
       const q = orbitalCamera.compose(new T.Quaternion().setFromEuler(
         new T.Euler(pitch, yaw, 0, "YXZ"),
       ));
@@ -2604,7 +2604,7 @@
     Q.getState = () => ({
       selected,
       computedTime:lastComputedTime,
-      ephemeris:{loading:JPLEphemeris.workers>0,error:JPLEphemeris.failure,coverage:JPLEphemeris.supported(lastComputedTime)?"JPL 2025–2049":"Aproximación fuera del intervalo JPL",loadedPackages:JPLEphemeris.cache.size,workers:JPLEphemeris.workers,transitions:orbitalMotion.state(performance.now())},
+      ephemeris:{loading:JPLEphemeris.workers>0,error:JPLEphemeris.failure,coverage:JPLEphemeris.covered(lastComputedTime,active)?"JPL · intervalo cubierto":"Aproximación fuera del intervalo disponible",loadedPackages:JPLEphemeris.cache.size,workers:JPLEphemeris.workers,transitions:orbitalMotion.state(performance.now())},
       visibleBodies:[...models.values()].filter(m=>m.group.visible).map(m=>m.body.id),
       system,
       real,
@@ -2841,7 +2841,7 @@
       if(now-lastClockUi<200)return;
       const date=new Date(ms),valid=Number.isFinite(date.getTime()),label=valid?clockFormatter.format(date):"Año aproximado "+number(1970+ms/(365.2425*P.DAY));$("sim-date").textContent=label;$("focus-sim-date").textContent=label;
       $("focus-sim-date").dateTime=valid?date.toISOString():"";
-      $("focus-time-status").textContent=(clock.rate===0?"En pausa":clock.rate<0?"Tiempo en retroceso":"Tiempo en avance")+(!JPLEphemeris.supported(ms)||!JPLEphemeris.ready(ms,active)?" · aproximado":"");
+      $("focus-time-status").textContent=(clock.rate===0?"En pausa":clock.rate<0?"Tiempo en retroceso":"Tiempo en avance")+(!JPLEphemeris.covered(ms,active)||!JPLEphemeris.ready(ms,active)?" · aproximado":"");
       const timeHint="Tiempo simulado · UTC: "+label+" · "+$("focus-time-status").textContent;
       $("focus-time-info-toggle").title=timeHint; $("focus-time-info-toggle").setAttribute("aria-label",timeHint);
       $("focus-time-toggle").title=timeHint; $("focus-time-toggle").setAttribute("aria-label",timeHint+". Ajustar velocidad");
@@ -2857,7 +2857,7 @@
       if (document.hidden) {orbitalCamera.suspend();return;}
       if(credits.active)credits.frame(now);
       const ms = clock.at(now);
-      const preciseModel=JPLEphemeris.supported(ms)&&JPLEphemeris.ready(ms,active);
+      const preciseModel=JPLEphemeris.covered(ms,active)&&JPLEphemeris.ready(ms,active);
       if(preciseModel!==lastMotionModel){lastMotionModel=preciseModel;info(byId.get(selected));lastPathTime=NaN;}
       JPLEphemeris.update(ms,active,clock.rate);
       if (!credits.active && (force || now - lastMath > (touch ? 33 : 16))) {

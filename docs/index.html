@@ -24,7 +24,7 @@
     <script defer src="texture-assets.js?v=2.8-night-3e1a1c818c9e"></script>
     <script defer src="lunar-detail.js?v=11-mars-original"></script>
     <script defer src="rendering.js?v=3.2-free-camera-sun-beaa21aa7e28"></script>
-    <script defer src="ephemeris.js?v=2.9-continuous-d6d2a81bb417"></script>
+    <script defer src="ephemeris.js?v=3.3-host-phases-3b2d640848a7"></script>
     <script defer src="rotation-data.js?v=2.6-motion-f7b0cefc45eb"></script>
     <script defer src="rotation-model.js?v=2.9-continuous-d6d2a81bb417"></script>
     <script defer src="physics.js?v=2.9-continuous-d6d2a81bb417"></script>
@@ -51,9 +51,9 @@
     <script defer src="night-lights.js?v=3.2-free-camera-sun-beaa21aa7e28"></script>
     <script defer src="continuous-motion.js?v=3.0-orbit-camera-8b7669e7dc1e"></script>
     <script defer src="orbit-camera.js?v=3.1-stable-reference-34fe01883ec3"></script>
-    <script defer src="camera-framing.js?v=3.2-free-camera-sun-beaa21aa7e28"></script>
+    <script defer src="camera-framing.js?v=3.3-host-phases-3b2d640848a7"></script>
     <script defer src="solar-lighting.js?v=3.2-free-camera-sun-beaa21aa7e28"></script>
-    <script defer src="app.js?v=3.2-free-camera-sun-beaa21aa7e28"></script>
+    <script defer src="app.js?v=3.3-host-phases-3b2d640848a7"></script>
     <script defer src="mobile-layout.js?v=2.7-quickinfo-0ee388c0935e"></script>
   </head>
   <body>
@@ -564,7 +564,7 @@
       <details class="method">
         <summary>Cómo funciona · precisión, fuentes y créditos</summary>
         <p>
-          Todos los cuerpos usan un reloj común. Las efemérides JPL de 2025–2049
+          Todos los cuerpos usan un reloj común. Las efemérides JPL cubren 2025–2099 para planetas, planetas enanos y lunas principales, y 2025–2049 para los demás satélites. Las posiciones
           se cargan en segundo plano. Si faltan datos o se navega fuera de ese
           intervalo, las órbitas continúan mediante aproximaciones matemáticas,
           sin detener el tiempo. Las fechas lejanas no representan predicciones
@@ -680,7 +680,7 @@
         disponible. Las velocidades y fechas usan UTC para evitar ambigüedades.
       </p>
       <p>
-        En pantalla completa, pulsá la superficie de un cuerpo para ver una ficha breve; otro clic o toque la cierra. Pulsar su nombre conserva el viaje hacia él. Al alejarte con el zoom, la cámara deja de seguir al cuerpo y conserva su centro en el espacio. Elegir un destino vuelve a activar el seguimiento. El reloj de la barra muestra la fecha simulada. El buscador queda en la barra inferior; en celular
+        En pantalla completa, pulsá la superficie de un cuerpo para ver una ficha breve; otro clic o toque la cierra. Pulsar su nombre conserva el viaje hacia él. Al alejarte de una luna, la vista se centra suavemente en su planeta para mostrar el sistema sin giros automáticos. Al ampliar la vista de todo el sistema solar, se centra en el Sol. El reloj de la barra muestra la fecha simulada. El buscador queda en la barra inferior; en celular
         tocá ⌕ para desplegarlo. Se cierra al elegir un destino. La intensidad
         del destello se ajusta en las capas o en «Ajustes» al usar pantalla
         completa.
