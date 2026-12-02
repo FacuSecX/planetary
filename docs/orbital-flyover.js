@@ -47,23 +47,23 @@
 
   class OrbitalFlyover{
     constructor({bodies,music=null,sunSettings=()=>({enabled:true,gain:1.5}),onOpen=()=>{},onClose=()=>{},available=true}){
-      this.bodies=bodies;this.byId=new Map(bodies.map(b=>[b.id,b]));this.music=music;this.sunSettings=sunSettings;this.onOpen=onOpen;this.onClose=onClose;this.available=available;this.active=false;this.generation=0;this.mode='high';this.earthRoute='argentina';this.cameraRoll=0;this.goalRoll=0;this.rollHeld=new Set();this.localTime=new root.PlanetaryLocalTime();
+      this.bodies=bodies;this.byId=new Map(bodies.map(b=>[b.id,b]));this.music=music;this.sunSettings=sunSettings;this.onOpen=onOpen;this.onClose=onClose;this.available=available;this.active=false;this.generation=0;this.mode='real';this.vehicle='horizonte';this.earthRoute='argentina';this.cameraRoll=0;this.goalRoll=0;this.rollHeld=new Set();this.localTime=new root.PlanetaryLocalTime();
       this.dialog=document.createElement('dialog');this.dialog.id='orbital-flyover';this.dialog.setAttribute('aria-labelledby','flyover-title');
       this.dialog.innerHTML=`<div class="flyover-stage"></div>
-        <header class="flyover-top"><div><p class="flyover-eyebrow">HORIZONTE · EXPERIENCIA ORBITAL</p><h2 id="flyover-title">Sobrevuelo orbital</h2></div><div class="flyover-top-actions"><span class="flyover-clock"><span id="flyover-clock-label">HORA REAL LOCAL</span><time id="flyover-local-time"></time></span><button id="flyover-music-toggle" type="button" aria-expanded="false" aria-controls="flyover-music-panel">♫ Música</button><button id="flyover-close" type="button">Volver al planetario <span aria-hidden="true">×</span></button></div></header>
+        <header class="flyover-top"><div><p class="flyover-eyebrow">HORIZONTE · EXPERIENCIA ORBITAL</p><h2 id="flyover-title">Sobrevuelo orbital</h2></div><div class="flyover-top-actions"><span class="flyover-clock"><span id="flyover-clock-label">HORA REAL LOCAL</span><time id="flyover-local-time"></time></span><button id="flyover-iss-toggle" type="button">Ver la ISS espacial</button><button id="flyover-music-toggle" type="button" aria-expanded="false" aria-controls="flyover-music-panel">♫ Música</button><button id="flyover-close" type="button">Volver al planetario <span aria-hidden="true">×</span></button></div></header>
         <section class="flyover-picker" aria-label="Destino de sobrevuelo"><label for="flyover-body">Cuerpo a sobrevolar</label><select id="flyover-body"></select><span id="flyover-data-note"></span><button id="flyover-companion" type="button" hidden></button></section>
         <section id="flyover-music-panel" class="flyover-music-panel" aria-label="Música del planetario" hidden><span id="flyover-music-title"></span><div class="flyover-music-actions"><button id="flyover-music-prev" type="button" aria-label="Canción anterior">‹</button><button id="flyover-music-play" type="button">Reproducir</button><button id="flyover-music-next" type="button" aria-label="Canción siguiente">›</button><button id="flyover-music-mute" type="button">Silenciar</button></div><label>Volumen <input id="flyover-music-volume" type="range" min="0" max="100" step="1"></label></section>
-        <footer class="flyover-bottom"><div class="flyover-status"><span id="flyover-light" class="flyover-light">Lado diurno</span><strong id="flyover-destination">Tierra</strong><span id="flyover-texture-status" role="status"></span></div><div class="flyover-metrics"><label id="flyover-route-control" for="flyover-route">Trayectoria<select id="flyover-route"><option value="argentina" selected>Sobrevuelo Argentina</option><option value="polar">Polar</option><option value="southAmerica">Sudamérica · 35°</option><option value="europeAsia">Europa y Asia · 55°</option></select></label><label class="flyover-rate-label" for="flyover-rate">Velocidad<select id="flyover-rate"><option value="real">Velocidad real</option><option value="low">Baja · 18 min</option><option value="medium">Media · 9 min</option><option value="high" selected>Alta · 4 min 30 s</option></select></label><div><span>Altitud</span><strong id="flyover-altitude"></strong></div><div><span id="flyover-speed-label">Velocidad adaptada</span><strong id="flyover-speed"></strong></div><div><span>Tiempo restante</span><strong id="flyover-remaining" role="timer" aria-live="off"></strong></div></div><p>Arrastrá para mirar alrededor de la nave · rueda para acercar la cámara · Q/E para inclinar <button id="flyover-reset" type="button">Restablecer vista</button></p></footer>`;
+        <div id="flyover-iss-loading" class="flyover-iss-loading" hidden><p id="flyover-iss-message" role="status"></p><button id="flyover-iss-retry" type="button" hidden>Reintentar</button></div><footer class="flyover-bottom"><div class="flyover-status"><span id="flyover-light" class="flyover-light">Lado diurno</span><strong id="flyover-destination">Tierra</strong><span id="flyover-texture-status" role="status"></span></div><div class="flyover-metrics"><label id="flyover-route-control" for="flyover-route">Trayectoria<select id="flyover-route"><option value="argentina" selected>Sobrevuelo Argentina</option><option value="polar">Polar</option><option value="southAmerica">Sudamérica · 35°</option><option value="europeAsia">Europa y Asia · 55°</option></select></label><label class="flyover-rate-label" for="flyover-rate">Velocidad<select id="flyover-rate"><option value="real">Velocidad real</option><option value="low">Baja · 18 min</option><option value="medium">Media · 9 min</option><option value="high" selected>Alta · 4 min 30 s</option></select></label><div><span>Altitud</span><strong id="flyover-altitude"></strong></div><div><span id="flyover-speed-label">Velocidad adaptada</span><strong id="flyover-speed"></strong></div><div><span>Tiempo restante</span><strong id="flyover-remaining" role="timer" aria-live="off"></strong></div></div><p>Arrastrá para mirar alrededor de la nave · rueda para acercar la cámara · Q/E para inclinar <button id="flyover-reset" type="button">Restablecer vista</button></p></footer>`;
       document.getElementById('scene-card').append(this.dialog);
       this.$=id=>this.dialog.querySelector('#'+id);this.stage=this.dialog.querySelector('.flyover-stage');this.select=this.$('flyover-body');
       const footer=this.dialog.querySelector('.flyover-bottom'),hints=document.createElement('span');hints.className='flyover-hints';
-      footer.prepend(this.dialog.querySelector('.flyover-picker'));hints.append(this.$('flyover-data-note'),this.$('flyover-companion'));footer.lastElementChild.prepend(hints);
+      footer.prepend(this.dialog.querySelector('.flyover-picker'));hints.append(this.$('flyover-data-note'),this.$('flyover-companion'));const source=document.createElement('a');source.id='flyover-iss-source';source.href='https://www.nasa.gov/general/spaceflight-nasa-gov-has-been-retired/';source.target='_blank';source.rel='noopener';source.hidden=true;hints.append(source);footer.lastElementChild.prepend(hints);
       const planets=bodies.filter(b=>!b.parent&&b.id!=='sun');
       for(const [label,list] of [['Planetas y planetas enanos',planets],...planets.map(p=>['Lunas de '+p.name,bodies.filter(b=>b.parent===p.id)])]){
         if(!list.length)continue;const group=document.createElement('optgroup');group.label=label;
         for(const b of list){const o=document.createElement('option');o.value=b.id;o.disabled=!(b.radius>0);o.textContent=b.name+(o.disabled?' · radio no determinado':'');group.append(o);}this.select.append(group);
       }
-      this.$('flyover-close').onclick=()=>this.close();this.$('flyover-reset').onclick=()=>this.resetView();this.select.onchange=()=>this.changeBody(this.select.value);
+      this.$('flyover-iss-toggle').onclick=()=>{const iss=this.vehicle==='iss';this.close();iss?this.open('earth'):this.openISS();};this.$('flyover-iss-retry').onclick=()=>this.openISS();this.$('flyover-close').onclick=()=>this.close();this.$('flyover-reset').onclick=()=>this.resetView();this.select.onchange=()=>this.changeBody(this.select.value);
       this.$('flyover-route').onchange=()=>this.setRoute(this.$('flyover-route').value);
       this.$('flyover-rate').onchange=()=>this.setMode(this.$('flyover-rate').value);this.$('flyover-companion').onclick=()=>this.aimCompanion();
       this.$('flyover-music-toggle').onclick=()=>this.showMusic(this.$('flyover-music-panel').hidden);
@@ -79,11 +79,56 @@
       this.resizeObserver=new ResizeObserver(()=>{if(this.active)this.resize();});this.resizeObserver.observe(this.stage);
       this.visibility=()=>{if(this.active){this.lastWall=null;this.pointer=null;this.releaseRoll();this.localTime.refresh(performance.now(),true);}};document.addEventListener('visibilitychange',this.visibility);root.addEventListener('blur',this.visibility);
     }
-    open(id='earth'){
+    openISS(){if(this.active)this.close();this.open('earth','iss');}
+    async prepareISS(){
+      const craft=this.craft;this.issData=new root.ISSOrbitData();this.issReady=false;this.issError=null;this.issNextRefresh=Date.now()+3600000;
+      this.$('flyover-iss-loading').hidden=false;this.$('flyover-iss-retry').hidden=true;
+      this.$('flyover-iss-message').textContent='Preparando la estación y la trayectoria de NASA…';
+      const data=this.issData;
+      for(const id of ['flyover-altitude','flyover-speed','flyover-remaining'])this.$(id).textContent='—';this.$('flyover-data-note').textContent='Comprobando posición…';
+      const results=await Promise.allSettled([
+        data.load(),
+        craft.load(r=>{if(this.active&&this.craft===craft)this.$('flyover-iss-message').textContent=r===1?'Comprobando trayectoria de NASA…':'Preparando el modelo de la ISS'+(r?' · '+Math.round(r*100)+' %':'…');})
+      ]);
+      if(!this.active||this.craft!==craft)return;
+      const failed=results.find(r=>r.status==='rejected');
+      if(failed){this.issFailure(failed.reason?.message||'No se pudo preparar la ISS.');return;}
+      this.issReady=true;this.issNode=this.issData.nextAscending(Date.now());this.$('flyover-iss-loading').hidden=true;
+    }
+    issFailure(message){
+      this.issError=message;this.issReady=false;this.state={active:true,vehicle:'iss',version:5,trackingAvailable:false,error:message};
+      this.$('flyover-iss-loading').hidden=false;this.$('flyover-iss-message').textContent=message+' No se muestra una posición inventada.';this.$('flyover-iss-retry').hidden=false;this.renderer?.clear();
+    }
+    async refreshISS(){
+      const data=this.issData,craft=this.craft;this.issNextRefresh=Date.now()+3600000;
+      try{await data.load();if(this.active&&this.craft===craft)this.issNode=data.nextAscending(Date.now());}catch(e){if(this.active&&this.craft===craft)this.$('flyover-iss-source').title='No se pudo comprobar la última actualización. '+e.message;}
+    }
+    issState(ms){
+      const s=this.issData?.sample(ms);if(!s)return null;
+      const position=new T.Vector3(...P.render(P.fromEq(s.position))),velocity=new T.Vector3(...P.render(P.fromEq(s.velocity))),pole=new T.Vector3(...P.basis(this.body,ms)[1]),normal=new T.Vector3().crossVectors(position,velocity).normalize();
+      s.point=position;s.radial=position.clone().normalize();s.tangent=velocity.clone().addScaledVector(s.radial,-velocity.dot(s.radial)).normalize();s.inclinationDegrees=Math.acos(clamp(normal.dot(pole),-1,1))*180/Math.PI;
+      // A higher visual viewpoint, over the very same geodetic coordinates.
+      // Keep the NASA state/velocity, eclipse and all numerical data physical.
+      s.visualAltitudeKm=Math.max(s.altitudeKm,this.body.radius*.55);
+      const lat=s.latitude*Math.PI/180,lon=s.longitude*Math.PI/180,n=6378.137/Math.sqrt(1-6.6943799901413165e-3*Math.sin(lat)**2),b=P.basis(this.body,ms),h=s.visualAltitudeKm;
+      s.displayPoint=new T.Vector3(...b[0]).multiplyScalar((n+h)*Math.cos(lat)*Math.cos(lon)).addScaledVector(new T.Vector3(...b[1]),(n*(1-6.6943799901413165e-3)+h)*Math.sin(lat)).addScaledVector(new T.Vector3(...b[2]),-(n+h)*Math.cos(lat)*Math.sin(lon));
+      if(!this.issNode||ms>=this.issNode)this.issNode=this.issData.nextAscending(ms);
+      s.remainingSeconds=this.issNode?Math.max(0,(this.issNode-ms)/1000):null;
+      this.parameters={...this.parameters,mode:'real',altitudeKm:s.altitudeKm,orbitRadiusKm:position.length(),travelSpeedKmS:s.speedKmS,physicalSpeedKmS:s.speedKmS,periodSeconds:s.periodSeconds,physicalPeriodSeconds:s.periodSeconds,gravityMs2:398600.4418/position.lengthSq()*1000};
+      return s;
+    }
+    updateISSHud(s){
+      this.$('flyover-altitude').textContent=fmt(s.altitudeKm,2)+' km';this.$('flyover-speed').textContent=fmt(s.speedKmS,3)+' km/s';
+      this.$('flyover-remaining').textContent=s.remainingSeconds===null?'—':clockText(s.remainingSeconds);
+      this.$('flyover-data-note').textContent=fmt(Math.abs(s.latitude),2)+'° '+(s.latitude<0?'S':'N')+' · '+fmt(Math.abs(s.longitude),2)+'° '+(s.longitude<0?'O':'E');
+      const source=this.$('flyover-iss-source');source.textContent='Trayectoria NASA · vista elevada';source.title='La vista se eleva a '+fmt(s.visualAltitudeKm,0)+' km para apreciar la Tierra. La posición geográfica, el reloj, la velocidad, la altitud indicada y los eclipses siguen los datos reales. Efeméride NASA publicada '+this.localTime.format(Date.parse(s.created))+'. Antigüedad: '+fmt(s.ageHours,1)+' h. No es telemetría GPS. La actitud del modelo es ilustrativa.';
+    }
+
+    open(id='earth',vehicle='horizonte'){
       if(this.active)return;
       if(!this.available){alert('Sobrevuelo orbital requiere gráficos WebGL. El planetario sigue disponible en modo compatible.');return;}
-      this.opener=document.activeElement;this.onOpen();this.active=true;
-      try{this.initialize();this.dialog.showModal();document.body.classList.add('flyover-active');this.resize();this.changeBody(this.byId.get(id)?.radius>0&&id!=='sun'?id:'earth');this.renderMusic();this.canvas.focus({preventScroll:true});}
+      this.vehicle=vehicle;this.mode='real';this.issReady=false;this.opener=document.activeElement;this.onOpen();this.active=true;
+      try{this.initialize();this.dialog.showModal();document.body.classList.add('flyover-active');this.resize();this.changeBody(this.byId.get(id)?.radius>0&&id!=='sun'?id:'earth');this.renderMusic();this.canvas.focus({preventScroll:true});if(this.vehicle==='iss')this.prepareISS();}
       catch(e){this.close();throw e;}
     }
     initialize(){
@@ -94,7 +139,7 @@
       this.camera=new T.PerspectiveCamera(50,1,.001,1500);this.spaceCamera=new T.PerspectiveCamera(50,1,.1,10000);this.shipCamera=new T.PerspectiveCamera(50,1,.08,250);
       for(const scene of [this.scene,this.spaceScene]){scene.add(new T.AmbientLight(0x9aabc8,.045));const light=new T.PointLight(0xfff5e8,3.5,0,0);light.position.set(100,0,0);scene.add(light);}
       this.shipAmbient=new T.HemisphereLight(0x9fa9bd,0x6e5947,.33);this.shipScene.add(this.shipAmbient);this.shipLight=new T.DirectionalLight(0xfff3e0,3.3);this.shipScene.add(this.shipLight);
-      this.craft=new root.HorizonteCraft();this.shipScene.add(this.craft.group);
+      this.craft=this.vehicle==='iss'?new root.ISSCraft():new root.HorizonteCraft();this.shipScene.add(this.craft.group);if(this.vehicle==='iss'){this.shipCamera.far=1800;this.shipCamera.near=.3;this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=T.PCFSoftShadowMap;this.shipLight.castShadow=true;this.shipLight.shadow.mapSize.set(2048,2048);Object.assign(this.shipLight.shadow.camera,{left:-85,right:85,top:85,bottom:-85,near:1,far:550});this.shipLight.shadow.bias=-.00008;}
       this.sunDisc=new T.Mesh(new T.SphereGeometry(1,24,16),new T.MeshBasicMaterial({color:0xfff5d8}));this.spaceScene.add(this.sunDisc);
       this.pool={loader:new T.TextureLoader(),active:0,queue:[]};this.textures=new Set();this.bodyModels=new Map();this.resetView();this.installInput();this.lastWall=null;
       this.motion=new root.ContinuousMotion();this.lighting=new root.PlanetarySolarLighting(this.bodies,this.motion);
@@ -107,10 +152,10 @@
       this.canvas.addEventListener('wheel',e=>{e.preventDefault();this.zoom(Math.exp(clamp(e.deltaY*.001,-.4,.4)));},{passive:false});
     }
     setRoute(route){
-      if(this.body?.id!=='earth'||!Object.hasOwn(EARTH_ROUTES,route))return false;
+      if(this.vehicle==='iss'||this.body?.id!=='earth'||!Object.hasOwn(EARTH_ROUTES,route))return false;
       this.earthRoute=route;this.plane=null;this.elapsed=0;this.cycles=0;this.lastWall=null;this.lastOrbitTime=null;this.lastHud=0;this.updateSpeed();return true;
     }
-    syncRoute(){const terrestrial=this.body.id==='earth';this.$('flyover-route-control').hidden=!terrestrial;this.$('flyover-route').value=this.earthRoute;}
+    syncRoute(){const terrestrial=this.body.id==='earth'&&this.vehicle!=='iss';this.$('flyover-route-control').hidden=!terrestrial;this.$('flyover-route').value=this.earthRoute;}
     rollKey(event){
       if(!['KeyQ','KeyE'].includes(event.code)||event.ctrlKey||event.metaKey||event.altKey||/INPUT|SELECT|TEXTAREA/.test(event.target.tagName)||event.target.isContentEditable)return;
       event.preventDefault();
@@ -124,8 +169,8 @@
       this.dialog.querySelector('.flyover-clock').title='Reloj del dispositivo · '+(this.localTime.zone||'zona local')+' · independiente del tiempo del planetario';
     }
 
-    zoom(factor){this.goalDistance=clamp(this.goalDistance*factor,22,65);}
-    resetView(resetRoll=true){if(resetRoll){this.cameraRoll=this.goalRoll=0;this.rollHeld.clear();}this.yaw=this.goalYaw=1.22;this.pitch=this.goalPitch=.08;this.distance=this.goalDistance=38;}
+    zoom(factor){this.goalDistance=clamp(this.goalDistance*factor,this.vehicle==='iss'?110:22,this.vehicle==='iss'?600:65);}
+    resetView(resetRoll=true){if(resetRoll){this.cameraRoll=this.goalRoll=0;this.rollHeld.clear();}this.yaw=this.goalYaw=this.vehicle==='iss'?.85:1.22;this.pitch=this.goalPitch=this.vehicle==='iss'?.35:.08;this.distance=this.goalDistance=this.vehicle==='iss'?230:38;}
     aimDirection(direction){if(!this.attitude)return;const local=direction.clone().negate().normalize().applyQuaternion(this.attitude.clone().invert());this.goalPitch=clamp(-Math.asin(clamp(local.x,-1,1)),-1.5,1.5);this.goalYaw=Math.atan2(local.y,local.z);}
     aimCompanion(){
       const item=this.companionStates?.find(b=>b.id===this.preferredCompanion);if(!item)return;
@@ -156,7 +201,8 @@
     createBody(body,primary=false){
       const id=body.id,group=new T.Group(),axis=new T.Group();group.add(axis);(primary?this.scene:this.spaceScene).add(group);
       const material=new T.MeshStandardMaterial({color:body.color||0xb6b6af,roughness:.97}),geometry=new T.SphereGeometry(1,primary?192:96,primary?96:48),mesh=new T.Mesh(geometry,material);mesh.userData.id=id;axis.add(mesh);
-      const m={body,group,axis,mesh,atmospheres:[]};this.bodyModels.set(id,m);const max=primary?4096:1024;
+      const m={body,group,axis,mesh,atmospheres:[]};this.bodyModels.set(id,m);const max=primary?(this.vehicle==='iss'?8192:4096):1024;
+      if(id==='earth'&&primary&&this.vehicle==='iss'){const a=6378.137/body.radius,e2=6.6943799901413165e-3,p=geometry.attributes.position,n=geometry.attributes.normal;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),N=a/Math.sqrt(1-e2*y*y);p.setXYZ(i,x*N,y*N*(1-e2),z*N);n.setXYZ(i,x,y,z);}p.needsUpdate=true;geometry.computeBoundingSphere();}
       if(id==='earth'){m.nightLights=new root.EarthNightLights(m);this.load(body.nightTexture||'earth-night-2016.jpg',t=>m.nightLights.setMap(t),true,max);}
       this.lighting.bind(mesh,body);this.load(body.texture,t=>{material.map=t;material.color.set(0xffffff);material.needsUpdate=true;},false,max);
       if(body.normal&&primary)this.load(body.normal,t=>{material.normalMap=t;material.normalMapType=id==='m301'?T.ObjectSpaceNormalMap:T.TangentSpaceNormalMap;material.normalScale.setScalar(id==='earth'?.26:.5);material.needsUpdate=true;},true,max);
@@ -170,6 +216,7 @@
       return m;
     }
     changeBody(id){
+      if(this.vehicle==='iss'&&id!=='earth')return;
       const body=this.byId.get(id);if(!(body?.radius>0)||body.id==='sun')return;
       this.generation++;this.pool.queue=[];this.disposeBody();this.body=body;
       if(this.mode==='real'&&!parameters(body).realAvailable)this.mode='high';
@@ -179,13 +226,14 @@
       this.neighbors=[...(parent?[parent]:[]),...this.family.filter(b=>b.id!==id)].filter(b=>b.radius>0);
       this.ephemerisBodies=[body,...(parent?[parent]:[]),...this.family.filter(b=>b.id!==id)];
       this.bodyModel=this.createBody(body,true);for(const neighbor of this.neighbors)this.createBody(neighbor);
-      this.$('flyover-destination').textContent=body.name;this.$('flyover-altitude').textContent=fmt(this.parameters.altitudeKm,2)+' km';
+      this.select.disabled=this.vehicle==='iss';this.$('flyover-rate').disabled=this.vehicle==='iss';this.dialog.classList.toggle('flyover-is-iss',this.vehicle==='iss');this.$('flyover-iss-source').hidden=this.vehicle!=='iss';this.$('flyover-iss-loading').hidden=this.vehicle!=='iss';this.$('flyover-iss-toggle').textContent=this.vehicle==='iss'?'Volar con Horizonte':'Ver la ISS espacial';this.dialog.querySelector('.flyover-eyebrow').textContent=this.vehicle==='iss'?'ISS · ESTACIÓN ESPACIAL INTERNACIONAL':'HORIZONTE · EXPERIENCIA ORBITAL';this.$('flyover-title').textContent=this.vehicle==='iss'?'ISS en tiempo real':'Sobrevuelo orbital';this.canvas.setAttribute('aria-label','Cámara anclada a '+(this.vehicle==='iss'?'la ISS':'Horizonte')+'. Arrastrá para mirar; usá Q/E para inclinar.');this.$('flyover-altitude').previousElementSibling.textContent=this.vehicle==='iss'?'Altitud real':'Altitud';this.$('flyover-remaining').title=this.vehicle==='iss'?'Hasta el próximo cruce ascendente del ecuador: inicio de la siguiente órbita.':'';this.$('flyover-destination').textContent=this.vehicle==='iss'?'ISS · Tierra':body.name;this.$('flyover-altitude').textContent=fmt(this.parameters.altitudeKm,2)+' km';
       this.$('flyover-data-note').textContent='Radio: '+fmt(body.radius,2)+' km'+(body.radiusEstimated?' · estimado por la fuente':'')+(body.ring?' · por fuera de los anillos':'');
       const p=this.parameters;this.$('flyover-rate').title=p.realAvailable?'A esta altitud, la órbita circular calculada dura '+fmt(p.physicalPeriodSeconds/60,1)+' min, con '+fmt(p.physicalSpeedKmS,2)+' km/s y una gravedad de '+fmt(p.gravityMs2,3)+' m/s². Es una referencia esférica de dos cuerpos, sin perturbaciones.':p.physicalPeriodSeconds?'A esta altitud se supera la esfera de Hill: domina la gravedad del planeta anfitrión. Está disponible el recorrido adaptado.':'La masa o gravedad de este cuerpo no están determinadas en el catálogo: está disponible el recorrido adaptado.';
       this.$('flyover-rate').querySelector('[value="real"]').disabled=!p.realAvailable;this.updateSpeed();this.$('flyover-companion').hidden=true;
       root.JPLEphemeris.prepare(this.currentTime||Date.now(),this.ephemerisBodies).catch(()=>{});this.updateTextureStatus();
     }
     setMode(mode){
+      if(this.vehicle==='iss')return false;
       let next;try{next=parameters(this.body,mode);}catch(_){this.$('flyover-rate').value=this.mode;return false;}
       const now=performance.now();
       // Integrate the last partial frame at the previous rate before switching.
@@ -209,19 +257,22 @@
       // Real travel follows the astronomical clock even across a hidden tab.
       if(this.mode==='real'){this.elapsed+=orbitDt;this.cycles+=orbitDt/this.parameters.periodSeconds;}
       if(document.hidden)return;
+      if(this.vehicle==='iss'&&this.issReady&&ms>=this.issNextRefresh)this.refreshISS();
       root.JPLEphemeris.update(ms,this.ephemerisBodies,1);if(this.mode!=='real'){this.elapsed+=dt;this.cycles+=dt/this.parameters.periodSeconds;}this.renderAt(this.elapsed,ms,now,dt,this.cycles);
     }
     renderAt(seconds,ignoredSimulatedTime,now=performance.now(),dt=1/60,cycles=seconds/this.parameters.periodSeconds){
       const ms=this.currentTime=Date.now();
+      if(this.vehicle==='iss'&&!this.issReady){this.renderer.clear();return;}
+      const iss=this.vehicle==='iss'?this.issState(ms):null;if(this.vehicle==='iss'&&!iss){this.issFailure('La trayectoria de NASA ya no cubre la hora actual.');return;}
       const body=this.body,p=this.parameters,solar=this.physicalState(ms,now);if(!solar)return;this.cycles=cycles;
       const basis=P.basis(body,ms,body.parent?P.relative(body,ms,this.byId.get(body.parent)):null);
-      if(!this.plane)this.plane=orbitPlane(body,basis,solar.direction,this.earthRoute);
-      const loop=((cycles%1)+1)%1,phase=TAU*loop+this.plane.phaseOffset,radial=this.plane.x.clone().multiplyScalar(Math.cos(phase)).addScaledVector(this.plane.y,Math.sin(phase)),tangent=this.plane.x.clone().multiplyScalar(-Math.sin(phase)).addScaledVector(this.plane.y,Math.cos(phase)),back=tangent.clone().negate(),right=new T.Vector3().crossVectors(radial,back).normalize(),attitude=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(right,radial,back));this.attitude=attitude;
+      if(iss)this.plane={route:'iss',inclinationDegrees:iss.inclinationDegrees};else if(!this.plane)this.plane=orbitPlane(body,basis,solar.direction,this.earthRoute);
+      const loop=((cycles%1)+1)%1,phase=TAU*loop+(this.plane.phaseOffset||0),radial=iss?iss.radial:this.plane.x.clone().multiplyScalar(Math.cos(phase)).addScaledVector(this.plane.y,Math.sin(phase)),tangent=iss?iss.tangent:this.plane.x.clone().multiplyScalar(-Math.sin(phase)).addScaledVector(this.plane.y,Math.cos(phase)),back=tangent.clone().negate(),right=new T.Vector3().crossVectors(radial,back).normalize(),attitude=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(right,radial,back));this.attitude=attitude;
       const smoothing=1-Math.exp(-Math.min(.2,Math.max(0,dt))*12);this.yaw+=(this.goalYaw-this.yaw)*smoothing;this.pitch+=(this.goalPitch-this.pitch)*smoothing;this.distance+=(this.goalDistance-this.distance)*smoothing;
       this.cameraRoll=angleWrap(this.cameraRoll+angleWrap(this.goalRoll-this.cameraRoll)*smoothing);
-      const sy=Math.sin(this.yaw),cy=Math.cos(this.yaw),sp=Math.sin(this.pitch),cp=Math.cos(this.pitch),offset=new T.Vector3(-sp,cp*sy,cp*cy).multiplyScalar(this.distance).applyQuaternion(attitude),viewUp=new T.Vector3(-cp,-sp*sy,-sp*cy).applyQuaternion(attitude);
+      const sy=Math.sin(this.yaw),cy=Math.cos(this.yaw),sp=Math.sin(this.pitch),cp=Math.cos(this.pitch),offset=new T.Vector3(-sp,cp*sy,cp*cy).multiplyScalar(this.distance).applyQuaternion(attitude),viewUp=(iss?new T.Vector3(0,cy,-sy):new T.Vector3(-cp,-sp*sy,-sp*cy)).applyQuaternion(attitude);
       this.shipCamera.position.copy(offset);this.shipCamera.up.copy(viewUp);this.shipCamera.lookAt(new T.Vector3());this.shipCamera.quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),this.cameraRoll));this.shipCamera.up.set(0,1,0).applyQuaternion(this.shipCamera.quaternion);this.shipCamera.updateMatrixWorld(true);this.craft.group.quaternion.copy(attitude);
-      const point=radial.clone().multiplyScalar(p.orbitRadiusKm),eyeKm=point.clone().addScaledVector(offset,.001);this.camera.position.copy(eyeKm).divideScalar(p.radiusKm);this.camera.quaternion.copy(this.shipCamera.quaternion);this.camera.up.copy(this.shipCamera.up);this.camera.updateMatrixWorld(true);
+      const point=iss?iss.point:radial.clone().multiplyScalar(p.orbitRadiusKm),eyeKm=(iss?iss.displayPoint:point).clone().addScaledVector(offset,.001);this.camera.position.copy(eyeKm).divideScalar(p.radiusKm);this.camera.quaternion.copy(this.shipCamera.quaternion);this.camera.up.copy(this.shipCamera.up);this.camera.updateMatrixWorld(true);
       let maxExtent=500,minExtent=Infinity;
       for(const m of this.bodyModels.values()){
         const position=this.lighting.positions.get(m.body.id);if(!position){m.group.visible=false;continue;}m.group.visible=true;
@@ -235,18 +286,19 @@
       this.scene.updateMatrixWorld(true);this.spaceScene.updateMatrixWorld(true);this.shipScene.updateMatrixWorld(true);
       for(const m of this.bodyModels.values())if(m.group.visible){m.group.traverse(node=>{if(node.isMesh&&node.userData.solarLighting){this.lighting.updateMesh(node,m.body,this.camera);if(node.material.uniforms?.sunDirectionView)node.material.uniforms.sunDirectionView.value.copy(this.lighting.state(m.body).direction).transformDirection(this.camera.matrixWorldInverse);}});m.nightLights?.update(new T.Vector3(),true,now);}
       const occluders=[{id:body.id,position:new T.Vector3(),radius:p.radiusKm},...this.neighbors.map(b=>({id:b.id,position:this.lighting.positions.get(b.id)?.clone().sub(this.centerKm),radius:b.radius})).filter(b=>b.position)];
-      const visibility=root.PlanetarySolarLighting.visibility(solar.sun,solar.sunRadius,occluders,point);this.shipLight.position.copy(sunDirection).multiplyScalar(50);this.shipLight.intensity=3.3*visibility;this.shipAmbient.intensity=.1+.22*visibility;
+      const visibility=root.PlanetarySolarLighting.visibility(solar.sun,solar.sunRadius,occluders,point);this.shipLight.position.copy(sunDirection).multiplyScalar(this.vehicle==='iss'?240:50);this.shipLight.intensity=3.3*visibility;this.shipAmbient.intensity=.1+.22*visibility;if(iss)this.shipScene.environment=this.craft.reflection(this.renderer,radial,sunDirection,p.orbitRadiusKm,ms);
       this.companionStates=this.neighbors.map(b=>{const position=this.lighting.positions.get(b.id)?.clone().sub(this.centerKm);if(!position)return null;const direction=position.clone().sub(eyeKm),distance=direction.length(),projection=position.clone().divideScalar(p.radiusKm).project(this.spaceCamera),angle=2*Math.asin(Math.min(1,b.radius/distance))*180/Math.PI,toMain=eyeKm.clone().negate(),along=toMain.dot(direction)/distance,hidden=along>0&&along<distance&&toMain.lengthSq()-along*along<p.radiusKm*p.radiusKm;return {id:b.id,name:b.name,radiusKm:b.radius,distanceKm:distance,angularDiameterDegrees:angle,positionKm:position.toArray(),direction:direction.normalize().toArray(),screen:{x:(projection.x+1)*this.width/2,y:(1-projection.y)*this.height/2},inView:projection.z>=-1&&projection.z<=1&&Math.abs(projection.x)<=1&&Math.abs(projection.y)<=1,occludedByTarget:hidden,surfacePhase:(1+this.lighting.state(b).direction.dot(eyeKm.clone().sub(position).normalize()))/2};}).filter(Boolean);
       this.preferredCompanion=body.parent||this.companionStates.slice().sort((a,b)=>b.angularDiameterDegrees-a.angularDiameterDegrees)[0]?.id;
       this.renderer.setRenderTarget(null);this.renderer.clear();this.renderer.render(this.spaceScene,this.spaceCamera);this.renderer.clearDepth();this.renderer.render(this.scene,this.camera);this.renderer.clearDepth();this.renderer.render(this.shipScene,this.shipCamera);
       const flare=this.paintFlare(observerSun,sunDirection,eyeKm,solar,occluders);
-      const remaining=p.periodSeconds*(1-loop),solarAltitude=Math.asin(clamp(radial.dot(solar.direction),-1,1))*180/Math.PI,localRadial=radial.clone().applyQuaternion(new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(...basis.map(v=>new T.Vector3(...v)))).invert());this.state={active:true,version:4,clockSource:"device",timeZone:this.localTime.zone,route:this.plane.route,routeInclinationDegrees:this.plane.inclinationDegrees,cameraRollDegrees:this.cameraRoll*180/Math.PI,cameraRollTargetDegrees:this.goalRoll*180/Math.PI,subpoint:{latitude:Math.asin(clamp(localRadial.y,-1,1))*180/Math.PI,longitude:Math.atan2(-localRadial.z,localRadial.x)*180/Math.PI},surfaceSolarAltitudeDegrees:solarAltitude,body:body.id,mode:this.mode,elapsedSeconds:seconds,orbitCycles:cycles,loopSeconds:loop*p.periodSeconds,remainingSeconds:remaining,parameters:p,phase,radial:radial.toArray(),shipPositionKm:point.toArray(),cameraPositionMeters:offset.toArray(),cameraQuaternion:this.camera.quaternion.toArray(),craftQuaternion:attitude.toArray(),surfaceSolarCosine:radial.dot(solar.direction),craftSunVisibility:visibility,texturePending:this.pending,textureFailures:this.textureFailures.slice(),companions:this.companionStates,flare,background:'black',utc:ms,clockRate:1};
-      if(!this.lastHud||now-this.lastHud>150){this.lastHud=now;this.clockHud(now,ms);this.$('flyover-remaining').textContent=clockText(remaining);const cosine=this.state.surfaceSolarCosine;this.$('flyover-light').textContent=body.id==='earth'?(solarAltitude>0?'Lado diurno':solarAltitude>-6?'Crepúsculo':'Lado nocturno'):(Math.abs(cosine)<.01745?'Cruzando el terminador':cosine>0?'Lado diurno':'Lado nocturno');this.$('flyover-light').dataset.night=String(cosine<0);const companion=this.companionStates.find(b=>b.id===this.preferredCompanion);this.$('flyover-companion').hidden=!companion;if(companion)this.$('flyover-companion').textContent='Mirar hacia '+companion.name;this.renderMusic();}
+      const remaining=p.periodSeconds*(1-loop),solarAltitude=Math.asin(clamp(radial.dot(solar.direction),-1,1))*180/Math.PI,localRadial=radial.clone().applyQuaternion(new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(...basis.map(v=>new T.Vector3(...v)))).invert());this.state={active:true,version:5,vehicle:this.vehicle,clockSource:"device",timeZone:this.localTime.zone,route:this.plane.route,routeInclinationDegrees:this.plane.inclinationDegrees,cameraRollDegrees:this.cameraRoll*180/Math.PI,cameraRollTargetDegrees:this.goalRoll*180/Math.PI,subpoint:{latitude:Math.asin(clamp(localRadial.y,-1,1))*180/Math.PI,longitude:Math.atan2(-localRadial.z,localRadial.x)*180/Math.PI},surfaceSolarAltitudeDegrees:solarAltitude,body:body.id,mode:this.mode,elapsedSeconds:seconds,orbitCycles:cycles,loopSeconds:loop*p.periodSeconds,remainingSeconds:remaining,parameters:p,phase,radial:radial.toArray(),shipPositionKm:point.toArray(),cameraPositionMeters:offset.toArray(),cameraQuaternion:this.camera.quaternion.toArray(),craftQuaternion:attitude.toArray(),surfaceSolarCosine:radial.dot(solar.direction),craftSunVisibility:visibility,texturePending:this.pending,textureFailures:this.textureFailures.slice(),companions:this.companionStates,flare,background:'black',utc:ms,clockRate:1};
+      if(iss){Object.assign(this.state,{trackingAvailable:true,subpoint:{latitude:iss.latitude,longitude:iss.longitude},remainingSeconds:iss.remainingSeconds,iss:{source:iss.source,created:iss.created,ageHours:iss.ageHours,positionJ2000Km:iss.position,velocityJ2000KmS:iss.velocity,altitudeKm:iss.altitudeKm,visualAltitudeKm:iss.visualAltitudeKm,visualPositionKm:iss.displayPoint.toArray(),speedKmS:iss.speedKmS,modelReady:this.craft.group.userData.modelReady,dimensionsMeters:this.craft.group.userData.dimensionsMeters}});}
+      if(!this.lastHud||now-this.lastHud>150){this.lastHud=now;this.clockHud(now,ms);this.$('flyover-remaining').textContent=clockText(remaining);const cosine=this.state.surfaceSolarCosine;this.$('flyover-light').textContent=body.id==='earth'?(solarAltitude>0?'Lado diurno':solarAltitude>-6?'Crepúsculo':'Lado nocturno'):(Math.abs(cosine)<.01745?'Cruzando el terminador':cosine>0?'Lado diurno':'Lado nocturno');this.$('flyover-light').dataset.night=String(cosine<0);const companion=this.companionStates.find(b=>b.id===this.preferredCompanion);this.$('flyover-companion').hidden=!companion;if(companion)this.$('flyover-companion').textContent='Mirar hacia '+companion.name;if(iss)this.updateISSHud(iss);this.renderMusic();}
     }
     paintFlare(observerSun,direction,eye,solar,occluders){
       const settings=this.sunSettings(),facing=new T.Vector3(0,0,-1).applyQuaternion(this.camera.quaternion).dot(direction),distanceAu=observerSun.length()/P.AU,position=this.camera.position.clone().add(direction).project(this.camera),inView=position.z>=-1&&Math.abs(position.x)<=1&&Math.abs(position.y)<=1;
       const visibility=root.PlanetarySolarLighting.visibility(solar.sun,solar.sunRadius,occluders,eye);let strength=settings.enabled&&inView?root.Visuals.flareStrength(distanceAu,facing)*settings.gain*visibility:0;
-      let shipOccluded=false;if(strength>0){const ray=new T.Raycaster(this.shipCamera.position,direction,0,100);shipOccluded=ray.intersectObject(this.craft.group,true).length>0;if(shipOccluded)strength=0;}
+      let shipOccluded=false;if(strength>0){const ray=new T.Raycaster(this.shipCamera.position,direction,0,this.vehicle==='iss'?800:100);shipOccluded=ray.intersectObject(this.craft.group,true).length>0;if(shipOccluded)strength=0;}
       const ctx=this.glare.getContext('2d'),dpr=this.glare.width/this.width;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,this.width,this.height);const radius=Math.max(90,Math.min(260,Math.min(this.width,this.height)*.22*(.85+.25*Math.sqrt(strength))));
       if(strength>.0001)root.Visuals.paintFlare(ctx,(position.x+1)*this.width/2,(1-position.y)*this.height/2,radius,strength);
       return {strength,visibility,shipOccluded,inView,distanceAu,alignmentCos:facing};
@@ -256,7 +308,7 @@
     getState(){return this.active?this.state||{active:true,body:this.body?.id}:{active:false};}
     close(){
       if(!this.active)return;this.active=false;this.generation++;this.pointer=null;this.releaseRoll();this.showMusic(false);this.dialog.close();document.body.classList.remove('flyover-active');if(this.pool)this.pool.queue=[];
-      this.disposeBody();this.craft?.dispose();this.sunDisc?.geometry.dispose();this.sunDisc?.material.dispose();this.renderer?.dispose();this.renderer?.forceContextLoss();this.canvas?.remove();this.glare?.remove();this.renderer=null;this.craft=null;this.scene=this.spaceScene=this.shipScene=null;this.motion=this.lighting=null;this.lastWall=null;this.state=null;this.onClose();this.opener?.focus?.({preventScroll:true});
+      this.disposeBody();this.craft?.dispose();this.shipLight?.shadow?.map?.dispose();this.sunDisc?.geometry.dispose();this.sunDisc?.material.dispose();this.renderer?.dispose();this.renderer?.forceContextLoss();this.canvas?.remove();this.glare?.remove();this.renderer=null;this.craft=null;this.scene=this.spaceScene=this.shipScene=null;this.motion=this.lighting=null;this.lastWall=null;this.state=null;this.onClose();this.opener?.focus?.({preventScroll:true});
     }
     static parameters=parameters;
     static orbitPlane=orbitPlane;

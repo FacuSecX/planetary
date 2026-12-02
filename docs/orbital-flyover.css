@@ -40,3 +40,15 @@
 #orbital-flyover #flyover-route-control[hidden]{display:none}
 #orbital-flyover #flyover-route{min-height:0;height:29px;max-width:165px;padding:4px 24px 4px 7px;font-size:11px;box-shadow:none}
 @media(min-width:901px) and (max-width:1150px){.flyover-metrics{gap:10px}.flyover-bottom{grid-template-columns:minmax(125px,145px) minmax(45px,1fr) auto;column-gap:10px}.flyover-status strong{display:none}.flyover-status{gap:5px}.flyover-light{font-size:8px;letter-spacing:0}.flyover-metrics>div{min-width:72px}.flyover-rate-label select{max-width:134px}#orbital-flyover #flyover-route{max-width:137px}.flyover-top{gap:10px}.flyover-top-actions{gap:8px}.flyover-top h2{font-size:20px}.flyover-eyebrow{font-size:8px;letter-spacing:1px}.flyover-clock>time{font-size:10px}}
+
+/* ISS is a desktop, Earth-only live trajectory. */
+#orbital-flyover .flyover-iss-loading[hidden]{display:none}
+.flyover-iss-loading{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);max-width:450px;text-align:center;background:#10131ee8;border:1px solid #ffffff24;border-radius:12px;padding:18px 24px;font-size:13px;line-height:1.6}
+#flyover-iss-source{font-size:10px;color:#cbb6ee;text-decoration:none;white-space:nowrap}
+#flyover-iss-source:hover{text-decoration:underline}
+#orbital-flyover.flyover-is-iss .flyover-picker{display:none}
+#orbital-flyover.flyover-is-iss .flyover-bottom{grid-template-columns:minmax(110px,1fr) auto}
+#orbital-flyover.flyover-is-iss .flyover-status{max-width:none}
+#iss-entry{white-space:nowrap}
+@media(max-width:900px),(pointer:coarse){#iss-entry{display:none!important}}
+@media(min-width:901px) and (max-width:1150px){.flyover-top-actions button{padding:7px 8px!important;font-size:11px!important}.flyover-top h2{font-size:18px}.flyover-eyebrow{max-width:210px}.flyover-hints{gap:8px}#flyover-iss-source{font-size:9px}}

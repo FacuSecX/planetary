@@ -2951,7 +2951,8 @@
       onClose:()=>{const now=performance.now();if(flight)flight.start+=now-flyoverOpenedAt;clock.setRate(savedFlyoverRate??0,now);savedFlyoverRate=null;cameraTime=null;force=true;}
     });
     for(const id of ["flyover-entry","focus-flyover"])$(id).onclick=()=>flyover.open(selected==="sun"?"earth":selected);
-    Q.flyover={open:id=>flyover.open(id),close:()=>flyover.close(),getState:()=>flyover.getState()};
+    $("iss-entry").onclick=()=>flyover.openISS();
+    Q.flyover={openISS:()=>flyover.openISS(),open:id=>flyover.open(id),close:()=>flyover.close(),getState:()=>flyover.getState()};
     if(qa)Q.flyover.sample=seconds=>{flyover.elapsed=seconds;flyover.lastHud=0;flyover.renderAt(seconds,clock.at(performance.now()));return flyover.getState();};
     rate();
     requestAnimationFrame(frame);

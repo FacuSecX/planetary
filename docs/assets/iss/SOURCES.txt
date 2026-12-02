@@ -1,0 +1,60 @@
+ISS V5 — sources and accuracy
+
+Trajectory: NASA/JSC/FOD/TOPO, current public CCSDS OEM.
+https://www.nasa.gov/general/spaceflight-nasa-gov-has-been-retired/
+https://nasa-public-data.s3.amazonaws.com/iss-coords/current/ISS_OEM/ISS.OEM_J2K_EPH.txt
+
+NASA publishes predicted EME2000 state vectors (km, km/s), in UTC, normally
+at four-minute intervals. scripts/update-iss-trajectory.py validates and
+packages the current OEM. A GitHub workflow refreshes the public iss-data
+branch every six hours and at publication; the browser reads that mirror,
+with the bundled snapshot as a validated fallback. Unchanged NASA files do
+not create a new commit. The normal Pages deployment is unchanged. No
+client cross-origin proxy or account/API key is required.
+The source and creation instant remain in the public trajectory asset.
+
+The browser uses a degree-7 Hermite interpolant through four positions and
+velocities; no orbital extrapolation or invented fallback. Device Date.now()
+selects the instant, regardless of the normal planetarium's simulated date.
+A file older than seven days, a missing feed or out-of-range time prevents
+tracking and displays a retry message. This is a NASA predicted trajectory,
+not live GPS telemetry or a guarantee of exact position after manoeuvres.
+
+J2000 equatorial positions are transformed into the existing scene frame.
+Earth orientation includes precession, nutation and sidereal rotation.
+Coordinates and altitude use WGS84 geodetic latitude and ellipsoidal height.
+In ISS mode only, the Earth mesh uses a WGS84 ellipsoid with geographic UVs.
+The next ascending equator crossing marks the next orbital cycle.
+
+Visual adaptation requested for clearer Earth maps: the scene viewpoint is
+raised to 0.55 Earth mean radii (3504.05 km), on the exact same WGS84
+latitude/longitude as the NASA state. Physical positions, velocity, displayed
+altitude and ISS eclipses continue to use the unmodified NASA trajectory.
+The UI identifies this as an elevated view and labels physical altitude.
+This does not claim that the station is physically at the display height.
+
+Model: International Space Station (ISS) (D), NASA/JSC/IGOAL.
+https://science.nasa.gov/3d-resources/international-space-station-iss-d-igoal/
+https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/International%20Space%20Station%20(ISS)%20(D)%20(IGOAL)
+Source: International Space Station (ISS).glb, 95,875,648 bytes.
+The mesh is deduplicated, welded, simplified with a bounded error, joined
+and Draco-compressed using glTF Transform 4.2.1. Original PBR colour,
+metal/roughness and normal maps are retained. No AI-generated replacement.
+The source span is normalised uniformly to NASA's published 109 metres:
+https://www.nasa.gov/international-space-station/space-station-facts-and-figures/
+The mesh configuration, visiting vehicles, orientation and solar array
+attitude are illustrative; they are not real-time structural telemetry.
+Lighting includes actual Sun direction, Earth eclipsing the station, model
+self-shadows and an analytic average of sunlight reflected by the Earth.
+No studio/sky backdrop is used; the visible background remains black.
+
+NASA media usage:
+https://www.nasa.gov/nasa-brand-center/images-and-media/
+No affiliation or endorsement by NASA is implied.
+
+Three.js r160 GLTFLoader, DRACOLoader and BufferGeometryUtils:
+https://github.com/mrdoob/three.js/tree/r160/examples/jsm
+MIT, see vendor/three-LICENSE.txt. Only ES imports/exports were adapted to
+the project's existing THREE global. Draco decoder distributed with Three:
+https://github.com/mrdoob/three.js/tree/r160/examples/jsm/libs/draco/gltf
+Apache 2.0, https://github.com/google/draco/blob/main/LICENSE

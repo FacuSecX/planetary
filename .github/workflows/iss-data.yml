@@ -1,0 +1,23 @@
+name: Refresh official NASA ISS trajectory
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: iss-data
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Obtain the current official NASA ISS ephemeris
+        run: python3 scripts/update-iss-trajectory.py "$RUNNER_TEMP/iss-trajectory.json"
+      - name: Publish only the current trajectory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish-iss-trajectory.py "$RUNNER_TEMP/iss-trajectory.json"
