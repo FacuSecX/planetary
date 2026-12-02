@@ -66,6 +66,7 @@
     const start = Date.now(),
       clock = new P.Clock(start, performance.now(), qa ? 0 : 3600),
       orbitalMotion = new ContinuousMotion(),
+      orbitalCamera = new PlanetaryOrbitalCamera(),
       host = $("viewport");
     let selected = "sun",
       system = true,
@@ -1267,6 +1268,7 @@
       $("free-camera").setAttribute("aria-pressed", "false");
       $("flight-controls").hidden = true;
       if (selected === "m301" && id !== "m301") releaseMoonDetail();
+      orbitalCamera.suspend();
       selected = id;
       system = overview;
       refreshMoons(ms);
@@ -1299,6 +1301,8 @@
         start: now,
         duration: reduced ? 1 : 2600,
         from: target.clone(),
+        orientation: orbitalCamera.orientation.clone(),
+        toOrientation: preserve ? orbitalCamera.orientation.clone() : new T.Quaternion(),
         distance,
         to,
         yaw,
@@ -1349,6 +1353,8 @@
           ? 0
           : Math.max(0, Math.min(0.1, (now - cameraTime) / 1000));
       cameraTime = now;
+      if(flight||freeCamera||system||sky?.active)orbitalCamera.suspend();
+      else orbitalCamera.update(selected,orbitalMotion.orbitState(selected));
       if (!flight) {
         const u = 1 - Math.exp(-dt * 18);
         yaw += (goalYaw - yaw) * u;
@@ -1369,9 +1375,9 @@
         freeTarget.add(
           new T.Vector3(...delta).applyQuaternion(camera.quaternion),
         );
-        const q = new T.Quaternion().setFromEuler(
+        const q = orbitalCamera.compose(new T.Quaternion().setFromEuler(
           new T.Euler(pitch, yaw, 0, "YXZ"),
-        );
+        ));
         camera.position.copy(freeTarget);
         camera.quaternion.copy(q);
         camera.up.set(0, 1, 0).applyQuaternion(q);
@@ -1406,11 +1412,12 @@
         goalYaw = yaw;
         goalPitch = pitch;
         goalDistance = distance;
+        orbitalCamera.orientation.slerpQuaternions(f.orientation,f.toOrientation,u);
         if (t === 1) flight = null;
       } else target.copy(dest);
-      const q = new T.Quaternion().setFromEuler(
+      const q = orbitalCamera.compose(new T.Quaternion().setFromEuler(
         new T.Euler(pitch, yaw, 0, "YXZ"),
-      );
+      ));
       camera.position
         .copy(target)
         .add(new T.Vector3(0, 0, distance).applyQuaternion(q));
@@ -1731,6 +1738,7 @@
     function setDate(ms) {
       if(!Number.isFinite(ms)){announce("Elegí una fecha válida.");return;}
       clock.setTime(ms, performance.now());
+      orbitalCamera.suspend();
       lastPathTime=NaN;
       refreshMoons(ms);
       info(byId.get(selected));
@@ -2593,6 +2601,10 @@
       real,
       freeCamera,
       cameraPosition: camera.position.toArray(),
+      cameraQuaternion: camera.quaternion.toArray(),
+      cameraUp: camera.up.toArray(),
+      cameraTarget: target.toArray(),
+      orbitalFollow: orbitalCamera.getState(),
       atmospheres: $("atmospheres").checked,
       photoCount: Photos.length,
       appearance: models.get(selected)?.appearance,
@@ -2683,7 +2695,7 @@
       (selected !== "m301" || !models.get("m301")?.lunar?.loading);
     if (qa) {
       Q.viewSurface = (id,latitude,longitude,multiples=4.5) => {
-        go(id); flight=null; freeCamera=false;
+        go(id); flight=null; freeCamera=false;orbitalCamera.reset();
         const m=models.get(id),a=SurfaceAnchors.sample(m.mesh.geometry,latitude,longitude,m.body.surface?.centerLongitude||0);
         m.axis.updateWorldMatrix(true,false);
         const outward=a.point.clone().normalize().applyQuaternion(m.axis.getWorldQuaternion(new T.Quaternion()));
@@ -2701,6 +2713,7 @@
       Q.observeSun = (id, offsetDegrees = 0, eclipse = false) => {
         go(id);
         flight = null;
+        orbitalCamera.reset();
         freeCamera = true;
         stopFree();
         const b = byId.get(id),
@@ -2738,13 +2751,14 @@
       solar:{scene,camera,compatible:Q.renderer==="compatible",background:()=>milkyWay.getState(),
         rotate:(dx,dy)=>{goalYaw-=dx*.004;goalPitch=Math.max(-1.565,Math.min(1.565,goalPitch-dy*.004));},
         zoom:factor=>{camera.fov=Math.max(10,Math.min(100,camera.fov*factor));camera.updateProjectionMatrix();},
-        focus:vector=>{flight=null;freeTarget.copy(camera.position);freeCamera=true;stopFree();goalYaw=Math.atan2(-vector.x,-vector.z);goalPitch=Math.asin(vector.y);},
+        focus:vector=>{flight=null;freeTarget.copy(camera.position);freeCamera=true;stopFree();orbitalCamera.suspend();const local=orbitalCamera.localDirection(new T.Vector3(vector.x,vector.y,vector.z));goalYaw=Math.atan2(-local.x,-local.z);goalPitch=Math.asin(Math.max(-1,Math.min(1,local.y)));},
         occluders:()=>[...models.values()].filter(m=>m.group.visible&&m.angularRadiusPx>1).map(m=>{const p=m.group.getWorldPosition(new T.Vector3()).project(camera);return {x:(p.x+1)*width/2,y:(1-p.y)*height/2,r:m.angularRadiusPx,visible:p.z>=-1&&p.z<=1};}).filter(p=>p.visible)
       },
       onMode:mode=>{milkyWay.update({suspended:mode==="galaxies"});milkyWay.sync();auroraEffects.sync();skyShortcuts?.sync();force=true;},
       onOpen: () => {
         closeBodyInfo(); closeFocusTime();
         if(comparison?.active)comparison.close();
+        orbitalCamera.suspend();
         skyOpenedAt=performance.now();skySavedRate=clock.rate;skySavedFov=camera.fov;clock.setRate(0,skyOpenedAt);
         stopFree();gesture.points.clear();gesture.multi=false;closeSearch();closeFocusSearch();
       },
@@ -2756,7 +2770,7 @@
     comparison = new PlanetarySizeComparison({
       bodies: all, dialog: $("size-comparison"),
       getFlightInput: () => { const input=[...stickInput]; for(const direction of held){const [axis,sign]=flightAxes[direction];input[axis]+=sign;} return {input,speed:Number($("flight-speed").value)*(shiftFlight?3:1)}; },
-      onOpen: () => { closeBodyInfo(); closeFocusTime(); if(sky?.active)sky.close(); stopFree(); gesture.points.clear(); gesture.multi = false; syncComparisonFlight(); $("focus-settings").hidden=true; $("focus-options").setAttribute("aria-expanded","false"); },
+      onOpen: () => { orbitalCamera.suspend();closeBodyInfo(); closeFocusTime(); if(sky?.active)sky.close(); stopFree(); gesture.points.clear(); gesture.multi = false; syncComparisonFlight(); $("focus-settings").hidden=true; $("focus-options").setAttribute("aria-expanded","false"); },
       onClose: () => { stopFree(); cameraTime = null; force = true; syncComparisonFlight(); },
     });
     function syncComparisonFlight() {
@@ -2777,7 +2791,8 @@
       const previousSky=sky.active?{mode:sky.mode,target:sky.targetId}:null,previousComparison=comparison.active;
       if(sky.active)sky.close();if(comparison.active)comparison.close();
       const now=performance.now();
-      savedCredits={selected,system,real,freeCamera,yaw,pitch,distance,goalYaw,goalPitch,goalDistance,target:target.clone(),freeTarget:freeTarget.clone(),flight,sim:clock.at(now),rate:clock.rate,fov:camera.fov,started:now,scroll:scrollY,previousSky,previousComparison,qualities:{...textureQuality},controls:[...document.querySelectorAll('.layers input,.milky-way-settings select')].map(element=>({element,checked:element.type==="checkbox"?element.checked:null,value:element.value}))};
+      savedCredits={selected,system,real,freeCamera,orbitalOrientation:orbitalCamera.orientation.toArray(),yaw,pitch,distance,goalYaw,goalPitch,goalDistance,target:target.clone(),freeTarget:freeTarget.clone(),flight,sim:clock.at(now),rate:clock.rate,fov:camera.fov,started:now,scroll:scrollY,previousSky,previousComparison,qualities:{...textureQuality},controls:[...document.querySelectorAll('.layers input,.milky-way-settings select')].map(element=>({element,checked:element.type==="checkbox"?element.checked:null,value:element.value}))};
+      orbitalCamera.suspend();
       clock.setRate(0,now);stopFree();gesture.points.clear();gesture.multi=false;closeSearch();closeFocusSearch();$("focus-settings").hidden=true;$("focus-options").setAttribute("aria-expanded","false");
       for(const id of ["orbits","moon-orbits","all-moons","names","photos","regions","flare","auroras"])$(id).checked=false;
       $("atmospheres").checked=true;$("auroras").checked=true;$("milky-way").checked=true;$("milky-way-style").value="natural";$("milky-way-quality").value=touch?"4096":"8192";
@@ -2799,6 +2814,7 @@
     }
     function creditsClose() {
       const state=savedCredits;if(!state)return;const now=performance.now();creditsPrefetch.clear();creditsTour=null;
+      orbitalCamera.orientation.fromArray(state.orbitalOrientation);orbitalCamera.suspend();
       selected=state.selected;system=state.system;real=state.real;freeCamera=state.freeCamera;yaw=state.yaw;pitch=state.pitch;distance=state.distance;goalYaw=state.goalYaw;goalPitch=state.goalPitch;goalDistance=state.goalDistance;target.copy(state.target);freeTarget.copy(state.freeTarget);flight=state.flight;if(flight)flight.start+=now-state.started;
       for(const item of state.controls){if(item.checked!==null)item.element.checked=item.checked;else item.element.value=item.value;}Object.assign(textureQuality,state.qualities);
       clock.setTime(state.sim,now);clock.setRate(state.rate,now);camera.fov=state.fov;camera.updateProjectionMatrix();planetOrbits(state.sim);refreshMoons(state.sim);math(state.sim);info(byId.get(selected));refreshPins();atmosphereFrame();
@@ -2826,9 +2842,9 @@
       Q.frames++;
       milkyWay.update({suspended:comparison.active||(sky.active&&!sky.integrated)});
       timeFrame(now,clock.at(now));
-      if (comparison.active) { comparison.frame(now); return; }
-      if (sky.active&&!sky.integrated) { sky.frame(now); return; }
-      if (document.hidden) return;
+      if (comparison.active) { orbitalCamera.suspend();comparison.frame(now); return; }
+      if (sky.active&&!sky.integrated) { orbitalCamera.suspend();sky.frame(now); return; }
+      if (document.hidden) {orbitalCamera.suspend();return;}
       if(credits.active)credits.frame(now);
       const ms = clock.at(now);
       const preciseModel=JPLEphemeris.supported(ms)&&JPLEphemeris.ready(ms,active);

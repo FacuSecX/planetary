@@ -38,7 +38,16 @@
     track.at=continued?t=>P.scale(continued(t),unit):fallback;
    }else track.at=fallback;
    track.position=this.apply(position,track.correction,now);
+   track.time=ms;track.wall=now;track.orbit=null;
    return track.position;
+  }
+  orbitState(id){
+   const track=this.tracks.get(id);if(!track?.position||!track.at)return null;
+   if(track.orbit)return track.orbit;
+   const span=60000,before=this.apply(track.at(track.time-span),track.correction,track.wall),after=this.apply(track.at(track.time+span),track.correction,track.wall);
+   if(!before||!after)return null;
+   track.orbit={position:P.render(track.position),velocity:P.render(after.map((v,i)=>(v-before[i])/(2*span/1000)))};
+   return track.orbit;
   }
   transform(b,position,now){return this.apply(position,this.tracks.get(b.id)?.correction,now);}
   transitioning(now){return [...this.tracks.values()].some(t=>this.weight(t.correction,now)>0);}
