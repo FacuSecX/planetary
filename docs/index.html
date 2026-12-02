@@ -50,10 +50,10 @@
     <script defer src="surface-anchors.js?v=2.5-regions-ee384602317e"></script>
     <script defer src="night-lights.js?v=3.2-free-camera-sun-beaa21aa7e28"></script>
     <script defer src="continuous-motion.js?v=3.0-orbit-camera-8b7669e7dc1e"></script>
-    <script defer src="orbit-camera.js?v=3.1-stable-reference-34fe01883ec3"></script>
+    <script defer src="orbit-camera.js?v=3.4-surface-follow-557f963eb408"></script>
     <script defer src="camera-framing.js?v=3.3-host-phases-3b2d640848a7"></script>
     <script defer src="solar-lighting.js?v=3.2-free-camera-sun-beaa21aa7e28"></script>
-    <script defer src="app.js?v=3.3-host-phases-3b2d640848a7"></script>
+    <script defer src="app.js?v=3.4-surface-follow-557f963eb408"></script>
     <script defer src="mobile-layout.js?v=2.7-quickinfo-0ee388c0935e"></script>
   </head>
   <body>
@@ -667,8 +667,10 @@
       </p>
       <p>
         Tocá un planeta o elegí un destino en el buscador. Podés girar por
-        encima y por debajo del cuerpo. El movimiento de cámara es independiente
-        de su rotación. «Volar libre» permite desplazarte con W/A/S/D y R/F, o
+        encima y por debajo del cuerpo. De cerca y a baja velocidad, la cámara
+        acompaña su giro para observar el día y la noche. Al acelerar o alejarte,
+        ese seguimiento se retira suavemente y la vista se estabiliza.
+        «Volar libre» permite desplazarte con W/A/S/D y R/F, o
         manteniendo las flechas. En celular, el mando de la esquina izquierda
         permite avanzar, retroceder y moverse de lado; los botones de la derecha
         cambian la altura. El resto de la pantalla permite mirar con un dedo y

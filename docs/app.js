@@ -1353,14 +1353,13 @@
       );
     }
     function cameraFrame(now) {
-      const dt =
-        cameraTime === null
-          ? 0
-          : Math.max(0, Math.min(0.1, (now - cameraTime) / 1000));
+      const elapsed = cameraTime === null ? 0 : Math.max(0, (now - cameraTime) / 1000),
+        dt = Math.min(0.1, elapsed);
       cameraTime = now;
       if(flight||freeCamera||system||sky?.active||cameraFraming.detached)orbitalCamera.suspend();
       else orbitalCamera.update(selected,orbitalMotion.orbitState(selected),{
-        dt,rate:clock.rate,distance,radius:radius(byId.get(selected)),
+        dt:elapsed,rate:clock.rate,distance,radius:radius(byId.get(selected)),
+        rotation:clock.rate&&distance<16*radius(byId.get(selected))?PlanetaryOrbitalCamera.rotationState(byId.get(selected),lastComputedTime):null,
         view:new T.Vector3(0,0,-1).applyQuaternion(camera.quaternion).toArray()
       });
       if (!flight) {
