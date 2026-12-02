@@ -1246,6 +1246,7 @@
         1.08
       );
     }
+    let flyover = null, savedFlyoverRate = null, flyoverOpenedAt = 0;
     let comparison = null, sky = null, skySavedRate = null, skyOpenedAt = 0, skySavedFov = null, skyShortcuts = null, credits = null, savedCredits = null, creditsTour = null, creditsPrefetch = new Set();
     function go(id, overview = false, moonView = false, preserve = false) {
       closeBodyInfo();
@@ -2602,6 +2603,7 @@
     Q.orbitLayers = () => ({planets:solarLines.visible,moons:moonLines.visible,solar:solarLines.children.map((line,i)=>({body:planets.filter(b=>b.id!=="sun")[i]?.id,first:Array.from(line.geometry.attributes.position.array.slice(0,3))})),moonLines:moonLines.children[0]?.geometry.attributes.position.count||0});
     Q.getState = () => ({
       selected,
+      flyover:flyover?.getState()||{active:false},
       computedTime:lastComputedTime,
       ephemeris:{loading:JPLEphemeris.workers>0,error:JPLEphemeris.failure,coverage:JPLEphemeris.covered(lastComputedTime,active)?"JPL · intervalo cubierto":"Aproximación fuera del intervalo disponible",loadedPackages:JPLEphemeris.cache.size,workers:JPLEphemeris.workers,transitions:orbitalMotion.state(performance.now())},
       visibleBodies:[...models.values()].filter(m=>m.group.visible).map(m=>m.body.id),
@@ -2849,6 +2851,7 @@
     function frame(now) {
       requestAnimationFrame(frame);
       Q.frames++;
+      if(flyover?.active){orbitalCamera.suspend();flyover.frame(now,clock.at(now));return;}
       milkyWay.update({suspended:comparison.active||(sky.active&&!sky.integrated)});
       timeFrame(now,clock.at(now));
       if (comparison.active) { orbitalCamera.suspend();comparison.frame(now); return; }
@@ -2893,6 +2896,17 @@
         lastUi = now;
       }
     }
+    flyover = new OrbitalFlyover({bodies:all,available:Q.renderer==="webgl",
+      onOpen:()=>{
+        if(credits.active)credits.close();if(sky.active)sky.close();if(comparison.active)comparison.close();
+        closeBodyInfo();closeFocusTime();closeSearch();closeFocusSearch();stopFree();gesture.points.clear();
+        savedFlyoverRate=clock.rate;const now=performance.now();flyoverOpenedAt=now;clock.setRate(1,now);flyover.currentTime=clock.at(now);orbitalCamera.suspend();
+      },
+      onClose:()=>{const now=performance.now();if(flight)flight.start+=now-flyoverOpenedAt;clock.setRate(savedFlyoverRate??0,now);savedFlyoverRate=null;cameraTime=null;force=true;}
+    });
+    for(const id of ["flyover-entry","focus-flyover"])$(id).onclick=()=>flyover.open(selected==="sun"?"earth":selected);
+    Q.flyover={open:id=>flyover.open(id),close:()=>flyover.close(),getState:()=>flyover.getState()};
+    if(qa)Q.flyover.sample=seconds=>{flyover.elapsed=seconds;flyover.lastHud=0;flyover.renderAt(seconds,clock.at(performance.now()));return flyover.getState();};
     rate();
     requestAnimationFrame(frame);
     if (qa) {

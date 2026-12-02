@@ -53,7 +53,10 @@
     <script defer src="orbit-camera.js?v=3.4-surface-follow-557f963eb408"></script>
     <script defer src="camera-framing.js?v=3.3-host-phases-3b2d640848a7"></script>
     <script defer src="solar-lighting.js?v=3.2-free-camera-sun-beaa21aa7e28"></script>
-    <script defer src="app.js?v=3.4-surface-follow-557f963eb408"></script>
+    <link rel="stylesheet" href="orbital-flyover.css?v=3.5-horizonte-f392367be0e4" />
+    <script defer src="horizonte-craft.js?v=3.5-horizonte-f392367be0e4"></script>
+    <script defer src="orbital-flyover.js?v=3.5-horizonte-f392367be0e4"></script>
+    <script defer src="app.js?v=3.5-horizonte-f392367be0e4"></script>
     <script defer src="mobile-layout.js?v=2.7-quickinfo-0ee388c0935e"></script>
   </head>
   <body>
@@ -98,6 +101,7 @@
           <button id="overview" class="active">Sistema solar</button
           ><button id="moon-system">Sistema de lunas</button>
           <button id="compare-sizes" type="button">Comparar tamaños</button>
+          <button id="flyover-entry" type="button">Sobrevuelo orbital</button>
         </div>
       </div>
       <div class="workspace">
@@ -338,6 +342,7 @@
             >
               ⌕<span>Buscar</span>
             </button>
+            <button id="focus-flyover" type="button" title="Sobrevuelo orbital con Horizonte">Sobrevuelo</button>
             <button id="focus-flight" title="Alternar entre vuelo libre y órbita" aria-pressed="false">Volar</button>
             <button id="focus-music-toggle" type="button" aria-label="Controles de música" aria-expanded="false" aria-controls="focus-music" title="Música"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg></button>
             <div id="focus-sky-shortcuts" role="group" aria-label="Capas del simulador y cielo">
