@@ -23,13 +23,13 @@
     <script defer src="surfaces.js?v=2.8-night-3e1a1c818c9e"></script>
     <script defer src="texture-assets.js?v=2.8-night-3e1a1c818c9e"></script>
     <script defer src="lunar-detail.js?v=11-mars-original"></script>
-    <script defer src="rendering.js?v=11-mars-original"></script>
+    <script defer src="rendering.js?v=3.2-free-camera-sun-beaa21aa7e28"></script>
     <script defer src="ephemeris.js?v=2.9-continuous-d6d2a81bb417"></script>
     <script defer src="rotation-data.js?v=2.6-motion-f7b0cefc45eb"></script>
     <script defer src="rotation-model.js?v=2.9-continuous-d6d2a81bb417"></script>
     <script defer src="physics.js?v=2.9-continuous-d6d2a81bb417"></script>
     <script defer src="navigation.js?v=2.0-11aeea826f96"></script>
-    <script defer src="compatible-renderer.js?v=2.8-night-3e1a1c818c9e"></script>
+    <script defer src="compatible-renderer.js?v=3.2-free-camera-sun-beaa21aa7e28"></script>
     <link rel="stylesheet" href="experience.css?v=2.8-night-3e1a1c818c9e" />
     <script defer src="stellar-data.js?v=2.0-11aeea826f96"></script>
     <script defer src="ambient-music.js?v=2.1-music-8860fbe7ca6b"></script>
@@ -48,10 +48,12 @@
     <script defer src="credits.js?v=2.9-credits-e0f497c3b39a"></script>
     <link rel="stylesheet" href="credits.css?v=2.4-cinema-a89be14d8053" />
     <script defer src="surface-anchors.js?v=2.5-regions-ee384602317e"></script>
-    <script defer src="night-lights.js?v=2.8-night-3e1a1c818c9e"></script>
+    <script defer src="night-lights.js?v=3.2-free-camera-sun-beaa21aa7e28"></script>
     <script defer src="continuous-motion.js?v=3.0-orbit-camera-8b7669e7dc1e"></script>
     <script defer src="orbit-camera.js?v=3.1-stable-reference-34fe01883ec3"></script>
-    <script defer src="app.js?v=3.1-stable-reference-34fe01883ec3"></script>
+    <script defer src="camera-framing.js?v=3.2-free-camera-sun-beaa21aa7e28"></script>
+    <script defer src="solar-lighting.js?v=3.2-free-camera-sun-beaa21aa7e28"></script>
+    <script defer src="app.js?v=3.2-free-camera-sun-beaa21aa7e28"></script>
     <script defer src="mobile-layout.js?v=2.7-quickinfo-0ee388c0935e"></script>
   </head>
   <body>
@@ -678,7 +680,7 @@
         disponible. Las velocidades y fechas usan UTC para evitar ambigüedades.
       </p>
       <p>
-        En pantalla completa, pulsá la superficie de un cuerpo para ver una ficha breve; otro clic o toque la cierra. Pulsar su nombre conserva el viaje hacia él. El reloj de la barra muestra la fecha simulada. El buscador queda en la barra inferior; en celular
+        En pantalla completa, pulsá la superficie de un cuerpo para ver una ficha breve; otro clic o toque la cierra. Pulsar su nombre conserva el viaje hacia él. Al alejarte con el zoom, la cámara deja de seguir al cuerpo y conserva su centro en el espacio. Elegir un destino vuelve a activar el seguimiento. El reloj de la barra muestra la fecha simulada. El buscador queda en la barra inferior; en celular
         tocá ⌕ para desplegarlo. Se cierra al elegir un destino. La intensidad
         del destello se ajusta en las capas o en «Ajustes» al usar pantalla
         completa.

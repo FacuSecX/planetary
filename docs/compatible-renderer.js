@@ -126,12 +126,12 @@
       ).elements;
       const m = camera.matrixWorld.elements,
         projection = camera.projectionMatrix.elements,
-        light = sun.clone().sub(center).normalize();
+        light = (mesh.userData.solarLighting?.direction || sun.clone().sub(center)).clone().normalize();
       const nightState=mesh.userData.nightLights,
         night=this.texture(mesh.material.emissiveMap?.image,this.capabilities.maxTextureSize),
         cloud=this.texture(nightState?.clouds?.image,Math.min(2048,this.capabilities.maxTextureSize)),
         urban=new Float32Array(3),cloudSample=new Float32Array(3);
-      const raw = new Float32Array(3),
+      const solarPoint=new T.Vector3(),raw = new Float32Array(3),
         norm = new Float32Array(3),
         data = disk.image.data,
         c = eye.lengthSq() - radius * radius;
@@ -204,7 +204,9 @@
                 length;
             dot = wx * light.x + wy * light.y + wz * light.z;
           }
-          const shade = (0.035 + 0.965 * Math.max(0, dot)) * exposure,
+          const solar=mesh.userData.solarLighting,
+            visibleSun=solar?.state?.occluders.length?PlanetarySolarLighting.visibility(solar.state.sun,solar.state.sunRadius,solar.state.occluders,solarPoint.set(nx,ny,nz).multiplyScalar(solar.radius)):1,
+            shade = (0.035 + 0.965 * Math.max(0, dot)*visibleSun) * exposure,
             at = (row * width + col) * 4;
           const viewCos = Math.max(
             0,
@@ -215,7 +217,7 @@
                 viewCos,
                 nx * light.x + ny * light.y + nz * light.z,
                 profile,
-              )
+              )*visibleSun
             : 0;
           let electric=0;
           if(night&&nightState?.strength){
@@ -402,7 +404,7 @@
       const exposure = mesh.userData.photometry;
       if (exposure && pixels < 1.2) {
         const x = this.context;
-        x.globalAlpha = mesh.userData.id === "sun" ? 1 : exposure.pointOpacity;
+        x.globalAlpha = mesh.userData.id === "sun" ? 1 : exposure.pointOpacity*(mesh.userData.solarLighting?.state?.visibility??1);
         x.fillStyle =
           mesh.userData.id === "sun"
             ? "#fff1bc"
@@ -464,14 +466,14 @@
         rotation = new T.Matrix4().makeRotationFromQuaternion(
           mesh.getWorldQuaternion(new T.Quaternion()).invert(),
         ).elements;
-      const light = sun.clone().sub(center).normalize(),
+      const light = (mesh.userData.solarLighting?.direction || sun.clone().sub(center)).clone().normalize(),
         isSun = mesh.userData.id === "sun",
         color = visibleMaterial.color,
         rr = right.toArray(),
         uu = up.toArray(),
         ff = front.toArray(),
         data = disk.image.data,
-        pi2 = Math.PI * 2;
+        pi2 = Math.PI * 2,solarPoint=new T.Vector3();
       for (let row = 0; row < size; row++) {
         const y = 1 - (2 * (row + 0.5)) / size;
         for (let col = 0; col < size; col++) {
@@ -551,9 +553,11 @@
               lightDot = wx * light.x + wy * light.y + wz * light.z;
             }
           }
+          const solar=mesh.userData.solarLighting,
+            visibleSun=solar?.state?.occluders.length?PlanetarySolarLighting.visibility(solar.state.sun,solar.state.sunRadius,solar.state.occluders,solarPoint.set(nx,ny,nz).multiplyScalar(solar.radius)):1;
           const shade = isSun
             ? 1
-            : (0.035 + 0.965 * Math.max(0, lightDot)) *
+            : (0.035 + 0.965 * Math.max(0, lightDot)*visibleSun) *
               (mesh.userData.photometry?.surfaceExposure ?? 1);
           let air = 0;
           if (profile) {
@@ -568,7 +572,7 @@
               mu,
               sx * light.x + sy * light.y + sz * light.z,
               profile,
-            );
+            )*visibleSun;
           }
           const gain = mesh.userData.atmosphereGain || 1;
           data[at] = red * shade * gain + (tint?.r || 0) * air * 255;
@@ -631,7 +635,7 @@
                 mu,
                 sx * light.x + sy * light.y + sz * light.z,
                 profile,
-              ),
+              )*(mesh.userData.solarLighting?.state?.occluders.length?PlanetarySolarLighting.visibility(mesh.userData.solarLighting.state.sun,mesh.userData.solarLighting.state.sunRadius,mesh.userData.solarLighting.state.occluders,solarPoint.set(sx,sy,sz).multiplyScalar(mesh.userData.solarLighting.radius*scale)):1),
               i = (row * size + col) * 4;
             data[i] = tint.r * 255;
             data[i + 1] = tint.g * 255;

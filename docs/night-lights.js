@@ -42,7 +42,10 @@
     update(sunPosition,enabled,now){
       this.model.group.getWorldPosition(this.center);
       this.model.axis.getWorldQuaternion(this.inverse).invert();
-      this.uniforms.nightSunDirectionLocal.value.copy(sunPosition).sub(this.center).normalize().applyQuaternion(this.inverse);
+      const physical=this.model.mesh.userData.solarLighting?.direction;
+      if(physical)this.uniforms.nightSunDirectionLocal.value.copy(physical);
+      else this.uniforms.nightSunDirectionLocal.value.copy(sunPosition).sub(this.center);
+      this.uniforms.nightSunDirectionLocal.value.normalize().applyQuaternion(this.inverse);
       this.data.strength=enabled&&this.texture?1.65*smooth(0,650,now-this.started):0;
       this.uniforms.nightStrength.value=this.data.strength;
       const clouds=this.model.atmospheres.find(mesh=>mesh.material.alphaMap);

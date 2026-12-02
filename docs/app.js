@@ -67,6 +67,8 @@
       clock = new P.Clock(start, performance.now(), qa ? 0 : 3600),
       orbitalMotion = new ContinuousMotion(),
       orbitalCamera = new PlanetaryOrbitalCamera(),
+      cameraFraming = new PlanetaryCameraFraming(),
+      solarLighting = new PlanetarySolarLighting(all,orbitalMotion),
       host = $("viewport");
     let selected = "sun",
       system = true,
@@ -912,6 +914,7 @@
         halo.scale.set(7, 7, 1);
         axis.add(halo);
       }
+      [mesh,...m.atmospheres,m.ring].filter(Boolean).forEach(part=>solarLighting.bind(part,b));
       const label = document.createElement("span");
       label.className = "body-label";
       label.textContent = b.name;
@@ -973,6 +976,7 @@
       minorPoints.visible = !real;
       minorGeo.setAttribute("position", new T.Float32BufferAttribute(minor, 3));
       minorGeo.computeBoundingSphere();
+      solarLighting.update(ms,snap,wall);
     }
     function planetOrbits(ms) {
       clear(solarLines);
@@ -1269,6 +1273,7 @@
       $("flight-controls").hidden = true;
       if (selected === "m301" && id !== "m301") releaseMoonDetail();
       orbitalCamera.suspend();
+      cameraFraming.reset();
       selected = id;
       system = overview;
       refreshMoons(ms);
@@ -1353,7 +1358,7 @@
           ? 0
           : Math.max(0, Math.min(0.1, (now - cameraTime) / 1000));
       cameraTime = now;
-      if(flight||freeCamera||system||sky?.active)orbitalCamera.suspend();
+      if(flight||freeCamera||system||sky?.active||cameraFraming.detached)orbitalCamera.suspend();
       else orbitalCamera.update(selected,orbitalMotion.orbitState(selected),{
         dt,rate:clock.rate,distance,radius:radius(byId.get(selected)),
         view:new T.Vector3(0,0,-1).applyQuaternion(camera.quaternion).toArray()
@@ -1417,7 +1422,8 @@
         goalDistance = distance;
         orbitalCamera.orientation.slerpQuaternions(f.orientation,f.toOrientation,u);
         if (t === 1) flight = null;
-      } else target.copy(dest);
+      } else if(system)target.copy(dest);
+      else target.copy(cameraFraming.update(byId.get(selected),{positions}));
       const q = orbitalCamera.compose(new T.Quaternion().setFromEuler(
         new T.Euler(pitch, yaw, 0, "YXZ"),
       ));
@@ -1449,6 +1455,7 @@
         r * (selected === "m301" && !system ? 1.15 : 1.3),
         Math.min(real ? 10000 : 2000, goalDistance * factor),
       );
+      if(factor>1&&!system)cameraFraming.releaseOnZoom(byId.get(selected),goalDistance,radius(byId.get(selected)),target);
     }
     function closeBodyInfo() { $("focus-body-info").hidden = true; }
     function compactFact(value, limit = 90) {
@@ -2127,16 +2134,14 @@
         const b = m.body,
           p = m.group.position,
           observer = camera.position.clone().sub(p),
-          rAu = Math.max(0.01, p.length() / 20),
+          sunlight = solarLighting.state(b),
+          sunDirection = sunlight?.direction || p.clone().negate().normalize(),
+          rAu = Math.max(0.01, sunlight ? sunlight.sun.length()/P.AU : p.length()/20),
           dAu = Math.max(1e-12, observer.length() / 20),
           cos =
             b.id === "sun"
               ? 1
-              : p
-                  .clone()
-                  .negate()
-                  .normalize()
-                  .dot(observer.clone().normalize());
+              : sunDirection.dot(observer.clone().normalize());
         m.appearance = Science.photometry({
           radiusKm: b.radius || 1,
           sunDistanceAu: rAu,
@@ -2169,6 +2174,7 @@
         } else if (m.surfaceKey || m.surfaceFiles.size) {
           m.lunar ? releaseMoonDetail() : clearSurface(m);
         }
+        [m.mesh,...m.atmospheres,m.ring].filter(Boolean).forEach(part=>solarLighting.updateMesh(part,b,camera));
         m.mesh.userData.photometry = v;
         m.mesh.material.color
           .set(m.mesh.material.map ? 0xffffff : b.color)
@@ -2196,7 +2202,7 @@
           m.group.add(m.point);
         }
         m.point.visible = real && v.angularRadiusPx < 1.2;
-        m.point.material.opacity = b.id === "sun" ? 1 : v.pointOpacity;
+        m.point.material.opacity = b.id === "sun" ? 1 : v.pointOpacity*(sunlight?.visibility??1);
         m.point.material.toneMapped = b.id !== "sun";
         m.point.material.depthTest = b.id !== "sun";
         m.point.position
@@ -2215,8 +2221,7 @@
             (!at.material.uniforms || m.angularRadiusPx > 2);
           if (at.material.uniforms?.sunDirectionView)
             at.material.uniforms.sunDirectionView.value
-              .copy(p)
-              .negate()
+              .copy(sunDirection)
               .normalize()
               .transformDirection(camera.matrixWorldInverse);
         }
@@ -2593,6 +2598,7 @@
     Q.setTime = ms => setDate(ms);
     Q.motion = (id,ms=lastComputedTime) => {const b=byId.get(id);if(!b)return null;const parent=pb.get(b.parent);return {id,time:ms,relative:b.parent?P.relative(b,ms,parent):null,heliocentric:b.parent?null:P.heliocentric(b,ms),basis:P.basis(b,ms,b.parent?P.relative(b,ms,parent):null,b.parent?P.relative(b,ms+1000,parent):null),orientation:PlanetaryOrientation.angles(b,ms),orbit:P.orbitPath(b,ms,parent,160)};};
     Q.activePositions = () => [...planets,...active].filter(b=>positions.has(b.id)).map(b=>({id:b.id,position:positions.get(b.id).toArray()}));
+    Q.solarLighting = id => {const b=byId.get(id),d=b&&solarLighting.state(b);return d?{id,sun:d.sun.toArray(),sunRadius:d.sunRadius,visibility:d.visibility,direction:d.direction.toArray(),occluders:d.occluders.map(o=>({id:o.id,position:o.position.toArray(),radius:o.radius}))}:null;};
     Q.sceneMotion = () => [...models.values()].filter(m=>m.group.visible).map(m=>({id:m.body.id,position:m.group.position.toArray(),quaternion:m.axis.quaternion.toArray(),radius:m.radius}));
     Q.orbitLayers = () => ({planets:solarLines.visible,moons:moonLines.visible,solar:solarLines.children.map((line,i)=>({body:planets.filter(b=>b.id!=="sun")[i]?.id,first:Array.from(line.geometry.attributes.position.array.slice(0,3))})),moonLines:moonLines.children[0]?.geometry.attributes.position.count||0});
     Q.getState = () => ({
@@ -2608,6 +2614,7 @@
       cameraUp: camera.up.toArray(),
       cameraTarget: target.toArray(),
       orbitalFollow: orbitalCamera.getState(),
+      cameraFraming: cameraFraming.getState(),
       atmospheres: $("atmospheres").checked,
       photoCount: Photos.length,
       appearance: models.get(selected)?.appearance,
