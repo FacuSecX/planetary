@@ -1354,7 +1354,10 @@
           : Math.max(0, Math.min(0.1, (now - cameraTime) / 1000));
       cameraTime = now;
       if(flight||freeCamera||system||sky?.active)orbitalCamera.suspend();
-      else orbitalCamera.update(selected,orbitalMotion.orbitState(selected));
+      else orbitalCamera.update(selected,orbitalMotion.orbitState(selected),{
+        dt,rate:clock.rate,distance,radius:radius(byId.get(selected)),
+        view:new T.Vector3(0,0,-1).applyQuaternion(camera.quaternion).toArray()
+      });
       if (!flight) {
         const u = 1 - Math.exp(-dt * 18);
         yaw += (goalYaw - yaw) * u;
