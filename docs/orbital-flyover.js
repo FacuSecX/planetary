@@ -112,7 +112,8 @@
       s.visualAltitudeKm=Math.max(s.altitudeKm,this.body.radius*.55);
       const lat=s.latitude*Math.PI/180,lon=s.longitude*Math.PI/180,n=6378.137/Math.sqrt(1-6.6943799901413165e-3*Math.sin(lat)**2),b=P.basis(this.body,ms),h=s.visualAltitudeKm;
       s.displayPoint=new T.Vector3(...b[0]).multiplyScalar((n+h)*Math.cos(lat)*Math.cos(lon)).addScaledVector(new T.Vector3(...b[1]),(n*(1-6.6943799901413165e-3)+h)*Math.sin(lat)).addScaledVector(new T.Vector3(...b[2]),-(n+h)*Math.cos(lat)*Math.sin(lon));
-      if(!this.issNode||ms>=this.issNode)this.issNode=this.issData.nextAscending(ms);
+      if(!this.issNode||ms>=this.issNode||ms<this.issLastSampleUTC||ms-this.issLastSampleUTC>60000)this.issNode=this.issData.nextAscending(ms);
+      this.issLastSampleUTC=ms;
       s.remainingSeconds=this.issNode?Math.max(0,(this.issNode-ms)/1000):null;
       this.parameters={...this.parameters,mode:'real',altitudeKm:s.altitudeKm,orbitRadiusKm:position.length(),travelSpeedKmS:s.speedKmS,physicalSpeedKmS:s.speedKmS,periodSeconds:s.periodSeconds,physicalPeriodSeconds:s.periodSeconds,gravityMs2:398600.4418/position.lengthSq()*1000};
       return s;
