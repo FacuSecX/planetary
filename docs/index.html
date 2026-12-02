@@ -50,13 +50,15 @@
     <script defer src="surface-anchors.js?v=2.5-regions-ee384602317e"></script>
     <script defer src="night-lights.js?v=3.2-free-camera-sun-beaa21aa7e28"></script>
     <script defer src="continuous-motion.js?v=3.0-orbit-camera-8b7669e7dc1e"></script>
-    <script defer src="orbit-camera.js?v=3.4-surface-follow-557f963eb408"></script>
+    <script defer src="orbit-camera.js?v=3.6-local-solar-c3b157b248e1"></script>
     <script defer src="camera-framing.js?v=3.3-host-phases-3b2d640848a7"></script>
     <script defer src="solar-lighting.js?v=3.2-free-camera-sun-beaa21aa7e28"></script>
     <link rel="stylesheet" href="orbital-flyover.css?v=3.5-horizonte-f392367be0e4" />
     <script defer src="horizonte-craft.js?v=3.5-horizonte-f392367be0e4"></script>
     <script defer src="orbital-flyover.js?v=3.5-horizonte-f392367be0e4"></script>
-    <script defer src="app.js?v=3.5-horizonte-f392367be0e4"></script>
+    <link rel="stylesheet" href="local-time.css?v=3.6-local-solar-c3b157b248e1" />
+    <script defer src="local-time.js?v=3.6-local-solar-c3b157b248e1"></script>
+    <script defer src="app.js?v=3.6-local-solar-c3b157b248e1"></script>
     <script defer src="mobile-layout.js?v=2.7-quickinfo-0ee388c0935e"></script>
   </head>
   <body>
@@ -317,8 +319,8 @@
           </aside>
           <div id="focus-dock" hidden>
             <div id="focus-time-display" role="group" aria-label="Tiempo simulado" hidden>
-              <button id="focus-time-info-toggle" type="button" aria-label="Ver tiempo simulado" title="Tiempo simulado · UTC" aria-controls="focus-time-readout" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></button>
-              <div id="focus-time-readout"><span>TIEMPO SIMULADO · UTC</span><time id="focus-sim-date"></time><small id="focus-time-status"></small></div>
+              <button id="focus-time-info-toggle" type="button" aria-label="Ver tiempo simulado" title="Tiempo simulado · hora local" aria-controls="focus-time-readout" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></button>
+              <div id="focus-time-readout"><span data-local-clock-label>TIEMPO SIMULADO · HORA LOCAL</span><time id="focus-sim-date"></time><small id="focus-time-status"></small></div>
             </div>
             <div id="focus-search" hidden></div>
             <div id="focus-clock"></div>
@@ -522,7 +524,7 @@
       </div>
       <section class="time-card">
         <div class="time-readout">
-          <span class="eyebrow">TIEMPO SIMULADO · UTC</span
+          <span class="eyebrow" data-local-clock-label>TIEMPO SIMULADO · HORA LOCAL</span
           ><time id="sim-date"></time><small id="elapsed"></small>
         </div>
         <div class="time-controls">
@@ -531,9 +533,11 @@
           ><button id="pause" class="primary">Pausar</button
           ><label
             >Velocidad<select id="speed">
-              <option value="1">Tiempo real</option>
+              <option value="1" selected>Tiempo real</option>
               <option value="60">1 minuto/s</option>
-              <option value="3600" selected>1 hora/s</option>
+              <option value="300">5 minutos/s</option>
+              <option value="600">10 minutos/s</option>
+              <option value="3600">1 hora/s</option>
               <option value="86400">1 día/s</option>
               <option value="604800">1 semana/s</option>
               <option value="2592000">30 días/s</option>
@@ -544,10 +548,11 @@
         <details id="advanced-time" open>
           <summary>Fecha y escala</summary>
           <div class="date-controls">
-            <label for="date-input">Fecha UTC</label
+            <label for="date-input">Fecha y hora local</label
             ><input
               id="date-input"
               type="datetime-local"
+              step="1"
             /><button id="set-date">Aplicar</button
             ><label class="scale-control"
               >Escala<select id="scale">
@@ -674,7 +679,8 @@
         Tocá un planeta o elegí un destino en el buscador. Podés girar por
         encima y por debajo del cuerpo. De cerca y a baja velocidad, la cámara
         acompaña su giro para observar el día y la noche. Al acelerar o alejarte,
-        ese seguimiento se retira suavemente y la vista se estabiliza.
+        ese seguimiento se retira suavemente y la vista se estabiliza. Las velocidades
+        de 1, 5 y 10 minutos/s conservan el seguimiento del giro en vistas cercanas.
         «Volar libre» permite desplazarte con W/A/S/D y R/F, o
         manteniendo las flechas. En celular, el mando de la esquina izquierda
         permite avanzar, retroceder y moverse de lado; los botones de la derecha
@@ -684,7 +690,8 @@
       </p>
       <p>
         Pausar detiene el tiempo de todos los cuerpos; la cámara sigue
-        disponible. Las velocidades y fechas usan UTC para evitar ambigüedades.
+        disponible. El reloj y las fechas usan la zona horaria de tu dispositivo,
+        incluidos los cambios de horario de verano.
       </p>
       <p>
         En pantalla completa, pulsá la superficie de un cuerpo para ver una ficha breve; otro clic o toque la cierra. Pulsar su nombre conserva el viaje hacia él. Al alejarte de una luna, la vista se centra suavemente en su planeta para mostrar el sistema sin giros automáticos. Al ampliar la vista de todo el sistema solar, se centra en el Sol. El reloj de la barra muestra la fecha simulada. El buscador queda en la barra inferior; en celular

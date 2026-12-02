@@ -64,7 +64,8 @@
       }
     }
     const start = Date.now(),
-      clock = new P.Clock(start, performance.now(), qa ? 0 : 3600),
+      localTime = new PlanetaryLocalTime(),
+      clock = new P.Clock(start, performance.now(), qa ? 0 : 1),
       orbitalMotion = new ContinuousMotion(),
       orbitalCamera = new PlanetaryOrbitalCamera(),
       cameraFraming = new PlanetaryCameraFraming(),
@@ -74,7 +75,7 @@
       system = true,
       real = true,
       paused = qa,
-      speed = 3600,
+      speed = 1,
       direction = 1,
       flight = null,
       yaw = 0.5,
@@ -1745,8 +1746,11 @@
       speed = Number($("speed").value);
       rate();
     };
+    let dateInputReference = start;
     function setDate(ms) {
-      if(!Number.isFinite(ms)){announce("Elegí una fecha válida.");return;}
+      if(!Number.isFinite(ms)){announce("Elegí una fecha y hora local válidas. Ese horario puede no existir por un cambio de horario de verano.");return;}
+      dateInputReference = ms;
+      $("date-input").value = localTime.input(ms);
       clock.setTime(ms, performance.now());
       orbitalCamera.suspend();
       lastPathTime=NaN;
@@ -1755,9 +1759,9 @@
       force = true;
     }
     $("set-date").onclick = () =>
-      setDate(Date.parse($("date-input").value + "Z"));
+      setDate(localTime.parse($("date-input").value,dateInputReference));
     $("now").onclick = () => setDate(Date.now());
-    $("date-input").value = new Date(start).toISOString().slice(0, 16);
+    $("date-input").value = localTime.input(start);
     $("help").onclick = () => $("help-dialog").showModal();
     document
       .querySelectorAll("[data-close]")
@@ -2603,6 +2607,8 @@
     Q.orbitLayers = () => ({planets:solarLines.visible,moons:moonLines.visible,solar:solarLines.children.map((line,i)=>({body:planets.filter(b=>b.id!=="sun")[i]?.id,first:Array.from(line.geometry.attributes.position.array.slice(0,3))})),moonLines:moonLines.children[0]?.geometry.attributes.position.count||0});
     Q.getState = () => ({
       selected,
+      timeZone:localTime.zone,
+      localClock:{label:localTime.label(clock.at(performance.now())),input:$("date-input").value},
       flyover:flyover?.getState()||{active:false},
       computedTime:lastComputedTime,
       ephemeris:{loading:JPLEphemeris.workers>0,error:JPLEphemeris.failure,coverage:JPLEphemeris.covered(lastComputedTime,active)?"JPL · intervalo cubierto":"Aproximación fuera del intervalo disponible",loadedPackages:JPLEphemeris.cache.size,workers:JPLEphemeris.workers,transitions:orbitalMotion.state(performance.now())},
@@ -2836,14 +2842,31 @@
     }
     credits=new PlanetaryCredits({music:ambientMusic,mobile:touch,onStart:creditsStart,onPose:creditsPose,onClose:creditsClose});
     Q.ready = true;
-    const clockFormatter=new Intl.DateTimeFormat("es-AR",{timeZone:"UTC",dateStyle:"medium",timeStyle:"medium",hourCycle:"h23"});
+    function refreshLocalTime(force=false){
+      const now=performance.now();
+      if(localTime.refresh(now,force)){
+        if(document.activeElement!==$("date-input")){
+          dateInputReference=clock.at(now);$("date-input").value=localTime.input(dateInputReference);
+        }
+        lastClockUi=-Infinity;
+      }
+    }
+    window.addEventListener("focus",()=>refreshLocalTime(true));
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshLocalTime(true);});
     function timeFrame(now,ms){
       $("focus-time-display").hidden=!focusActive||credits.active;
+      refreshLocalTime();
       if(now-lastClockUi<200)return;
-      const date=new Date(ms),valid=Number.isFinite(date.getTime()),label=valid?clockFormatter.format(date):"Año aproximado "+number(1970+ms/(365.2425*P.DAY));$("sim-date").textContent=label;$("focus-sim-date").textContent=label;
-      $("focus-sim-date").dateTime=valid?date.toISOString():"";
+      const date=new Date(ms),valid=Number.isFinite(date.getTime()),label=valid?localTime.format(ms):"Año aproximado "+number(1970+ms/(365.2425*P.DAY));$("sim-date").textContent=label;$("focus-sim-date").textContent=label;
+      $("focus-sim-date").dateTime=$("sim-date").dateTime=valid?date.toISOString():"";
+      const zoneText=valid?localTime.label(ms):"HORA LOCAL";
+      for(const element of document.querySelectorAll('[data-local-clock-label]')){
+        element.textContent="TIEMPO SIMULADO · "+zoneText;
+        element.title="Zona horaria del dispositivo: "+(localTime.zone||"local");
+      }
+      $("date-input").title="Fecha y hora de tu dispositivo · "+(localTime.zone||"zona local");
       $("focus-time-status").textContent=(clock.rate===0?"En pausa":clock.rate<0?"Tiempo en retroceso":"Tiempo en avance")+(!JPLEphemeris.covered(ms,active)||!JPLEphemeris.ready(ms,active)?" · aproximado":"");
-      const timeHint="Tiempo simulado · UTC: "+label+" · "+$("focus-time-status").textContent;
+      const timeHint="Tiempo simulado · "+zoneText+": "+label+" · "+$("focus-time-status").textContent;
       $("focus-time-info-toggle").title=timeHint; $("focus-time-info-toggle").setAttribute("aria-label",timeHint);
       $("focus-time-toggle").title=timeHint; $("focus-time-toggle").setAttribute("aria-label",timeHint+". Ajustar velocidad");
       $("elapsed").textContent=number((ms-start)/P.DAY)+" días desde el inicio";lastClockUi=now;

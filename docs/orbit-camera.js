@@ -38,7 +38,11 @@
    const spin=new T.Vector3(...(rotation?.velocity||[0,0,0]));
    if(!spin.toArray().every(Number.isFinite))spin.set(0,0,0);
    const spinSpeed=spin.length(),spinDemand=spinSpeed*Math.abs(rate);
-   const spinWeight=spinSpeed>0?(1-smooth((spinDemand/DEG-2)/4))*(1-smooth((framing-6)/10))*(1-smooth((Math.abs(look.dot(spin.clone().divideScalar(spinSpeed)))-.5)/.35)):0;
+   // The close-view 1/5/10 minute presets follow the actual surface rotation.
+   // Distance and pole safeguards still apply; higher presets keep the stable
+   // reference. Velocity easing never chases a previously selected longitude.
+   const rotationRateWeight=Math.abs(rate)<=600?1:1-smooth((spinDemand/DEG-2)/4);
+   const spinWeight=spinSpeed>0?rotationRateWeight*(1-smooth((framing-6)/10))*(1-smooth((Math.abs(look.dot(spin.clone().divideScalar(spinSpeed)))-.85)/.13)):0;
    this.key=key;this.radial=radial;this.normal=normal;this.demand=demand;this.followWeight=weight;
    this.rotationDemand=spinDemand;this.rotationFollowWeight=spinWeight;
    this.reference=spinWeight>.95?"rotation":spinWeight>0?"adaptive":weight===0?"stable":weight>.95?"orbital":"adaptive";

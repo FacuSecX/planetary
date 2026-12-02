@@ -1,0 +1,4 @@
+/* Keep the local-now action available in the ordinary mobile time section. */
+.mobile-layout:not(.focus-mode) #scene-time-slot .time-controls #now{display:inline-flex;grid-column:1/-1;justify-content:center;align-items:center;min-height:44px}
+[data-local-clock-label]{white-space:normal}
+.mobile-layout #date-input{min-width:0;max-width:100%;box-sizing:border-box}
