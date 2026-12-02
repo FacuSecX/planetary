@@ -41,15 +41,28 @@
     // Lettering is etched directly into all three maps of the curved shell.
     // There is no decal plane, floating text or separate painted label plate.
     for(const u of [.34,.84])for(const [ctx,color] of [[base,'#65727d'],[rough,'#b7b7b7'],[bump,'#616161']]){
-      ctx.save();ctx.translate(u*width,.31*height);ctx.rotate(Math.PI/2);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 39px Arial, sans-serif';
-      if(ctx===base){ctx.fillStyle='#e3e7e955';ctx.fillText('FacuSex',.7,.8);}ctx.fillStyle=color;ctx.fillText('FacuSex',0,0);ctx.restore();
+      ctx.save();ctx.translate(u*width,.3125*height);ctx.rotate(Math.PI/2);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 24px Arial, sans-serif';
+      if(ctx===base){ctx.fillStyle='#e3e7e955';ctx.fillText('FacuSecX',.7,.8,94);}ctx.fillStyle=color;ctx.fillText('FacuSecX',0,0,94);ctx.restore();
     }
+    // A small painted Argentine flag shares the shell's existing material maps.
+    for(const ctx of [base,rough]){
+      ctx.save();ctx.translate(.375*width,.1875*height);ctx.rotate(Math.PI/2);
+      if(ctx===base){
+        ctx.globalCompositeOperation='multiply';ctx.globalAlpha=.72;
+        for(const [y,color] of [[-18,'#74acdf'],[-6,'#edf0ed'],[6,'#74acdf']]){ctx.fillStyle=color;ctx.fillRect(-29,y,58,12);}
+        ctx.fillStyle='#bd923a';ctx.strokeStyle='#bd923a';ctx.lineWidth=.65;
+        for(let i=0;i<32;i++){const a=i*Math.PI/16,r=i%2?5.1:5.8;ctx.beginPath();ctx.moveTo(Math.cos(a)*2.4,Math.sin(a)*2.4);ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);ctx.stroke();}
+        ctx.beginPath();ctx.arc(0,0,2.6,0,Math.PI*2);ctx.fill();
+      }else{ctx.globalAlpha=.10;ctx.fillStyle='#aaaaaa';ctx.fillRect(-29,-18,58,36);}
+      ctx.restore();
+    }
+
     return {color:mappedTexture(canvases[0],true),roughness:mappedTexture(canvases[1]),bump:mappedTexture(canvases[2])};
   }
 
   class HorizonteCraft{
     constructor(){
-      this.group=new T.Group();this.group.name='Horizonte';this.group.userData.lengthMeters=12.8;this.group.userData.materialRevision=3;this.group.userData.engraving='FacuSex';
+      this.group=new T.Group();this.group.name='Horizonte';this.group.userData.lengthMeters=12.8;this.group.userData.materialRevision=4;this.group.userData.engraving='FacuSecX';this.group.userData.flag='Argentina';this.group.userData.flagFinish='anodized-metal';
       const maps=hullMaps(),solar=solarTexture();this.textures=[maps.color,maps.roughness,maps.bump,solar];
       this.materials={
         hull:new T.MeshPhysicalMaterial({color:0xffffff,map:maps.color,roughnessMap:maps.roughness,bumpMap:maps.bump,bumpScale:.014,roughness:.76,metalness:.68,clearcoat:.14,clearcoatRoughness:.32}),

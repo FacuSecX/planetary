@@ -1,5 +1,5 @@
 /* Circular reference orbits use verified GM. Cinematic presets change only
-   craft travel; the shared astronomical clock stays at 1x. Three depth passes
+   craft travel; all illumination uses the live device clock. Three depth passes
    retain metre-sized craft and the real apparent size of nearby worlds. */
 (function(root){
   'use strict';
@@ -22,16 +22,38 @@
     const period=mode==='real'?physicalPeriod:PRESETS[mode];
     return {mode,realAvailable,hillRadiusKm:hillRadius,radiusKm:radius,altitudeKm:altitude,orbitRadiusKm:orbitRadius,ringClearanceKm:ringEdge>0?orbitRadius-ringEdge:null,periodSeconds:period,travelSpeedKmS:TAU*orbitRadius/period,muKm3S2:mu||null,physicalSpeedKmS:physicalSpeed,physicalPeriodSeconds:physicalPeriod,gravityMs2:mu>0?mu/orbitRadius**2*1000:null};
   }
+  const EARTH_ROUTES=Object.freeze({
+    polar:{name:'Polar',inclinationDegrees:90},
+    argentina:{name:'Sobrevuelo Argentina',latitude:-32.8895,longitude:-68.8458,inclinationDegrees:35,descending:true},
+    southAmerica:{name:'Sudamérica · 35°',latitude:-34.6037,longitude:-58.3816,inclinationDegrees:35},
+    europeAsia:{name:'Europa y Asia · 55°',latitude:40.4168,longitude:-3.7038,inclinationDegrees:55}
+  });
+  const angleWrap=angle=>P.mod(angle+Math.PI,TAU)-Math.PI;
+  function orbitPlane(body,basis,sunDirection,route='polar'){
+    const pole=new T.Vector3(...basis[1]).normalize(),preset=body.id==='earth'?EARTH_ROUTES[route]:null;
+    if(preset&&route!=='polar'){
+      const orientation=new T.Matrix4().makeBasis(...basis.map(v=>new T.Vector3(...v)));
+      const x=new T.Vector3(...P.surface(preset.latitude,preset.longitude)).applyMatrix4(orientation).normalize();
+      const east=new T.Vector3().crossVectors(pole,x).normalize(),north=new T.Vector3().crossVectors(x,east).normalize();
+      const sinHeading=clamp(Math.cos(preset.inclinationDegrees*Math.PI/180)/Math.cos(preset.latitude*Math.PI/180),-1,1);
+      const y=east.multiplyScalar(sinHeading).addScaledVector(north,Math.sqrt(Math.max(0,1-sinHeading*sinHeading))*(preset.descending?-1:1)).normalize();
+      return {x,y,phaseOffset:0,route,inclinationDegrees:preset.inclinationDegrees};
+    }
+    const x=sunDirection.clone().normalize(),y=pole.clone().addScaledVector(x,-pole.dot(x));
+    if(y.lengthSq()<1e-8)y.set(0,1,0).addScaledVector(x,-x.y);
+    if(y.lengthSq()<1e-8)y.set(1,0,0).addScaledVector(x,-x.x);
+    return {x,y:y.normalize(),phaseOffset:-Math.PI/3,route:'polar',inclinationDegrees:90};
+  }
+
   class OrbitalFlyover{
     constructor({bodies,music=null,sunSettings=()=>({enabled:true,gain:1.5}),onOpen=()=>{},onClose=()=>{},available=true}){
-      this.bodies=bodies;this.byId=new Map(bodies.map(b=>[b.id,b]));this.music=music;this.sunSettings=sunSettings;this.onOpen=onOpen;this.onClose=onClose;this.available=available;this.active=false;this.generation=0;this.mode='high';
+      this.bodies=bodies;this.byId=new Map(bodies.map(b=>[b.id,b]));this.music=music;this.sunSettings=sunSettings;this.onOpen=onOpen;this.onClose=onClose;this.available=available;this.active=false;this.generation=0;this.mode='high';this.earthRoute='argentina';this.cameraRoll=0;this.goalRoll=0;this.rollHeld=new Set();this.localTime=new root.PlanetaryLocalTime();
       this.dialog=document.createElement('dialog');this.dialog.id='orbital-flyover';this.dialog.setAttribute('aria-labelledby','flyover-title');
       this.dialog.innerHTML=`<div class="flyover-stage"></div>
-        <header class="flyover-top"><div><p class="flyover-eyebrow">HORIZONTE · EXPERIENCIA ORBITAL</p><h2 id="flyover-title">Sobrevuelo orbital</h2></div><div class="flyover-top-actions"><span class="flyover-clock">Reloj 1×</span><button id="flyover-music-toggle" type="button" aria-expanded="false" aria-controls="flyover-music-panel">♫ Música</button><button id="flyover-close" type="button">Volver al planetario <span aria-hidden="true">×</span></button></div></header>
+        <header class="flyover-top"><div><p class="flyover-eyebrow">HORIZONTE · EXPERIENCIA ORBITAL</p><h2 id="flyover-title">Sobrevuelo orbital</h2></div><div class="flyover-top-actions"><span class="flyover-clock"><span id="flyover-clock-label">HORA REAL LOCAL</span><time id="flyover-local-time"></time></span><button id="flyover-music-toggle" type="button" aria-expanded="false" aria-controls="flyover-music-panel">♫ Música</button><button id="flyover-close" type="button">Volver al planetario <span aria-hidden="true">×</span></button></div></header>
         <section class="flyover-picker" aria-label="Destino de sobrevuelo"><label for="flyover-body">Cuerpo a sobrevolar</label><select id="flyover-body"></select><span id="flyover-data-note"></span><button id="flyover-companion" type="button" hidden></button></section>
-        <details class="flyover-about"><summary>Sobre este recorrido</summary><p>Real calcula una órbita circular con la gravedad y la altitud del cuerpo. Baja, media y alta adaptan el recorrido a 18 min, 9 min y 4 min 30 s; el reloj sigue a velocidad normal.</p><p id="flyover-physical"></p><p>Los cuerpos del entorno conservan sus distancias, tamaños e iluminación. Pueden quedar fuera de campo u ocultos por otro cuerpo.</p></details>
         <section id="flyover-music-panel" class="flyover-music-panel" aria-label="Música del planetario" hidden><span id="flyover-music-title"></span><div class="flyover-music-actions"><button id="flyover-music-prev" type="button" aria-label="Canción anterior">‹</button><button id="flyover-music-play" type="button">Reproducir</button><button id="flyover-music-next" type="button" aria-label="Canción siguiente">›</button><button id="flyover-music-mute" type="button">Silenciar</button></div><label>Volumen <input id="flyover-music-volume" type="range" min="0" max="100" step="1"></label></section>
-        <footer class="flyover-bottom"><div class="flyover-status"><span id="flyover-light" class="flyover-light">Lado diurno</span><strong id="flyover-destination">Tierra</strong><span id="flyover-texture-status" role="status"></span></div><div class="flyover-metrics"><label class="flyover-rate-label" for="flyover-rate">Recorrido<select id="flyover-rate"><option value="real">Real · órbita circular</option><option value="low">Baja · 18 min</option><option value="medium">Media · 9 min</option><option value="high" selected>Alta · 4 min 30 s</option></select></label><div><span>Altitud</span><strong id="flyover-altitude"></strong></div><div><span id="flyover-speed-label">Velocidad adaptada</span><strong id="flyover-speed"></strong></div><div><span>Tiempo restante</span><strong id="flyover-remaining" role="timer" aria-live="off"></strong></div></div><p>Arrastrá para mirar alrededor de la nave · rueda para acercar la cámara <button id="flyover-reset" type="button">Restablecer vista</button></p></footer>`;
+        <footer class="flyover-bottom"><div class="flyover-status"><span id="flyover-light" class="flyover-light">Lado diurno</span><strong id="flyover-destination">Tierra</strong><span id="flyover-texture-status" role="status"></span></div><div class="flyover-metrics"><label id="flyover-route-control" for="flyover-route">Trayectoria<select id="flyover-route"><option value="argentina" selected>Sobrevuelo Argentina</option><option value="polar">Polar</option><option value="southAmerica">Sudamérica · 35°</option><option value="europeAsia">Europa y Asia · 55°</option></select></label><label class="flyover-rate-label" for="flyover-rate">Velocidad<select id="flyover-rate"><option value="real">Velocidad real</option><option value="low">Baja · 18 min</option><option value="medium">Media · 9 min</option><option value="high" selected>Alta · 4 min 30 s</option></select></label><div><span>Altitud</span><strong id="flyover-altitude"></strong></div><div><span id="flyover-speed-label">Velocidad adaptada</span><strong id="flyover-speed"></strong></div><div><span>Tiempo restante</span><strong id="flyover-remaining" role="timer" aria-live="off"></strong></div></div><p>Arrastrá para mirar alrededor de la nave · rueda para acercar la cámara · Q/E para inclinar <button id="flyover-reset" type="button">Restablecer vista</button></p></footer>`;
       document.getElementById('scene-card').append(this.dialog);
       this.$=id=>this.dialog.querySelector('#'+id);this.stage=this.dialog.querySelector('.flyover-stage');this.select=this.$('flyover-body');
       const footer=this.dialog.querySelector('.flyover-bottom'),hints=document.createElement('span');hints.className='flyover-hints';
@@ -42,6 +64,7 @@
         for(const b of list){const o=document.createElement('option');o.value=b.id;o.disabled=!(b.radius>0);o.textContent=b.name+(o.disabled?' · radio no determinado':'');group.append(o);}this.select.append(group);
       }
       this.$('flyover-close').onclick=()=>this.close();this.$('flyover-reset').onclick=()=>this.resetView();this.select.onchange=()=>this.changeBody(this.select.value);
+      this.$('flyover-route').onchange=()=>this.setRoute(this.$('flyover-route').value);
       this.$('flyover-rate').onchange=()=>this.setMode(this.$('flyover-rate').value);this.$('flyover-companion').onclick=()=>this.aimCompanion();
       this.$('flyover-music-toggle').onclick=()=>this.showMusic(this.$('flyover-music-panel').hidden);
       this.$('flyover-music-play').onclick=()=>{if(!this.music)return;this.music.wantPlay?this.music.pause():this.music.play();this.renderMusic();};
@@ -51,9 +74,10 @@
       this.$('flyover-music-toggle').hidden=!music;
       this.dialog.addEventListener('pointerdown',e=>{if(!e.target.closest('.flyover-music-panel')&&!e.target.closest('#flyover-music-toggle'))this.showMusic(false);});
       this.dialog.addEventListener('cancel',e=>{e.preventDefault();this.close();});
-      this.dialog.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();if(!this.$('flyover-music-panel').hidden)this.showMusic(false);else this.close();}if(e.target===this.canvas){if(e.key==='ArrowLeft')this.goalYaw-=.12;if(e.key==='ArrowRight')this.goalYaw+=.12;if(e.key==='ArrowUp')this.goalPitch=clamp(this.goalPitch+.1,-1.5,1.5);if(e.key==='ArrowDown')this.goalPitch=clamp(this.goalPitch-.1,-1.5,1.5);if(e.key==='+'||e.key==='=')this.zoom(.9);if(e.key==='-')this.zoom(1.1);}});
+      this.dialog.addEventListener('keyup',e=>this.rollHeld.delete(e.code));
+      this.dialog.addEventListener('keydown',e=>{e.stopPropagation();this.rollKey(e);if(e.key==='Escape'){e.preventDefault();if(!this.$('flyover-music-panel').hidden)this.showMusic(false);else this.close();}if(e.target===this.canvas){if(e.key==='ArrowLeft')this.goalYaw-=.12;if(e.key==='ArrowRight')this.goalYaw+=.12;if(e.key==='ArrowUp')this.goalPitch=clamp(this.goalPitch+.1,-1.5,1.5);if(e.key==='ArrowDown')this.goalPitch=clamp(this.goalPitch-.1,-1.5,1.5);if(e.key==='+'||e.key==='=')this.zoom(.9);if(e.key==='-')this.zoom(1.1);}});
       this.resizeObserver=new ResizeObserver(()=>{if(this.active)this.resize();});this.resizeObserver.observe(this.stage);
-      this.visibility=()=>{if(this.active){this.lastWall=null;this.pointer=null;}};document.addEventListener('visibilitychange',this.visibility);root.addEventListener('blur',this.visibility);
+      this.visibility=()=>{if(this.active){this.lastWall=null;this.pointer=null;this.releaseRoll();this.localTime.refresh(performance.now(),true);}};document.addEventListener('visibilitychange',this.visibility);root.addEventListener('blur',this.visibility);
     }
     open(id='earth'){
       if(this.active)return;
@@ -82,8 +106,26 @@
       for(const name of ['pointerup','pointercancel','lostpointercapture'])this.canvas.addEventListener(name,e=>{if(this.pointer?.id===e.pointerId)this.pointer=null;});
       this.canvas.addEventListener('wheel',e=>{e.preventDefault();this.zoom(Math.exp(clamp(e.deltaY*.001,-.4,.4)));},{passive:false});
     }
+    setRoute(route){
+      if(this.body?.id!=='earth'||!Object.hasOwn(EARTH_ROUTES,route))return false;
+      this.earthRoute=route;this.plane=null;this.elapsed=0;this.cycles=0;this.lastWall=null;this.lastOrbitTime=null;this.lastHud=0;this.updateSpeed();return true;
+    }
+    syncRoute(){const terrestrial=this.body.id==='earth';this.$('flyover-route-control').hidden=!terrestrial;this.$('flyover-route').value=this.earthRoute;}
+    rollKey(event){
+      if(!['KeyQ','KeyE'].includes(event.code)||event.ctrlKey||event.metaKey||event.altKey||/INPUT|SELECT|TEXTAREA/.test(event.target.tagName)||event.target.isContentEditable)return;
+      event.preventDefault();
+      if(!this.rollHeld.has(event.code))this.goalRoll=angleWrap(this.goalRoll+(event.code==='KeyQ'?1:-1)*Math.PI/90);
+      this.rollHeld.add(event.code);
+    }
+    releaseRoll(){this.rollHeld.clear();this.goalRoll=this.cameraRoll;}
+    clockHud(now,ms){
+      this.localTime.refresh(now);const time=this.$('flyover-local-time');time.textContent=this.localTime.format(ms);time.dateTime=new Date(ms).toISOString();
+      this.$('flyover-clock-label').textContent='HORA REAL LOCAL · '+this.localTime.offset(ms);
+      this.dialog.querySelector('.flyover-clock').title='Reloj del dispositivo · '+(this.localTime.zone||'zona local')+' · independiente del tiempo del planetario';
+    }
+
     zoom(factor){this.goalDistance=clamp(this.goalDistance*factor,22,65);}
-    resetView(){this.yaw=this.goalYaw=1.22;this.pitch=this.goalPitch=.08;this.distance=this.goalDistance=38;}
+    resetView(resetRoll=true){if(resetRoll){this.cameraRoll=this.goalRoll=0;this.rollHeld.clear();}this.yaw=this.goalYaw=1.22;this.pitch=this.goalPitch=.08;this.distance=this.goalDistance=38;}
     aimDirection(direction){if(!this.attitude)return;const local=direction.clone().negate().normalize().applyQuaternion(this.attitude.clone().invert());this.goalPitch=clamp(-Math.asin(clamp(local.x,-1,1)),-1.5,1.5);this.goalYaw=Math.atan2(local.y,local.z);}
     aimCompanion(){
       const item=this.companionStates?.find(b=>b.id===this.preferredCompanion);if(!item)return;
@@ -131,7 +173,7 @@
       const body=this.byId.get(id);if(!(body?.radius>0)||body.id==='sun')return;
       this.generation++;this.pool.queue=[];this.disposeBody();this.body=body;
       if(this.mode==='real'&&!parameters(body).realAvailable)this.mode='high';
-      this.parameters=parameters(body,this.mode);this.select.value=id;this.elapsed=0;this.cycles=0;this.lastWall=null;this.lastOrbitTime=null;this.lastHud=0;this.state=null;this.plane=null;this.pending=0;this.textureFailures=[];this.companionStates=[];this.resetView();
+      this.parameters=parameters(body,this.mode);this.select.value=id;this.elapsed=0;this.cycles=0;this.lastWall=null;this.lastOrbitTime=null;this.lastHud=0;this.state=null;this.plane=null;this.pending=0;this.textureFailures=[];this.companionStates=[];this.currentTime=Date.now();this.resetView(false);this.syncRoute();
       this.family=this.bodies.filter(b=>b.parent===(body.parent||body.id)&&(b.major||b.id===body.id));
       const parent=body.parent?this.byId.get(body.parent):null;
       this.neighbors=[...(parent?[parent]:[]),...this.family.filter(b=>b.id!==id)].filter(b=>b.radius>0);
@@ -139,7 +181,7 @@
       this.bodyModel=this.createBody(body,true);for(const neighbor of this.neighbors)this.createBody(neighbor);
       this.$('flyover-destination').textContent=body.name;this.$('flyover-altitude').textContent=fmt(this.parameters.altitudeKm,2)+' km';
       this.$('flyover-data-note').textContent='Radio: '+fmt(body.radius,2)+' km'+(body.radiusEstimated?' · estimado por la fuente':'')+(body.ring?' · por fuera de los anillos':'');
-      const p=this.parameters;this.$('flyover-physical').textContent=p.realAvailable?'A esta altitud, la órbita circular calculada dura '+fmt(p.physicalPeriodSeconds/60,1)+' min, con '+fmt(p.physicalSpeedKmS,2)+' km/s y una gravedad de '+fmt(p.gravityMs2,3)+' m/s². Es una referencia esférica de dos cuerpos, sin perturbaciones.':p.physicalPeriodSeconds?'A esta altitud se supera la esfera de Hill: domina la gravedad del planeta anfitrión. Está disponible el recorrido adaptado.':'La masa o gravedad de este cuerpo no están determinadas en el catálogo: está disponible el recorrido adaptado.';
+      const p=this.parameters;this.$('flyover-rate').title=p.realAvailable?'A esta altitud, la órbita circular calculada dura '+fmt(p.physicalPeriodSeconds/60,1)+' min, con '+fmt(p.physicalSpeedKmS,2)+' km/s y una gravedad de '+fmt(p.gravityMs2,3)+' m/s². Es una referencia esférica de dos cuerpos, sin perturbaciones.':p.physicalPeriodSeconds?'A esta altitud se supera la esfera de Hill: domina la gravedad del planeta anfitrión. Está disponible el recorrido adaptado.':'La masa o gravedad de este cuerpo no están determinadas en el catálogo: está disponible el recorrido adaptado.';
       this.$('flyover-rate').querySelector('[value="real"]').disabled=!p.realAvailable;this.updateSpeed();this.$('flyover-companion').hidden=true;
       root.JPLEphemeris.prepare(this.currentTime||Date.now(),this.ephemerisBodies).catch(()=>{});this.updateTextureStatus();
     }
@@ -150,7 +192,7 @@
       if(this.lastWall!==null&&!document.hidden){const dt=Math.max(0,(now-this.lastWall)/1000);this.elapsed+=dt;this.cycles+=dt/this.parameters.periodSeconds;}
       this.lastWall=now;this.lastOrbitTime=null;this.mode=mode;this.parameters=next;this.lastHud=0;this.updateSpeed();
     }
-    updateSpeed(){this.$('flyover-rate').value=this.mode;this.$('flyover-speed-label').textContent=this.mode==='real'?'Velocidad orbital':'Velocidad adaptada';this.$('flyover-speed').textContent=fmt(this.parameters.travelSpeedKmS,2)+' km/s';this.$('flyover-remaining').textContent=clockText(this.parameters.periodSeconds*(1-(this.cycles%1)));}
+    updateSpeed(){this.$('flyover-rate').value=this.mode;this.$('flyover-speed-label').textContent=this.mode==='real'?'Velocidad real':'Velocidad adaptada';this.$('flyover-speed').textContent=fmt(this.parameters.travelSpeedKmS,2)+' km/s';this.$('flyover-remaining').textContent=clockText(this.parameters.periodSeconds*(1-(this.cycles%1)));}
     physicalState(ms,wall){
       const body=this.body,parent=body.parent?this.byId.get(body.parent):body,base=this.motion.sample(parent,ms,wall,null,null);if(!base)return null;
       const parentPoint=new T.Vector3(...P.render(base)).multiplyScalar(P.AU),center=parentPoint.clone();
@@ -159,22 +201,27 @@
       for(const moon of this.family){if(moon.id===body.id)continue;const relative=this.motion.sample(moon,ms,wall,parent,null);if(relative)this.lighting.positions.set(moon.id,parentPoint.clone().add(new T.Vector3(...P.render(relative))));}
       this.centerKm=center;return this.lighting.state(body);
     }
-    frame(now,ms){
+    frame(now,ignoredSimulatedTime){
+      const ms=Date.now();
       if(!this.active||!this.bodyModel)return;this.currentTime=ms;const dt=this.lastWall===null?0:Math.max(0,(now-this.lastWall)/1000),orbitDt=this.lastOrbitTime===null?dt:Math.max(0,(ms-this.lastOrbitTime)/1000);this.lastWall=now;this.lastOrbitTime=ms;
+      const rollDirection=(this.rollHeld.has('KeyQ')?1:0)-(this.rollHeld.has('KeyE')?1:0);
+      if(rollDirection)this.goalRoll=angleWrap(this.goalRoll+rollDirection*Math.min(.1,dt)*Math.PI/4);
       // Real travel follows the astronomical clock even across a hidden tab.
       if(this.mode==='real'){this.elapsed+=orbitDt;this.cycles+=orbitDt/this.parameters.periodSeconds;}
       if(document.hidden)return;
       root.JPLEphemeris.update(ms,this.ephemerisBodies,1);if(this.mode!=='real'){this.elapsed+=dt;this.cycles+=dt/this.parameters.periodSeconds;}this.renderAt(this.elapsed,ms,now,dt,this.cycles);
     }
-    renderAt(seconds,ms,now=performance.now(),dt=1/60,cycles=seconds/this.parameters.periodSeconds){
+    renderAt(seconds,ignoredSimulatedTime,now=performance.now(),dt=1/60,cycles=seconds/this.parameters.periodSeconds){
+      const ms=this.currentTime=Date.now();
       const body=this.body,p=this.parameters,solar=this.physicalState(ms,now);if(!solar)return;this.cycles=cycles;
       const basis=P.basis(body,ms,body.parent?P.relative(body,ms,this.byId.get(body.parent)):null);
-      if(!this.plane){const x=solar.direction.clone(),pole=new T.Vector3(...basis[1]),y=pole.addScaledVector(x,-pole.dot(x));if(y.lengthSq()<1e-8)y.set(0,1,0).addScaledVector(x,-x.y);if(y.lengthSq()<1e-8)y.set(1,0,0).addScaledVector(x,-x.x);y.normalize();this.plane={x,y};}
-      const loop=((cycles%1)+1)%1,phase=TAU*loop-Math.PI/3,radial=this.plane.x.clone().multiplyScalar(Math.cos(phase)).addScaledVector(this.plane.y,Math.sin(phase)),tangent=this.plane.x.clone().multiplyScalar(-Math.sin(phase)).addScaledVector(this.plane.y,Math.cos(phase)),back=tangent.clone().negate(),right=new T.Vector3().crossVectors(radial,back).normalize(),attitude=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(right,radial,back));this.attitude=attitude;
+      if(!this.plane)this.plane=orbitPlane(body,basis,solar.direction,this.earthRoute);
+      const loop=((cycles%1)+1)%1,phase=TAU*loop+this.plane.phaseOffset,radial=this.plane.x.clone().multiplyScalar(Math.cos(phase)).addScaledVector(this.plane.y,Math.sin(phase)),tangent=this.plane.x.clone().multiplyScalar(-Math.sin(phase)).addScaledVector(this.plane.y,Math.cos(phase)),back=tangent.clone().negate(),right=new T.Vector3().crossVectors(radial,back).normalize(),attitude=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(right,radial,back));this.attitude=attitude;
       const smoothing=1-Math.exp(-Math.min(.2,Math.max(0,dt))*12);this.yaw+=(this.goalYaw-this.yaw)*smoothing;this.pitch+=(this.goalPitch-this.pitch)*smoothing;this.distance+=(this.goalDistance-this.distance)*smoothing;
+      this.cameraRoll=angleWrap(this.cameraRoll+angleWrap(this.goalRoll-this.cameraRoll)*smoothing);
       const sy=Math.sin(this.yaw),cy=Math.cos(this.yaw),sp=Math.sin(this.pitch),cp=Math.cos(this.pitch),offset=new T.Vector3(-sp,cp*sy,cp*cy).multiplyScalar(this.distance).applyQuaternion(attitude),viewUp=new T.Vector3(-cp,-sp*sy,-sp*cy).applyQuaternion(attitude);
-      this.shipCamera.position.copy(offset);this.shipCamera.up.copy(viewUp);this.shipCamera.lookAt(new T.Vector3());this.shipCamera.updateMatrixWorld(true);this.craft.group.quaternion.copy(attitude);
-      const point=radial.clone().multiplyScalar(p.orbitRadiusKm),eyeKm=point.clone().addScaledVector(offset,.001);this.camera.position.copy(eyeKm).divideScalar(p.radiusKm);this.camera.quaternion.copy(this.shipCamera.quaternion);this.camera.up.copy(viewUp);this.camera.updateMatrixWorld(true);
+      this.shipCamera.position.copy(offset);this.shipCamera.up.copy(viewUp);this.shipCamera.lookAt(new T.Vector3());this.shipCamera.quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),this.cameraRoll));this.shipCamera.up.set(0,1,0).applyQuaternion(this.shipCamera.quaternion);this.shipCamera.updateMatrixWorld(true);this.craft.group.quaternion.copy(attitude);
+      const point=radial.clone().multiplyScalar(p.orbitRadiusKm),eyeKm=point.clone().addScaledVector(offset,.001);this.camera.position.copy(eyeKm).divideScalar(p.radiusKm);this.camera.quaternion.copy(this.shipCamera.quaternion);this.camera.up.copy(this.shipCamera.up);this.camera.updateMatrixWorld(true);
       let maxExtent=500,minExtent=Infinity;
       for(const m of this.bodyModels.values()){
         const position=this.lighting.positions.get(m.body.id);if(!position){m.group.visible=false;continue;}m.group.visible=true;
@@ -193,8 +240,8 @@
       this.preferredCompanion=body.parent||this.companionStates.slice().sort((a,b)=>b.angularDiameterDegrees-a.angularDiameterDegrees)[0]?.id;
       this.renderer.setRenderTarget(null);this.renderer.clear();this.renderer.render(this.spaceScene,this.spaceCamera);this.renderer.clearDepth();this.renderer.render(this.scene,this.camera);this.renderer.clearDepth();this.renderer.render(this.shipScene,this.shipCamera);
       const flare=this.paintFlare(observerSun,sunDirection,eyeKm,solar,occluders);
-      const remaining=p.periodSeconds*(1-loop);this.state={active:true,version:3,body:body.id,mode:this.mode,elapsedSeconds:seconds,orbitCycles:cycles,loopSeconds:loop*p.periodSeconds,remainingSeconds:remaining,parameters:p,phase,radial:radial.toArray(),shipPositionKm:point.toArray(),cameraPositionMeters:offset.toArray(),cameraQuaternion:this.camera.quaternion.toArray(),craftQuaternion:attitude.toArray(),surfaceSolarCosine:radial.dot(solar.direction),craftSunVisibility:visibility,texturePending:this.pending,textureFailures:this.textureFailures.slice(),companions:this.companionStates,flare,background:'black',utc:ms,clockRate:1};
-      if(!this.lastHud||now-this.lastHud>150){this.lastHud=now;this.$('flyover-remaining').textContent=clockText(remaining);const cosine=this.state.surfaceSolarCosine;this.$('flyover-light').textContent=Math.abs(cosine)<.16?'Cruzando el terminador':cosine>0?'Lado diurno':'Lado nocturno';this.$('flyover-light').dataset.night=String(cosine<0);const companion=this.companionStates.find(b=>b.id===this.preferredCompanion);this.$('flyover-companion').hidden=!companion;if(companion)this.$('flyover-companion').textContent='Mirar hacia '+companion.name;this.renderMusic();}
+      const remaining=p.periodSeconds*(1-loop),solarAltitude=Math.asin(clamp(radial.dot(solar.direction),-1,1))*180/Math.PI,localRadial=radial.clone().applyQuaternion(new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(...basis.map(v=>new T.Vector3(...v)))).invert());this.state={active:true,version:4,clockSource:"device",timeZone:this.localTime.zone,route:this.plane.route,routeInclinationDegrees:this.plane.inclinationDegrees,cameraRollDegrees:this.cameraRoll*180/Math.PI,cameraRollTargetDegrees:this.goalRoll*180/Math.PI,subpoint:{latitude:Math.asin(clamp(localRadial.y,-1,1))*180/Math.PI,longitude:Math.atan2(-localRadial.z,localRadial.x)*180/Math.PI},surfaceSolarAltitudeDegrees:solarAltitude,body:body.id,mode:this.mode,elapsedSeconds:seconds,orbitCycles:cycles,loopSeconds:loop*p.periodSeconds,remainingSeconds:remaining,parameters:p,phase,radial:radial.toArray(),shipPositionKm:point.toArray(),cameraPositionMeters:offset.toArray(),cameraQuaternion:this.camera.quaternion.toArray(),craftQuaternion:attitude.toArray(),surfaceSolarCosine:radial.dot(solar.direction),craftSunVisibility:visibility,texturePending:this.pending,textureFailures:this.textureFailures.slice(),companions:this.companionStates,flare,background:'black',utc:ms,clockRate:1};
+      if(!this.lastHud||now-this.lastHud>150){this.lastHud=now;this.clockHud(now,ms);this.$('flyover-remaining').textContent=clockText(remaining);const cosine=this.state.surfaceSolarCosine;this.$('flyover-light').textContent=body.id==='earth'?(solarAltitude>0?'Lado diurno':solarAltitude>-6?'Crepúsculo':'Lado nocturno'):(Math.abs(cosine)<.01745?'Cruzando el terminador':cosine>0?'Lado diurno':'Lado nocturno');this.$('flyover-light').dataset.night=String(cosine<0);const companion=this.companionStates.find(b=>b.id===this.preferredCompanion);this.$('flyover-companion').hidden=!companion;if(companion)this.$('flyover-companion').textContent='Mirar hacia '+companion.name;this.renderMusic();}
     }
     paintFlare(observerSun,direction,eye,solar,occluders){
       const settings=this.sunSettings(),facing=new T.Vector3(0,0,-1).applyQuaternion(this.camera.quaternion).dot(direction),distanceAu=observerSun.length()/P.AU,position=this.camera.position.clone().add(direction).project(this.camera),inView=position.z>=-1&&Math.abs(position.x)<=1&&Math.abs(position.y)<=1;
@@ -208,10 +255,12 @@
     renderMusic(){if(!this.music)return;const state=this.music.getState();this.$('flyover-music-toggle').classList.toggle('music-playing',state.enabled);this.$('flyover-music-toggle').title=state.title+' · '+state.artist;this.$('flyover-music-title').textContent=state.title+' · '+state.artist;this.$('flyover-music-play').textContent=this.music.wantPlay?'Pausar':'Reproducir';this.$('flyover-music-play').setAttribute('aria-pressed',String(this.music.wantPlay));this.$('flyover-music-mute').textContent=state.muted?'Activar sonido':'Silenciar';this.$('flyover-music-mute').setAttribute('aria-pressed',String(state.muted));if(document.activeElement!==this.$('flyover-music-volume'))this.$('flyover-music-volume').value=String(Math.round(state.volume*100));}
     getState(){return this.active?this.state||{active:true,body:this.body?.id}:{active:false};}
     close(){
-      if(!this.active)return;this.active=false;this.generation++;this.pointer=null;this.showMusic(false);this.dialog.close();document.body.classList.remove('flyover-active');if(this.pool)this.pool.queue=[];
+      if(!this.active)return;this.active=false;this.generation++;this.pointer=null;this.releaseRoll();this.showMusic(false);this.dialog.close();document.body.classList.remove('flyover-active');if(this.pool)this.pool.queue=[];
       this.disposeBody();this.craft?.dispose();this.sunDisc?.geometry.dispose();this.sunDisc?.material.dispose();this.renderer?.dispose();this.renderer?.forceContextLoss();this.canvas?.remove();this.glare?.remove();this.renderer=null;this.craft=null;this.scene=this.spaceScene=this.shipScene=null;this.motion=this.lighting=null;this.lastWall=null;this.state=null;this.onClose();this.opener?.focus?.({preventScroll:true});
     }
     static parameters=parameters;
+    static orbitPlane=orbitPlane;
+    static earthRoutes=EARTH_ROUTES;
   }
   root.OrbitalFlyover=OrbitalFlyover;
 })(globalThis);

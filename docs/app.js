@@ -1354,7 +1354,7 @@
         (shiftFlight ? 3 : 1)
       );
     }
-    let cameraRoll=0;
+    let cameraRoll=0,goalCameraRoll=0;
     const rollHeld=new Set();
     function applyCameraRoll(){
       camera.quaternion.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),cameraRoll));
@@ -1366,7 +1366,9 @@
         dt = Math.min(0.1, elapsed);
       cameraTime = now;
       const rollDirection=(rollHeld.has("KeyQ")?1:0)-(rollHeld.has("KeyE")?1:0);
-      if(rollDirection)cameraRoll=P.mod(cameraRoll+rollDirection*dt*Math.PI/4+Math.PI,Math.PI*2)-Math.PI;
+      if(rollDirection)goalCameraRoll=P.mod(goalCameraRoll+rollDirection*dt*Math.PI/4+Math.PI,Math.PI*2)-Math.PI;
+      const rollDelta=P.mod(goalCameraRoll-cameraRoll+Math.PI,Math.PI*2)-Math.PI;
+      cameraRoll=P.mod(cameraRoll+rollDelta*(1-Math.exp(-dt*12))+Math.PI,Math.PI*2)-Math.PI;
       if(flight||freeCamera||system||sky?.active||cameraFraming.detached)orbitalCamera.suspend();
       else orbitalCamera.update(selected,orbitalMotion.orbitState(selected),{
         dt:elapsed,rate:clock.rate,distance,radius:radius(byId.get(selected)),
@@ -2346,7 +2348,7 @@
       down: [1, -1],
     };
     function stopFree() {
-      rollHeld.clear();
+      rollHeld.clear();goalCameraRoll=cameraRoll;
       held.clear();
       motion.reset();
       stickInput.fill(0);
@@ -2398,7 +2400,7 @@
     document.addEventListener("keydown",e=>{
       if(!["KeyQ","KeyE"].includes(e.code)||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.target.isContentEditable||document.querySelector("dialog[open]")||sky?.active||comparison?.active||credits?.active||flight)return;
       e.preventDefault();
-      if(!rollHeld.has(e.code))cameraRoll=P.mod(cameraRoll+(e.code==="KeyQ"?1:-1)*Math.PI/90+Math.PI,Math.PI*2)-Math.PI;
+      if(!rollHeld.has(e.code))goalCameraRoll=P.mod(goalCameraRoll+(e.code==="KeyQ"?1:-1)*Math.PI/90+Math.PI,Math.PI*2)-Math.PI;
       rollHeld.add(e.code);
     });
     document.addEventListener("keyup",e=>rollHeld.delete(e.code));
@@ -2637,7 +2639,7 @@
       freeCamera,
       cameraPosition: camera.position.toArray(),
       cameraQuaternion: camera.quaternion.toArray(),
-      cameraRollDegrees:cameraRoll*180/Math.PI,
+      cameraRollDegrees:cameraRoll*180/Math.PI,cameraRollTargetDegrees:goalCameraRoll*180/Math.PI,
       cameraUp: camera.up.toArray(),
       cameraTarget: target.toArray(),
       orbitalFollow: orbitalCamera.getState(),
