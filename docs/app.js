@@ -2919,10 +2919,11 @@
         lastUi = now;
       }
     }
-    flyover = new OrbitalFlyover({bodies:all,available:Q.renderer==="webgl",
+    flyover = new OrbitalFlyover({bodies:all,music:ambientMusic,sunSettings:()=>({enabled:$("flare").checked,gain:Number($("flare-gain").value)}),available:Q.renderer==="webgl",
       onOpen:()=>{
         if(credits.active)credits.close();if(sky.active)sky.close();if(comparison.active)comparison.close();
         closeBodyInfo();closeFocusTime();closeSearch();closeFocusSearch();stopFree();gesture.points.clear();
+        ambientMusic.showControls(false);
         savedFlyoverRate=clock.rate;const now=performance.now();flyoverOpenedAt=now;clock.setRate(1,now);flyover.currentTime=clock.at(now);orbitalCamera.suspend();
       },
       onClose:()=>{const now=performance.now();if(flight)flight.start+=now-flyoverOpenedAt;clock.setRate(savedFlyoverRate??0,now);savedFlyoverRate=null;cameraTime=null;force=true;}

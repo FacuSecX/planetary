@@ -150,11 +150,7 @@
       this.button.addEventListener("click",()=>this.wantPlay?this.pause():this.play());
       host.querySelector("#music-prev").addEventListener("click",()=>this.select(this.index-1,this.wantPlay));
       host.querySelector("#music-next").addEventListener("click",()=>this.select(this.index+1,this.wantPlay));
-      this.volumeInput.addEventListener("input",()=>{
-        this.volume=Math.max(0,Math.min(1,Number(this.volumeInput.value)/100));this.audio.volume=this.volume;this.audio.muted=false;
-        try{localStorage.setItem("planetary-ambient-volume",String(this.volume));}catch(_){}
-        this.render();
-      });
+      this.volumeInput.addEventListener("input",()=>this.setVolume(Number(this.volumeInput.value)/100));
       this.progress.addEventListener("input",()=>{if(Number.isFinite(this.audio.duration))this.audio.currentTime=this.audio.duration*Number(this.progress.value)/1000;});
       for(const name of ["timeupdate","durationchange","loadedmetadata"])this.audio.addEventListener(name,()=>this.renderProgress());
       this.audio.addEventListener("playing",()=>{if(this.wantPlay){this.status.textContent="Reproduciendo · MP3 local";this.render();}else this.audio.pause();});
@@ -189,6 +185,13 @@
       }
     }
     pause(){this.generation++;this.wantPlay=false;this.audio.pause();this.status.textContent="En pausa · MP3 local";this.render();}
+    setVolume(value){
+      if(!Number.isFinite(value))return;
+      this.volume=Math.max(0,Math.min(1,value));this.audio.volume=this.volume;this.audio.muted=false;this.volumeInput.value=String(Math.round(this.volume*100));
+      try{localStorage.setItem("planetary-ambient-volume",String(this.volume));}catch(_){}
+      this.render();
+    }
+    setMuted(muted){this.audio.muted=!!muted;this.render();}
     showControls(open){this.quick.hidden=!open;this.quickToggle.setAttribute("aria-expanded",String(open));if(open)this.onOpenControls();}
     render(){
       const track=TRACKS[this.index];
