@@ -55,11 +55,14 @@
    // Keep the original orbital limit, and discard long stalls rather than
    // storing motion to replay after the view becomes responsive again.
    dt=Math.min(spinWeight>0?.5:.1,dt);
-   const desired=angular.multiplyScalar(rate*weight*(1-spinWeight)).addScaledVector(spin,rate*spinWeight);
-   // Remove optical-axis rotation: orbital following must not roll the image.
+   const desired=angular.multiplyScalar(rate*weight*(1-spinWeight));
+   // Orbital transport stays unbanked. Surface following carries the complete
+   // physical spin, including its optical component: discarding that part
+   // would slowly turn the continent/pole relative to the screen at latitude.
    desired.addScaledVector(look,-desired.dot(look));
+   desired.addScaledVector(spin,rate*spinWeight);
    this.velocity.lerp(desired,1-Math.exp(-dt*8));
-   this.velocity.addScaledVector(look,-this.velocity.dot(look));
+   if(spinWeight===0)this.velocity.addScaledVector(look,-this.velocity.dot(look));
    if(desired.lengthSq()===0&&this.velocity.lengthSq()<1e-16)this.velocity.set(0,0,0);
    const speed=this.velocity.length();
    if(speed>1e-12)this.orientation.premultiply(new T.Quaternion().setFromAxisAngle(this.velocity.clone().divideScalar(speed),speed*dt)).normalize();
