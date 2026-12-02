@@ -58,3 +58,16 @@ MIT, see vendor/three-LICENSE.txt. Only ES imports/exports were adapted to
 the project's existing THREE global. Draco decoder distributed with Three:
 https://github.com/mrdoob/three.js/tree/r160/examples/jsm/libs/draco/gltf
 Apache 2.0, https://github.com/google/draco/blob/main/LICENSE
+
+
+ISS geography: Natural Earth, public-domain cartography.
+https://www.naturalearthdata.com/about/terms-of-use/
+https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/
+https://github.com/nvkelso/natural-earth-vector/tree/master/geojson
+Derived from ne_50m_admin_0_map_units, ne_10m_geography_regions_polys
+(continent labels) and ne_10m_geography_marine_polys. Spanish place names
+from the source. Geographic rings rounded to four decimal degrees and
+locally unwrapped at the date line. Names are approximate cartographic
+regions; they do not alter or determine the NASA position. Land polygons
+take precedence over sea/ocean labels. Classification runs locally in the
+browser without sending coordinates to a geocoding service.

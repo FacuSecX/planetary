@@ -52,3 +52,17 @@
 #iss-entry{white-space:nowrap}
 @media(max-width:900px),(pointer:coarse){#iss-entry{display:none!important}}
 @media(min-width:901px) and (max-width:1150px){.flyover-top-actions button{padding:7px 8px!important;font-size:11px!important}.flyover-top h2{font-size:18px}.flyover-eyebrow{max-width:210px}.flyover-hints{gap:8px}#flyover-iss-source{font-size:9px}}
+
+#orbital-flyover #flyover-fullscreen{display:grid;place-items:center;padding:9px;min-width:40px;min-height:40px}
+#flyover-fullscreen .fullscreen-exit,#flyover-fullscreen[data-full="true"] .fullscreen-enter{display:none}
+#flyover-fullscreen[data-full="true"] .fullscreen-exit{display:block}
+#flyover-geography[hidden]{display:none!important}
+#flyover-geography{display:grid;gap:5px;min-width:0}
+#flyover-region{font-size:13px!important;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#orbital-flyover #flyover-region{display:block}
+.flyover-coordinates{display:flex;flex-wrap:wrap;gap:4px 12px;color:#c1c8d8;font-size:10px;font-variant-numeric:tabular-nums}
+.flyover-coordinates span,.flyover-coordinates time{white-space:nowrap}
+.flyover-coordinates time{color:#929bb0}
+.flyover-is-iss .flyover-status>strong{display:none}
+.flyover-is-iss .flyover-status{flex-wrap:nowrap;align-items:center;gap:10px}
+@media(min-width:901px) and (max-width:1150px){#flyover-region{font-size:11px!important}.flyover-coordinates{font-size:9px;gap:3px 8px}#orbital-flyover #flyover-fullscreen{min-width:32px;min-height:32px;padding:5px!important}}
