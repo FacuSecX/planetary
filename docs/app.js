@@ -120,9 +120,9 @@
     let renderer;
     try {
       renderer = new T.WebGLRenderer({
-        antialias: !touch,
+        antialias: !touch || window.MobilePlanetQuality?.level === "high",
         alpha: true,
-        powerPreference: touch ? "low-power" : "high-performance",
+        powerPreference: touch && window.MobilePlanetQuality?.level !== "high" ? "low-power" : "high-performance",
       });
       Q.renderer = "webgl";
     } catch (_) {
@@ -132,7 +132,7 @@
       });
       Q.renderer = "compatible";
     }
-    renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.5 : 2));
+    renderer.setPixelRatio(touch && window.MobilePlanetQuality ? MobilePlanetQuality.pixelRatio : Math.min(devicePixelRatio, touch ? 1.5 : 2));
     renderer.outputColorSpace = T.SRGBColorSpace;
     renderer.toneMapping = T.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.4;
@@ -243,7 +243,7 @@
           (tex) => {
             tex.colorSpace = T.SRGBColorSpace;
             tex.anisotropy = Math.min(
-              touch ? 2 : 4,
+              touch && window.MobilePlanetQuality ? 8 : touch ? 2 : 4,
               renderer.capabilities.getMaxAnisotropy(),
             );
             tex.userData.assetFile = job.file;
@@ -289,6 +289,7 @@
       body = selected,
       angularRadiusPx = 0,
     ) {
+      if (touch && window.MobilePlanetQuality) return MobilePlanetQuality.plan(request, {body,maxTextureSize:renderer.capabilities.maxTextureSize,nativeMax:planetProfiles[body]?nativeLimit(body):null});
       if (planetProfiles[body]) {
         const cap = renderer.capabilities.maxTextureSize || 4096;
         const wanted = request === "medium" ? 2048 : touch || request === "eco" ? 1080 : request === "high" ? 8192 : 4096;
@@ -383,7 +384,7 @@
           nativeDesktop
             ? size
             : j.kind === "normal"
-              ? m.body.id === "earth"
+              ? touch && window.MobilePlanetQuality ? detailPlan(request,m.body.id).normalSize : m.body.id === "earth"
                 ? Math.min(size,touch ? 1080 : size >= 8192 ? 4096 : 2048)
                 : Math.min(touch ? 1024 : 2048, size)
               : size,
@@ -600,6 +601,15 @@
       }
     }
     function syncTextureControls(b) {
+      if (touch && window.MobilePlanetQuality) {
+        $("lunar-controls").hidden=false;
+        $("lunar-controls").querySelector('label').textContent="Calidad en móviles";
+        const control=$("lunar-quality");
+        if (!control.dataset.mobileQuality) {control.innerHTML=MobilePlanetQuality.options;control.dataset.mobileQuality="true";}
+        control.value=MobilePlanetQuality.level;
+        control.title="Se aplica al planetario y a los vuelos. Hasta 8K, según el mapa original y el dispositivo.";
+        return;
+      }
       $("lunar-controls").hidden = b.id !== "m301" && !controlledTexture(b.id);
       if ($("lunar-controls").hidden) return;
       const moon = b.id === "m301", modern = !!planetProfiles[b.id], maximum = modern ? nativeLimit(b.id) : 8192,
@@ -625,6 +635,7 @@
       $("lunar-quality").value = textureQuality[b.id] || "auto";
     }
     $("lunar-quality").onchange = () => {
+      if (touch && window.MobilePlanetQuality) {MobilePlanetQuality.set($("lunar-quality").value);return;}
       const m = models.get(selected);
       if (!m) return;
       textureQuality[selected] = $("lunar-quality").value;
@@ -632,6 +643,14 @@
       if (m.lunar) updateLunar(m);
       else updateSurface(m);
     };
+    if (touch && window.MobilePlanetQuality) window.addEventListener("mobileplanetqualitychange",()=>{
+      for(const id of Object.keys(textureQuality))textureQuality[id]=MobilePlanetQuality.level;
+      $("lunar-quality").value=MobilePlanetQuality.level;
+      renderer.setPixelRatio(MobilePlanetQuality.pixelRatio);
+      const m=models.get(selected);if(!m)return;
+      m.lowMemoryFallback=false;m.surfaceFallbackSize=0;
+      if(!document.body.classList.contains("flyover-active")){if(m.lunar)updateLunar(m);else updateSurface(m);}
+    });
     function releaseMoonDetail() {
       const m = models.get("m301");
       if (!m?.lunar) return;

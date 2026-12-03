@@ -1,0 +1,80 @@
+/* Every rule is gated by the touch-only adapter; desktop keeps its original UI. */
+body.orbital-mobile .toolbar{flex-wrap:wrap}
+body.orbital-mobile .toolbar .view-buttons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:7px}
+body.orbital-mobile .view-buttons button{grid-column:span 2;min-width:0;min-height:44px;padding:9px 5px;font-size:12px;white-space:normal}
+body.orbital-mobile #flyover-entry,body.orbital-mobile #iss-entry{display:block!important;grid-column:span 3;background:#201a32;border-color:#9c7cd364;font-size:13px}
+body.orbital-mobile #focus-flyover{display:inline-flex!important}
+body.orbital-mobile .mobile-flight-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px 0 10px}
+body.orbital-mobile .mobile-flight-entries button{min-height:44px;min-width:0;padding:8px;font-size:12px;white-space:normal;align-items:center;justify-content:center}
+body.orbital-mobile #orbital-flyover{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body.orbital-mobile #orbital-flyover [hidden]{display:none!important}
+body.orbital-mobile #orbital-flyover .flyover-top{padding:calc(8px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 14px max(10px,env(safe-area-inset-left));gap:5px;align-items:flex-start}
+body.orbital-mobile .flyover-top>div:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-width:0;max-width:calc(100% - 144px);padding-top:3px}
+body.orbital-mobile .flyover-top h2{font-size:17px;letter-spacing:-.35px;margin:0 0 5px;white-space:nowrap}
+body.orbital-mobile .flyover-eyebrow{display:none}
+body.orbital-mobile .flyover-clock{text-align:left;pointer-events:auto}
+body.orbital-mobile .flyover-clock>span{display:none}
+body.orbital-mobile .flyover-clock>time{font-size:9px}
+body.orbital-mobile .flyover-top-actions{gap:4px;flex-shrink:0}
+body.orbital-mobile #orbital-flyover .flyover-top-actions button{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;font-size:22px;box-shadow:none}
+body.orbital-mobile #orbital-flyover #flyover-close span{margin:0;font-size:27px;line-height:1}
+body.orbital-mobile #orbital-flyover .flyover-bottom{display:flex;flex-direction:column;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));padding:9px 11px;gap:8px;border-radius:11px;pointer-events:none}
+body.orbital-mobile .flyover-status,body.orbital-mobile .flyover-is-iss .flyover-status{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;max-width:none;gap:4px 8px}
+body.orbital-mobile .flyover-status>strong{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.orbital-mobile .flyover-is-iss .flyover-status>strong{display:none}
+body.orbital-mobile .flyover-light{font-size:8px;letter-spacing:.3px;padding:4px 5px;white-space:nowrap}
+body.orbital-mobile #orbital-flyover #flyover-region{font-size:12px!important;line-height:1.3}
+body.orbital-mobile #flyover-geography{gap:4px}
+body.orbital-mobile .flyover-coordinates{gap:3px 8px;font-size:9px}
+body.orbital-mobile .flyover-coordinates time{display:none}
+body.orbital-mobile .flyover-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+body.orbital-mobile .flyover-is-iss .flyover-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.orbital-mobile .flyover-metrics>div{min-width:0;gap:2px}
+body.orbital-mobile .flyover-metrics span{font-size:9px}
+body.orbital-mobile .flyover-metrics strong{font-size:12px}
+body.orbital-mobile #flyover-mobile-panel{position:absolute;z-index:4;right:max(8px,env(safe-area-inset-right));left:max(8px,env(safe-area-inset-left));bottom:calc(var(--flight-hud-height,100px) + max(8px,env(safe-area-inset-bottom)) + 8px);max-height:min(55dvh,var(--flight-panel-max,55dvh));overflow:auto;overscroll-behavior:contain;padding:0 12px 12px;border:1px solid #a995d058;border-radius:13px;background:#10131ff5;backdrop-filter:blur(14px);box-shadow:0 8px 30px #0008;font-size:12px;touch-action:pan-y}
+body.orbital-mobile .flyover-mobile-panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:1;background:#10131ff5;min-height:52px}
+body.orbital-mobile .flyover-mobile-panel-title strong{font-size:13px;font-weight:500}
+body.orbital-mobile #orbital-flyover .flyover-mobile-panel-title button{width:44px;height:44px;padding:0;font-size:24px;border:0;background:transparent;box-shadow:none}
+body.orbital-mobile .flyover-mobile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+body.orbital-mobile #orbital-flyover #flyover-mobile-panel .flyover-picker{position:static;grid-column:1/-1;width:auto;padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none;gap:5px}
+body.orbital-mobile #orbital-flyover #flyover-mobile-panel label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#c6c5d3;min-width:0}
+body.orbital-mobile #orbital-flyover #flyover-mobile-panel select{width:100%;height:44px;min-height:44px;max-width:none;padding:7px 22px 7px 8px;font-size:13px;background:#191b29;box-shadow:none}
+body.orbital-mobile .flyover-is-iss .flyover-mobile-fields{grid-template-columns:1fr}
+body.orbital-mobile .flyover-mobile-quality{grid-column:1/-1}
+body.orbital-mobile .flyover-mobile-quality small{font-size:10px;line-height:1.4;color:#aeb7cb}
+body.orbital-mobile .flyover-mobile-camera{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+body.orbital-mobile #orbital-flyover .flyover-mobile-camera button{height:44px;min-height:44px;font-size:23px;padding:0;touch-action:none;user-select:none;-webkit-user-select:none}
+body.orbital-mobile .flyover-mobile-help{font-size:10px;line-height:1.5;color:#bcc1d0;margin:9px 0 12px}
+body.orbital-mobile .flyover-mobile-utilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body.orbital-mobile #orbital-flyover .flyover-mobile-utilities>button{min-height:44px;padding:8px;font-size:12px;white-space:normal}
+body.orbital-mobile .flyover-hints{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px 12px;margin:0;align-items:center}
+body.orbital-mobile #orbital-flyover #flyover-companion{min-height:44px;padding:8px;font-size:12px}
+body.orbital-mobile #flyover-data-note{font-size:10px;white-space:normal}
+body.orbital-mobile #orbital-flyover #flyover-iss-source{font-size:11px;min-height:44px;display:inline-flex;align-items:center;white-space:normal}
+body.orbital-mobile #flyover-texture-status{grid-column:1/-1;font-size:10px;color:#aeb7cb}
+body.orbital-mobile #flyover-music-toggle{grid-column:1/-1}
+body.orbital-mobile #orbital-flyover .flyover-music-panel{position:static;grid-column:1/-1;width:auto;box-shadow:none;padding:10px;gap:10px}
+body.orbital-mobile #orbital-flyover .flyover-music-actions{display:grid;grid-template-columns:44px 1fr 44px 1fr;gap:5px}
+body.orbital-mobile #orbital-flyover .flyover-music-actions button{min-height:44px;padding:5px!important;font-size:11px!important}
+body.orbital-mobile #orbital-flyover .flyover-music-panel label{flex-direction:row!important;align-items:center}
+body.orbital-mobile .flyover-music-panel input{min-height:44px;min-width:0}
+body.orbital-mobile #orbital-flyover .flyover-iss-loading{width:calc(100% - 48px);max-width:360px;box-sizing:border-box;font-size:12px;padding:12px 16px}
+body.orbital-mobile #orbital-flyover #flyover-iss-retry{min-height:44px}
+body.orbital-mobile .earth-flight-label{font-size:10px}
+body.orbital-mobile .earth-flight-label.continent{font-size:9px;letter-spacing:.7px}
+@media(orientation:landscape){
+ body.orbital-mobile .toolbar .view-buttons{grid-template-columns:repeat(5,minmax(0,1fr))}
+ body.orbital-mobile .view-buttons button,body.orbital-mobile #flyover-entry,body.orbital-mobile #iss-entry{grid-column:span 1}
+ body.orbital-mobile #orbital-flyover .flyover-top{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:10px}
+ body.orbital-mobile .flyover-top h2{font-size:16px}
+ body.orbital-mobile #orbital-flyover .flyover-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 10px}
+ body.orbital-mobile .flyover-metrics{width:auto;grid-template-columns:repeat(3,minmax(70px,auto));gap:16px}
+ body.orbital-mobile .flyover-is-iss .flyover-metrics{grid-template-columns:repeat(2,minmax(75px,auto))}
+ body.orbital-mobile #orbital-flyover #flyover-mobile-panel{left:auto;width:min(340px,calc(100vw - 32px));max-height:var(--flight-panel-max,65dvh);box-sizing:border-box}
+}
+@media(min-width:700px) and (orientation:portrait){
+ body.orbital-mobile #orbital-flyover #flyover-mobile-panel{left:auto;width:350px}
+ body.orbital-mobile #orbital-flyover .flyover-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ body.orbital-mobile .flyover-metrics{width:auto;grid-template-columns:repeat(3,minmax(80px,auto));gap:16px}
+}
