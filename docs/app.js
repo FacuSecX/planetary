@@ -70,7 +70,9 @@
       orbitalCamera = new PlanetaryOrbitalCamera(),
       cameraFraming = new PlanetaryCameraFraming(),
       solarLighting = new PlanetarySolarLighting(all,orbitalMotion),
-      host = $("viewport");
+      host = $("viewport"),
+      earthRegionLabels = new EarthFlightLabels(host);
+    earthRegionLabels.layer.classList.add("earth-map-labels");
     let selected = "sun",
       system = true,
       real = true,
@@ -1933,7 +1935,8 @@
       pinEntries = [];
       $("pins").replaceChildren();
       clear(photoLines);
-      $("region-filters").hidden = !$("regions").checked;
+      earthRegionLabels.hide();
+      $("region-filters").hidden = !$("regions").checked || selected === "earth";
       if ($("photos").checked && !system)
         for (const p of Photos.filter(
           (p) => (p.cameraBody || p.body) === selected,
@@ -1945,6 +1948,10 @@
             ),
           );
       if ($("regions").checked && !system) {
+        if (selected === "earth") {
+          $("region-status").textContent = "Referencias geográficas de la Tierra";
+          return;
+        }
         const file = Science.regionFiles[selected];
         if (!file) {
           $("region-status").textContent =
@@ -2044,6 +2051,15 @@
         pin.element.hidden=!show;
         if(show){pin.element.classList.toggle("offscreen",!q.visible);occupied.push({x,y,w,h});pin.element.style.transform=`translate(${x}px,${y}px)`;}
       }
+    }
+    function earthRegionsFrame() {
+      const m=models.get("earth");
+      if(!$("regions").checked||selected!=="earth"||system||sky.active||credits.active||!m?.group.visible||m.angularRadiusPx<Math.max(120,Math.min(width,height)*.5)){
+        earthRegionLabels.hide();return;
+      }
+      const sun=solarLighting.state(m.body)?.direction;
+      if(!sun){earthRegionLabels.hide();return;}
+      earthRegionLabels.update({model:m,camera,sun,width,height,view:true});
     }
     function resize() {
       const r = host.getBoundingClientRect();
@@ -2652,6 +2668,7 @@
       timeZone:localTime.zone,
       localClock:{label:localTime.label(clock.at(performance.now())),input:$("date-input").value},
       flyover:flyover?.getState()||{active:false},
+      earthRegions:{enabled:$("regions").checked,visible:earthRegionLabels.visible},
       computedTime:lastComputedTime,
       ephemeris:{loading:JPLEphemeris.workers>0,error:JPLEphemeris.failure,coverage:JPLEphemeris.covered(lastComputedTime,active)?"JPL · intervalo cubierto":"Aproximación fuera del intervalo disponible",loadedPackages:JPLEphemeris.cache.size,workers:JPLEphemeris.workers,transitions:orbitalMotion.state(performance.now())},
       visibleBodies:[...models.values()].filter(m=>m.group.visible).map(m=>m.body.id),
@@ -2917,6 +2934,7 @@
     function frame(now) {
       requestAnimationFrame(frame);
       Q.frames++;
+      if(flyover?.active||comparison.active||sky.active||credits.active)earthRegionLabels.hide();
       if(flyover?.active){orbitalCamera.suspend();flyover.frame(now,clock.at(now));return;}
       milkyWay.update({suspended:comparison.active||(sky.active&&!sky.integrated)});
       timeFrame(now,clock.at(now));
@@ -2946,6 +2964,7 @@
       appearanceFrame();
       labelFrame();
       pinsFrame();
+      earthRegionsFrame();
       flareFrame();
       if(sky.active&&sky.integrated)sky.frame(now);
       renderer.render(scene, camera);

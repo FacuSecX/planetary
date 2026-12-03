@@ -83,3 +83,7 @@
 
 #orbital-flyover.flyover-is-iss .flyover-rate-label{display:none!important}
 #flyover-speed-kmh:not([hidden]){display:block;font-size:10px;font-weight:400;color:#b6c0d1;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Background body names share the restrained surface-reference style. */
+.flight-body-label{opacity:.78}
+.earth-flight-labels[hidden]{display:none!important}
