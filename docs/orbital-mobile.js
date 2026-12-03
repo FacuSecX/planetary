@@ -7,12 +7,20 @@
   if(viewport&&!viewport.content.includes('viewport-fit'))viewport.content+=',viewport-fit=cover';
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),wrap=n=>Math.atan2(Math.sin(n),Math.cos(n));
   const levels={eco:1080,medium:2048,standard:4096,high:8192};
-  let level='high';try{const saved=localStorage.getItem('planetary-mobile-quality');if(Object.hasOwn(levels,saved))level=saved;}catch(_){}
+  const storageKey='planetary-mobile-quality-v2';
+  let level='standard';
+  try{
+    const saved=localStorage.getItem(storageKey),legacy=localStorage.getItem('planetary-mobile-quality');
+    if(Object.hasOwn(levels,saved))level=saved;
+    else if(['eco','medium','standard'].includes(legacy))level=legacy;
+    // Migrate the previous automatic 8K profile to 4K once. Later 8K is opt-in.
+    localStorage.setItem(storageKey,level);
+  }catch(_){}
   const quality=root.MobilePlanetQuality={
     get level(){return level;},
     get limit(){return levels[level];},
     get pixelRatio(){return Math.min(devicePixelRatio||1,level==='high'?2:1.5);},
-    set(value){if(!Object.hasOwn(levels,value)||value===level)return;level=value;try{localStorage.setItem('planetary-mobile-quality',value);}catch(_){}root.dispatchEvent(new Event('mobileplanetqualitychange'));},
+    set(value){if(!Object.hasOwn(levels,value)||value===level)return;level=value;try{localStorage.setItem(storageKey,value);}catch(_){}root.dispatchEvent(new Event('mobileplanetqualitychange'));},
     options:'<option value="high">Máxima · hasta 8K</option><option value="standard">Alta · hasta 4K</option><option value="medium">Media · hasta 2K</option><option value="eco">Ligera · 1K</option>',
     plan(request,{body,maxTextureSize=8192,nativeMax=null}){
       const lunar=body==='m301',wanted=request==='preview'?1024:levels[request]||levels[level],file=root.SurfaceMaps?.[body]?.texture||root.Data?.bodies.find(b=>b.id===body)?.texture;

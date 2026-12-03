@@ -2967,6 +2967,11 @@
         if(credits.active)credits.close();if(sky.active)sky.close();if(comparison.active)comparison.close();
         closeBodyInfo();closeFocusTime();closeSearch();closeFocusSearch();stopFree();gesture.points.clear();
         ambientMusic.showControls(false);
+        if(touch){
+          // The main scene is suspended during flight; release its duplicate maps.
+          releaseMoonDetail();
+          for(const m of models.values())if(!m.lunar)clearSurface(m);
+        }
         savedFlyoverRate=clock.rate;const now=performance.now();flyoverOpenedAt=now;clock.setRate(1,now);flyover.currentTime=clock.at(now);orbitalCamera.suspend();
       },
       onClose:()=>{const now=performance.now();if(flight)flight.start+=now-flyoverOpenedAt;clock.setRate(savedFlyoverRate??0,now);savedFlyoverRate=null;cameraTime=null;force=true;}
