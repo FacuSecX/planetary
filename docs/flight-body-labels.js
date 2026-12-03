@@ -42,7 +42,7 @@
       }
       return total;
     }
-    update({models,primary,vehicle,sun,camera,craft,shipCamera,width,height,occupied=[]}){
+    update({models,primary,vehicle,sun,camera,craft,shipCamera,width,height,occupied=[],craftBoxReady=false}){
       for(const element of this.items.values())element.hidden=true;
       this.visible=[];
       if(this.layoutWidth!==width||this.layoutHeight!==height){
@@ -51,7 +51,7 @@
         this.top=(dialog.querySelector('.flyover-top')?.getBoundingClientRect().bottom??origin.top+102)-origin.top+8;
         this.bottom=(dialog.querySelector('.flyover-bottom')?.getBoundingClientRect().top??origin.bottom-124)-origin.top-8;
       }
-      this.craftBox(craft,shipCamera,width,height);
+      if(!craftBoxReady)this.craftBox(craft,shipCamera,width,height);
       const boxes=[...occupied,...this.projectedShipBoxes],candidates=[{id:'sun',name:'Sol',position:sun.position,radius:sun.scale.x}];
       for(const [id,m] of models){
         if(id===primary||!m.group.visible||(vehicle==='iss'&&id!=='m301'))continue;
