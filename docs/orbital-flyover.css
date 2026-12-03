@@ -66,3 +66,9 @@
 .flyover-is-iss .flyover-status>strong{display:none}
 .flyover-is-iss .flyover-status{flex-wrap:nowrap;align-items:center;gap:10px}
 @media(min-width:901px) and (max-width:1150px){#flyover-region{font-size:11px!important}.flyover-coordinates{font-size:9px;gap:3px 8px}#orbital-flyover #flyover-fullscreen{min-width:32px;min-height:32px;padding:5px!important}}
+
+.earth-flight-labels{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.earth-flight-label{position:absolute;top:0;left:0;white-space:nowrap;font-size:11px;line-height:1.35;font-weight:500;color:#ecf0f6;padding:1px 5px;border-radius:3px;background:#02071135;text-shadow:0 1px 3px #000,0 0 5px #000;will-change:transform}
+.earth-flight-label[hidden]{display:none!important}
+.earth-flight-label.continent{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:#d1e1ec;background:transparent}
+#orbital-flyover .flyover-top,#orbital-flyover .flyover-bottom{z-index:2}

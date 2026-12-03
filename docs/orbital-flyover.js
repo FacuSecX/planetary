@@ -83,7 +83,16 @@
       const full=!!document.fullscreenElement,button=this.$('flyover-fullscreen'),label=full?'Salir de pantalla completa':'Entrar en pantalla completa';
       button.setAttribute('aria-label',label);button.setAttribute('aria-pressed',String(full));button.title=label;button.dataset.full=String(full);
       if(!full&&!this.fullscreenPending)this.ownsFullscreen=false;
-      if(this.active)this.resize();
+      if(this.active){
+        // Fullscreen promotes the ancestor after the already-open modal. Put
+        // the flight dialog above it again without recreating the scene.
+        if(full&&this.dialog.open){
+          const focused=document.activeElement;
+          this.dialog.close();this.dialog.showModal();
+          (this.dialog.contains(focused)?focused:this.canvas)?.focus({preventScroll:true});
+        }
+        this.resize();
+      }
     }
     enterFullscreen(){
       if(document.fullscreenElement||this.fullscreenPending){this.syncFullscreen();return;}
@@ -166,7 +175,7 @@
       this.craft=this.vehicle==='iss'?new root.ISSCraft():new root.HorizonteCraft();this.shipScene.add(this.craft.group);if(this.vehicle==='iss'){this.shipCamera.far=1800;this.shipCamera.near=.3;this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=T.PCFSoftShadowMap;this.shipLight.castShadow=true;this.shipLight.shadow.mapSize.set(2048,2048);Object.assign(this.shipLight.shadow.camera,{left:-85,right:85,top:85,bottom:-85,near:1,far:550});this.shipLight.shadow.bias=-.00008;}
       this.sunDisc=new T.Mesh(new T.SphereGeometry(1,24,16),new T.MeshBasicMaterial({color:0xfff5d8}));this.spaceScene.add(this.sunDisc);
       this.pool={loader:new T.TextureLoader(),active:0,queue:[]};this.textures=new Set();this.bodyModels=new Map();this.resetView();this.installInput();this.lastWall=null;
-      this.motion=new root.ContinuousMotion();this.lighting=new root.PlanetarySolarLighting(this.bodies,this.motion);
+      this.earthLabels=this.vehicle==='iss'?new root.EarthFlightLabels(this.stage):null;this.motion=new root.ContinuousMotion();this.lighting=new root.PlanetarySolarLighting(this.bodies,this.motion);
     }
     installInput(){
       this.canvas.addEventListener('contextmenu',e=>e.preventDefault());
@@ -207,14 +216,14 @@
     resize(){if(!this.renderer)return;const r=this.stage.getBoundingClientRect();this.width=Math.max(1,r.width);this.height=Math.max(1,r.height);this.renderer.setSize(this.width,this.height,false);for(const c of [this.camera,this.spaceCamera,this.shipCamera]){c.aspect=this.width/this.height;c.updateProjectionMatrix();}const dpr=Math.min(devicePixelRatio||1,2);this.glare.width=Math.round(this.width*dpr);this.glare.height=Math.round(this.height*dpr);}
     asset(file,max=4096){const v=root.TextureAssets?.[file]?.variants;if(!v)return file;const key=Object.keys(v).map(Number).sort((a,b)=>a-b).filter(n=>n<=Math.min(max,this.renderer.capabilities.maxTextureSize)).pop();return v[key]||v[Math.min(...Object.keys(v).map(Number))];}
     load(file,apply,normal=false,max=4096){
-      if(!file)return;this.pending++;this.pool.queue.push({generation:this.generation,path:this.asset(file,normal?Math.min(max,2048):max),apply,normal});this.pumpTextures(this.pool);
+      if(!file)return;const earthDetail=this.vehicle==='iss'&&this.body?.id==='earth'&&[this.body.texture,this.body.normal,this.body.cloudTexture||'clouds.jpg',this.body.nightTexture].includes(file),role=root.TextureAssets?.[file]?.role,limit=earthDetail?(role==='normal'?Math.min(max,4096):max):(normal?Math.min(max,2048):max);this.pending++;this.pool.queue.push({generation:this.generation,path:this.asset(file,limit),apply,normal,earthDetail});this.pumpTextures(this.pool);
     }
     pumpTextures(pool){
       if(!this.active||pool!==this.pool)return;
       while(pool.active<2&&pool.queue.length){
         const job=pool.queue.shift();if(job.generation!==this.generation)continue;pool.active++;
         const finish=()=>{pool.active--;this.pumpTextures(pool);},valid=()=>this.active&&pool===this.pool&&job.generation===this.generation;
-        pool.loader.load('assets/'+job.path,tex=>{if(valid()){tex.colorSpace=job.normal?T.NoColorSpace:T.SRGBColorSpace;tex.anisotropy=Math.min(4,this.renderer.capabilities.getMaxAnisotropy());this.textures.add(tex);job.apply(tex);this.pending--;this.updateTextureStatus();}else tex.dispose();finish();},undefined,()=>{if(valid()){this.pending--;this.textureFailures.push(job.path);this.updateTextureStatus();}finish();});
+        pool.loader.load('assets/'+job.path,tex=>{if(valid()){tex.colorSpace=job.normal?T.NoColorSpace:T.SRGBColorSpace;tex.anisotropy=Math.min(job.earthDetail?16:4,this.renderer.capabilities.getMaxAnisotropy());this.textures.add(tex);job.apply(tex);this.pending--;this.updateTextureStatus();}else tex.dispose();finish();},undefined,()=>{if(valid()){this.pending--;this.textureFailures.push(job.path);this.updateTextureStatus();}finish();});
       }
     }
     updateTextureStatus(){this.$('flyover-texture-status').textContent=this.pending?'Preparando texturas…':this.textureFailures.length?'Algunos mapas no están disponibles':'';}
@@ -315,6 +324,7 @@
       this.preferredCompanion=body.parent||this.companionStates.slice().sort((a,b)=>b.angularDiameterDegrees-a.angularDiameterDegrees)[0]?.id;
       this.renderer.setRenderTarget(null);this.renderer.clear();this.renderer.render(this.spaceScene,this.spaceCamera);this.renderer.clearDepth();this.renderer.render(this.scene,this.camera);this.renderer.clearDepth();this.renderer.render(this.shipScene,this.shipCamera);
       const flare=this.paintFlare(observerSun,sunDirection,eyeKm,solar,occluders);
+      if(this.earthLabels)this.earthLabels.update({model:this.bodyModel,camera:this.camera,sun:solar.direction,data:this.issData,ms,width:this.width,height:this.height});
       const remaining=p.periodSeconds*(1-loop),solarAltitude=Math.asin(clamp(radial.dot(solar.direction),-1,1))*180/Math.PI,localRadial=radial.clone().applyQuaternion(new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(...basis.map(v=>new T.Vector3(...v)))).invert());this.state={active:true,version:5,vehicle:this.vehicle,clockSource:"device",timeZone:this.localTime.zone,route:this.plane.route,routeInclinationDegrees:this.plane.inclinationDegrees,cameraRollDegrees:this.cameraRoll*180/Math.PI,cameraRollTargetDegrees:this.goalRoll*180/Math.PI,subpoint:{latitude:Math.asin(clamp(localRadial.y,-1,1))*180/Math.PI,longitude:Math.atan2(-localRadial.z,localRadial.x)*180/Math.PI},surfaceSolarAltitudeDegrees:solarAltitude,body:body.id,mode:this.mode,elapsedSeconds:seconds,orbitCycles:cycles,loopSeconds:loop*p.periodSeconds,remainingSeconds:remaining,parameters:p,phase,radial:radial.toArray(),shipPositionKm:point.toArray(),cameraPositionMeters:offset.toArray(),cameraQuaternion:this.camera.quaternion.toArray(),craftQuaternion:attitude.toArray(),surfaceSolarCosine:radial.dot(solar.direction),craftSunVisibility:visibility,texturePending:this.pending,textureFailures:this.textureFailures.slice(),companions:this.companionStates,flare,background:'black',utc:ms,clockRate:1};
       if(iss){Object.assign(this.state,{trackingAvailable:true,subpoint:{latitude:iss.latitude,longitude:iss.longitude},remainingSeconds:iss.remainingSeconds,iss:{source:iss.source,created:iss.created,ageHours:iss.ageHours,positionJ2000Km:iss.position,velocityJ2000KmS:iss.velocity,altitudeKm:iss.altitudeKm,visualAltitudeKm:iss.visualAltitudeKm,visualPositionKm:iss.displayPoint.toArray(),speedKmS:iss.speedKmS,modelReady:this.craft.group.userData.modelReady,dimensionsMeters:this.craft.group.userData.dimensionsMeters,region:this.issRegion}});}
       if(!this.lastHud||now-this.lastHud>150){this.lastHud=now;this.clockHud(now,ms);this.$('flyover-remaining').textContent=clockText(remaining);const cosine=this.state.surfaceSolarCosine;this.$('flyover-light').textContent=body.id==='earth'?(solarAltitude>0?'Lado diurno':solarAltitude>-6?'Crepúsculo':'Lado nocturno'):(Math.abs(cosine)<.01745?'Cruzando el terminador':cosine>0?'Lado diurno':'Lado nocturno');this.$('flyover-light').dataset.night=String(cosine<0);const companion=this.companionStates.find(b=>b.id===this.preferredCompanion);this.$('flyover-companion').hidden=!companion;if(companion)this.$('flyover-companion').textContent='Mirar hacia '+companion.name;if(iss)this.updateISSHud(iss);this.renderMusic();}
@@ -332,7 +342,7 @@
     getState(){return this.active?this.state||{active:true,body:this.body?.id}:{active:false};}
     close(keepFullscreen=false){
       if(!this.active)return;if(!keepFullscreen&&this.ownsFullscreen)this.leaveFullscreen();this.active=false;this.generation++;this.pointer=null;this.releaseRoll();this.showMusic(false);this.dialog.close();document.body.classList.remove('flyover-active');if(this.pool)this.pool.queue=[];
-      this.disposeBody();this.craft?.dispose();this.shipLight?.shadow?.map?.dispose();this.sunDisc?.geometry.dispose();this.sunDisc?.material.dispose();this.renderer?.dispose();this.renderer?.forceContextLoss();this.canvas?.remove();this.glare?.remove();this.renderer=null;this.craft=null;this.scene=this.spaceScene=this.shipScene=null;this.motion=this.lighting=null;this.lastWall=null;this.state=null;this.onClose();this.opener?.focus?.({preventScroll:true});
+      this.earthLabels?.dispose();this.earthLabels=null;this.disposeBody();this.craft?.dispose();this.shipLight?.shadow?.map?.dispose();this.sunDisc?.geometry.dispose();this.sunDisc?.material.dispose();this.renderer?.dispose();this.renderer?.forceContextLoss();this.canvas?.remove();this.glare?.remove();this.renderer=null;this.craft=null;this.scene=this.spaceScene=this.shipScene=null;this.motion=this.lighting=null;this.lastWall=null;this.state=null;this.onClose();this.opener?.focus?.({preventScroll:true});
     }
     static parameters=parameters;
     static orbitPlane=orbitPlane;

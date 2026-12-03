@@ -71,3 +71,11 @@ locally unwrapped at the date line. Names are approximate cartographic
 regions; they do not alter or determine the NASA position. Land polygons
 take precedence over sea/ocean labels. Classification runs locally in the
 browser without sending coordinates to a geocoding service.
+
+Sparse ISS surface labels use the same Natural Earth sources. Country
+anchors use LABEL_X/LABEL_Y, and continent anchors lie inside their source
+polygons. Labels are limited to the nearby ground-track corridor, sunlit
+front-facing terrain and four non-overlapping names. They are ISS-only.
+ISS Earth detail uses the existing 8192px colour/cloud/night maps and
+4096px relief map, subject to GPU limits, with up to 16x anisotropic
+filtering. The common planetarium and Horizonte keep their existing maps.
