@@ -40,13 +40,15 @@
     for(let k=0;k<90;k++){const x=random()*width,y=random()*height;base.strokeStyle='#e5e8ea18';base.beginPath();base.moveTo(x,y);base.lineTo(x+5+random()*20,y+.2);base.stroke();}
     // Lettering is etched directly into all three maps of the curved shell.
     // There is no decal plane, floating text or separate painted label plate.
-    for(const u of [.34,.84])for(const [ctx,color] of [[base,'#65727d'],[rough,'#b7b7b7'],[bump,'#616161']]){
-      ctx.save();ctx.translate(u*width,.3125*height);ctx.rotate(Math.PI/2);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 24px Arial, sans-serif';
+    // +Y faces space; offset slightly from the centreline antenna housing.
+    const exteriorU=.29;
+    for(const [ctx,color] of [[base,'#65727d'],[rough,'#b7b7b7'],[bump,'#616161']]){
+      ctx.save();ctx.translate(exteriorU*width,.3125*height);ctx.rotate(Math.PI/2);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 24px Arial, sans-serif';
       if(ctx===base){ctx.fillStyle='#e3e7e955';ctx.fillText('FacuSecX',.7,.8,94);}ctx.fillStyle=color;ctx.fillText('FacuSecX',0,0,94);ctx.restore();
     }
     // A small painted Argentine flag shares the shell's existing material maps.
     for(const ctx of [base,rough]){
-      ctx.save();ctx.translate(.375*width,.1875*height);ctx.rotate(Math.PI/2);
+      ctx.save();ctx.translate(exteriorU*width,.1875*height);ctx.rotate(Math.PI/2);
       if(ctx===base){
         ctx.globalCompositeOperation='multiply';ctx.globalAlpha=.72;
         for(const [y,color] of [[-18,'#74acdf'],[-6,'#edf0ed'],[6,'#74acdf']]){ctx.fillStyle=color;ctx.fillRect(-29,y,58,12);}
@@ -62,7 +64,7 @@
 
   class HorizonteCraft{
     constructor(){
-      this.group=new T.Group();this.group.name='Horizonte';this.group.userData.lengthMeters=12.8;this.group.userData.materialRevision=4;this.group.userData.engraving='FacuSecX';this.group.userData.flag='Argentina';this.group.userData.flagFinish='anodized-metal';
+      this.group=new T.Group();this.group.name='Horizonte';this.group.userData.lengthMeters=12.8;this.group.userData.materialRevision=5;this.group.userData.brandingSurface="space-facing";this.group.userData.engraving='FacuSecX';this.group.userData.flag='Argentina';this.group.userData.flagFinish='anodized-metal';
       const maps=hullMaps(),solar=solarTexture();this.textures=[maps.color,maps.roughness,maps.bump,solar];
       this.materials={
         hull:new T.MeshPhysicalMaterial({color:0xffffff,map:maps.color,roughnessMap:maps.roughness,bumpMap:maps.bump,bumpScale:.014,roughness:.76,metalness:.68,clearcoat:.14,clearcoatRoughness:.32}),

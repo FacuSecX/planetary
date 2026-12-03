@@ -24,22 +24,25 @@
         const anchor=root.SurfaceAnchors.sample(model.mesh.geometry,item.lat,item.lon);
         if(!anchor||!root.SurfaceAnchors.facing(anchor,eye,false))continue;
         const normal=anchor.normal.clone().applyMatrix3(rotation).normalize(),solarCos=normal.dot(sun);
-        if(solarCos<=.08)continue;
+        const night=solarCos<=.08;
+        if(night&&!isCountry)continue;
         const projected=anchor.point.clone().addScaledVector(anchor.normal,.004).applyMatrix4(model.axis.matrixWorld).project(camera),x=(projected.x+1)*width/2,y=(1-projected.y)*height/2;
         if(projected.z<-1||projected.z>1||x<50||x>width-50||y<110||y>height-132)continue;
         if(Math.abs(x-width/2)<width*.15&&Math.abs(y-height/2)<height*.17)continue;
-        candidates.push({...item,x,y,solarCos,near:best,crossed:members.has(item.name)});
+        candidates.push({...item,x,y,solarCos,night,near:best,crossed:members.has(item.name)});
       }
       candidates.sort((a,b)=>(a.kind===b.kind?Number(b.crossed)-Number(a.crossed)||b.near-a.near:a.kind==='continent'?-1:1));
-      const boxes=[];let countries=0,continents=0;this.visible=[];
+      const boxes=[];let countries=0,continents=0,nightCountries=0;this.visible=[];
       for(const item of candidates){
         if(item.kind==='country'?countries>=3:continents>=1)continue;
+        if(item.night&&nightCountries>=2)continue;
         const half=Math.max(32,item.name.length*(item.kind==='continent'?3.7:3.2)+8),box={left:item.x-half,right:item.x+half,top:item.y-18,bottom:item.y+5};
         if(box.left<24||box.right>width-24)continue;
         if(boxes.some(b=>box.left<b.right+16&&box.right>b.left-16&&box.top<b.bottom+16&&box.bottom>b.top-16))continue;
-        boxes.push(box);item.kind==='country'?countries++:continents++;
-        item.element.hidden=false;item.element.style.transform=`translate(${item.x}px,${item.y}px) translate(-50%,-100%)`;item.element.style.opacity=String(Math.min(.78,(item.solarCos-.08)*3));
-        this.visible.push({name:item.name,kind:item.kind,latitude:item.lat,longitude:item.lon,x:item.x,y:item.y,solarCos:item.solarCos,trackAngleDegrees:Math.acos(Math.min(1,item.near))*180/Math.PI});
+        boxes.push(box);item.kind==='country'?countries++:continents++;if(item.night)nightCountries++;
+        item.element.hidden=false;item.element.dataset.night=String(item.night);item.element.style.transform=`translate(${item.x}px,${item.y}px) translate(-50%,-100%)`;const daylight=Math.max(0,Math.min(1,(item.solarCos-.08)/.26));
+        item.element.style.opacity=String(item.kind==='country'?.52+.26*daylight*daylight*(3-2*daylight):Math.min(.78,(item.solarCos-.08)*3));
+        this.visible.push({name:item.name,kind:item.kind,latitude:item.lat,longitude:item.lon,x:item.x,y:item.y,solarCos:item.solarCos,night:item.night,trackAngleDegrees:Math.acos(Math.min(1,item.near))*180/Math.PI});
       }
     }
     dispose(){this.layer.remove();this.visible=[];this.items=[];}

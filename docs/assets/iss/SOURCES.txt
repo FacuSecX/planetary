@@ -74,8 +74,10 @@ browser without sending coordinates to a geocoding service.
 
 Sparse ISS surface labels use the same Natural Earth sources. Country
 anchors use LABEL_X/LABEL_Y, and continent anchors lie inside their source
-polygons. Labels are limited to the nearby ground-track corridor, sunlit
-front-facing terrain and four non-overlapping names. They are ISS-only.
+polygons. Labels are limited to the nearby ground-track corridor and
+front-facing terrain, with at most four non-overlapping names. Nighttime
+references show at most two country names in a subdued style; continent
+names remain sunlit-only. All of these labels are ISS-only.
 ISS Earth detail uses the existing 8192px colour/cloud/night maps and
 4096px relief map, subject to GPU limits, with up to 16x anisotropic
 filtering. The common planetarium keeps its existing quality controls.
