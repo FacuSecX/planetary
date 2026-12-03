@@ -916,6 +916,7 @@
         axis.add(halo);
       }
       [mesh,...m.atmospheres,m.ring].filter(Boolean).forEach(part=>solarLighting.bind(part,b));
+      if(b.id==="earth")m.twilight=new EarthTwilight(m);
       const label = document.createElement("span");
       label.className = "body-label";
       label.textContent = b.name;
@@ -2242,6 +2243,7 @@
               .normalize()
               .transformDirection(camera.matrixWorldInverse);
         }
+        m.twilight?.update($("atmospheres").checked);
         m.nightLights?.update(positions.get("sun") || new T.Vector3(), $("city-lights").checked, performance.now());
       }
     }

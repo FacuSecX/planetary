@@ -219,6 +219,7 @@
                 profile,
               )*visibleSun
             : 0;
+          const twilight=mesh.userData.earthTwilight?.value?EarthTwilight.irradiance(Math.asin(Math.max(-1,Math.min(1,nx*light.x+ny*light.y+nz*light.z)))*180/Math.PI)*visibleSun*exposure:0;
           let electric=0;
           if(night&&nightState?.strength){
             this.sample(night,u,v,urban);
@@ -228,9 +229,9 @@
             if(cloud){this.sample(cloud,u,v,cloudSample);transmission-=nightState.cloudOpacity*cloudSample[1]/255;}
             electric=255*Math.min(1,nightState.strength*Math.pow(Math.max(0,signal-.00392),1.25))*t*t*(3-2*t)*mask*transmission;
           }
-          data[at] = red * shade * gain + (tint?.r || 0) * air * 255 + electric;
-          data[at + 1] = green * shade * gain + (tint?.g || 0) * air * 255 + electric*.83;
-          data[at + 2] = blue * shade * gain + (tint?.b || 0) * air * 255 + electric*.6;
+          data[at] = red * (shade+.42*twilight) * gain + (tint?.r || 0) * air * 255 + electric;
+          data[at + 1] = green * (shade+.60*twilight) * gain + (tint?.g || 0) * air * 255 + electric*.83;
+          data[at + 2] = blue * (shade+twilight) * gain + (tint?.b || 0) * air * 255 + electric*.6;
           data[at + 3] = 255;
         }
       }

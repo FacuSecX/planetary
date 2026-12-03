@@ -10,3 +10,17 @@ Downloaded: 2026-11-30.
 Changes: resized from the 8192 x 4096 source to web quality levels; JPEG/WebP conversion.
 Normal vectors renormalized after resizing. No generated terrain or AI detail.
 Relief uses a normal map, without exaggerating the physical radius.
+
+
+Planetarium twilight rendering (Earth surface and clouds only):
+Diffuse atmospheric light is displayed separately from direct sunlight.
+The falloff uses local solar depression and fades through the civil (6
+degrees), nautical (12 degrees) and astronomical (18 degrees) intervals.
+It follows the simulated Sun and Earth orientation, with no time-zone or
+country-specific time correction. The intensity curve is a visual
+approximation, not measured illuminance, cloud weather or camera exposure.
+Definitions: Servicio de Hidrografia Naval, Argentina:
+https://www.hidro.gob.ar/observatorio/Astronomia.asp?op=8
+Independent sunset/civil-twilight reference: US Naval Observatory:
+https://aa.usno.navy.mil/data/RS_OneDay
+https://aa.usno.navy.mil/faq/RST_defs
