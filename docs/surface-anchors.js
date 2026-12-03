@@ -2,13 +2,13 @@
 (function(root){
  "use strict";
  const T=root.THREE,cache=new WeakMap(),mod=(x,n)=>(x%n+n)%n;
- function sample(geometry,latitude,longitude,centerLongitude=0){
+ function sample(geometry,latitude,longitude,centerLongitude=0,cachePoint=true){
   if(!Number.isFinite(latitude)||!Number.isFinite(longitude)||Math.abs(latitude)>90)return null;
   const position=geometry.attributes.position,uv=geometry.attributes.uv,parameters=geometry.parameters||{};
   const u=mod(.5+(longitude-centerLongitude)/360,1),v=.5+latitude/180;
   let entry=cache.get(geometry);
   if(!entry||entry.revision!==position.version){entry={revision:position.version,points:new Map()};cache.set(geometry,entry);}
-  const key=u+":"+v;if(entry.points.has(key))return entry.points.get(key);
+  const key=u+":"+v;if(cachePoint&&entry.points.has(key))return entry.points.get(key);
   const W=parameters.widthSegments,H=parameters.heightSegments;
   let result=null;const candidates=[];
   function triangle(ids,targetU){
@@ -41,7 +41,7 @@
    }
   }
   if(!result){const point=new T.Vector3(...root.Physics.surface(latitude,longitude-centerLongitude,parameters.radius||1));result={point,normal:point.clone().normalize(),uv:{u,v},mesh:false};}
-  entry.points.set(key,result);return result;
+  if(cachePoint)entry.points.set(key,result);return result;
  }
  function facing(anchor,eye,relief=false){
   const direction=eye.clone().sub(anchor.point),distance=direction.length();if(distance<1e-12)return false;

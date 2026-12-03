@@ -2,6 +2,12 @@
 (function(root){
   'use strict';
   const T=root.THREE;
+  const hull=points=>{
+    const sorted=points.slice().sort((a,b)=>a.x-b.x||a.y-b.y),cross=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x),lower=[],upper=[];
+    for(const p of sorted){while(lower.length>1&&cross(lower.at(-2),lower.at(-1),p)<=0)lower.pop();lower.push(p);}
+    for(const p of sorted.slice().reverse()){while(upper.length>1&&cross(upper.at(-2),upper.at(-1),p)<=0)upper.pop();upper.push(p);}
+    return lower.slice(0,-1).concat(upper.slice(0,-1));
+  };
   const overlaps=(a,b)=>a.left<b.right+10&&a.right>b.left-10&&a.top<b.bottom+10&&a.bottom>b.top-10;
   class FlightBodyLabels{
     constructor(stage){
@@ -17,21 +23,22 @@
           if(!node.isMesh||!node.geometry)return;
           if(!node.geometry.boundingBox)node.geometry.computeBoundingBox();
           const matrix=new T.Matrix4().multiplyMatrices(inverse,node.matrixWorld);
-          const bounds=node.geometry.boundingBox.clone().applyMatrix4(matrix),corners=[];
-          if(!bounds.isEmpty())for(const x of [bounds.min.x,bounds.max.x])for(const y of [bounds.min.y,bounds.max.y])for(const z of [bounds.min.z,bounds.max.z])corners.push(new T.Vector3(x,y,z));
+          const bounds=node.geometry.boundingBox,corners=[];
+          if(!bounds.isEmpty())for(const x of [bounds.min.x,bounds.max.x])for(const y of [bounds.min.y,bounds.max.y])for(const z of [bounds.min.z,bounds.max.z])corners.push(new T.Vector3(x,y,z).applyMatrix4(matrix));
           if(corners.length)this.shipCorners.push(corners);
         });
       }
-      const total={left:Infinity,right:-Infinity,top:Infinity,bottom:-Infinity};this.projectedShipBoxes=[];
+      const total={left:Infinity,right:-Infinity,top:Infinity,bottom:-Infinity};this.projectedShipBoxes=[];this.projectedShipPolygons=[];
       for(const corners of this.shipCorners){
+        const projected=[];
         const box={left:Infinity,right:-Infinity,top:Infinity,bottom:-Infinity};
         for(const corner of corners){
           const p=corner.clone().applyMatrix4(craft.matrixWorld).project(camera);
           if(p.z<-1||p.z>1)continue;
-          const x=(p.x+1)*width/2,y=(1-p.y)*height/2;
+          const x=(p.x+1)*width/2,y=(1-p.y)*height/2;projected.push({x,y});
           box.left=Math.min(box.left,x-4);box.right=Math.max(box.right,x+4);box.top=Math.min(box.top,y-4);box.bottom=Math.max(box.bottom,y+4);
         }
-        if(Number.isFinite(box.left)){this.projectedShipBoxes.push(box);total.left=Math.min(total.left,box.left);total.right=Math.max(total.right,box.right);total.top=Math.min(total.top,box.top);total.bottom=Math.max(total.bottom,box.bottom);}
+        if(Number.isFinite(box.left)){this.projectedShipPolygons.push(hull(projected));this.projectedShipBoxes.push(box);total.left=Math.min(total.left,box.left);total.right=Math.max(total.right,box.right);total.top=Math.min(total.top,box.top);total.bottom=Math.max(total.bottom,box.bottom);}
       }
       return total;
     }

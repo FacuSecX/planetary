@@ -87,3 +87,9 @@
 /* Background body names share the restrained surface-reference style. */
 .flight-body-label{opacity:.78}
 .earth-flight-labels[hidden]{display:none!important}
+
+.iss-ground-track-canvas{position:absolute;inset:0;pointer-events:none!important;z-index:0}
+.iss-ground-track-canvas[hidden],#flyover-ground-track[hidden]{display:none!important}
+#flyover-ground-track .track-label,#flyover-ground-track .track-value{display:none}
+#orbital-flyover #flyover-ground-track{width:40px;height:40px;padding:9px;display:inline-grid;place-items:center}
+#orbital-flyover #flyover-ground-track[aria-pressed="true"]{color:#dce9f0;border-color:#b7c9dc8c;background:#2632409c}

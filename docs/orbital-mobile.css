@@ -78,3 +78,8 @@ body.orbital-mobile .earth-flight-label.continent{font-size:9px;letter-spacing:.
  body.orbital-mobile #orbital-flyover .flyover-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto}
  body.orbital-mobile .flyover-metrics{width:auto;grid-template-columns:repeat(3,minmax(80px,auto));gap:16px}
 }
+
+body.orbital-mobile #orbital-flyover #flyover-mobile-panel #flyover-ground-track{grid-column:1/-1;display:flex;align-items:center;gap:9px;width:100%;height:auto;min-height:44px;padding:8px 10px;box-shadow:none;text-align:left}
+body.orbital-mobile #flyover-ground-track .track-label{display:inline;font-size:12px;line-height:1.4}
+body.orbital-mobile #flyover-ground-track .track-value{display:inline;margin-left:auto;font-size:10px;color:#aeb7cb}
+body.orbital-mobile #flyover-ground-track svg{flex-shrink:0}
