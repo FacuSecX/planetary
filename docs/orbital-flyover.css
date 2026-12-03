@@ -74,3 +74,9 @@
 #orbital-flyover .flyover-top,#orbital-flyover .flyover-bottom{z-index:2}
 
 .earth-flight-label[data-night="true"]{color:#c4cfdf;background:transparent}
+
+.flyover-is-iss #flyover-title::after{content:"";display:inline-block;width:7px;height:7px;margin-left:9px;vertical-align:middle;border-radius:50%;background:#ef4444;box-shadow:0 0 6px #ef444455;animation:iss-live-pulse 1.8s ease-in-out infinite}
+@keyframes iss-live-pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.flyover-is-iss #flyover-title::after{animation:none}}
+
+.flyover-is-iss #flyover-remaining-control{display:none}

@@ -77,7 +77,11 @@ anchors use LABEL_X/LABEL_Y, and continent anchors lie inside their source
 polygons. Labels are limited to the nearby ground-track corridor and
 front-facing terrain, with at most four non-overlapping names. Nighttime
 references show at most two country names in a subdued style; continent
-names remain sunlit-only. All of these labels are ISS-only.
+names remain sunlit-only. The same annotations are enabled for the common
+Earth flyover, using the selected circular route and travel speed to build
+a nearby ground-track corridor. Labels are disposed when switching to any
+other body, including moons that have Earth in the background. The ISS
+continues using its NASA trajectory for label selection.
 ISS Earth detail uses the existing 8192px colour/cloud/night maps and
 4096px relief map, subject to GPU limits, with up to 16x anisotropic
 filtering. The common planetarium keeps its existing quality controls.

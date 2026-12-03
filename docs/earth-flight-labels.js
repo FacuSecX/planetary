@@ -1,4 +1,4 @@
-/* Sparse geographic annotations for ISS mode only. All anchors come from
+/* Sparse geographic annotations for Earth orbital flights only. All anchors come from
    Natural Earth. Visibility follows the rendered mesh and the actual Sun. */
 (function(root){
   'use strict';
@@ -7,15 +7,15 @@
     constructor(stage){
       this.layer=document.createElement('div');this.layer.className='earth-flight-labels';this.layer.setAttribute('aria-hidden','true');stage.append(this.layer);
       this.items=ANCHORS.map(anchor=>{const element=document.createElement('span');element.className='earth-flight-label '+anchor.kind;element.textContent=anchor.name;element.hidden=true;this.layer.append(element);return {...anchor,element,unit:new T.Vector3(...P.surface(anchor.lat,anchor.lon))};});
-      this.visible=[];this.track=[];this.countries=new Set();this.continents=new Set();this.trackTime=null;
+      this.visible=[];this.track=[];this.countries=new Set();this.continents=new Set();this.trackTime=null;this.trackKey=null;
     }
-    prepareTrack(data,ms){
-      if(this.trackTime!==null&&Math.abs(ms-this.trackTime)<15000)return;
-      this.trackTime=ms;this.track=[];this.countries.clear();this.continents.clear();
-      for(let delta=-360000;delta<=360000;delta+=60000){const state=data.sample(ms+delta);if(!state)continue;this.track.push(new T.Vector3(...P.surface(state.latitude,state.longitude)));const region=root.ISSGeography.locate(state.latitude,state.longitude);if(region.kind==='land'){this.countries.add(region.country);this.continents.add(region.continent);}}
+    prepareTrack(data,ms,windowMilliseconds=360000,trackKey=null){
+      if(this.trackTime!==null&&Math.abs(ms-this.trackTime)<15000&&this.trackKey===trackKey)return;
+      this.trackTime=ms;this.trackKey=trackKey;this.track=[];this.countries.clear();this.continents.clear();
+      for(let step=-6;step<=6;step++){const state=data.sample(ms+step*windowMilliseconds/6);if(!state)continue;this.track.push(new T.Vector3(...P.surface(state.latitude,state.longitude)));const region=root.ISSGeography.locate(state.latitude,state.longitude);if(region.kind==='land'){this.countries.add(region.country);this.continents.add(region.continent);}}
     }
-    update({model,camera,sun,data,ms,width,height}){
-      this.prepareTrack(data,ms);const inverse=model.axis.matrixWorld.clone().invert(),eye=camera.position.clone().applyMatrix4(inverse),rotation=new T.Matrix3().getNormalMatrix(model.axis.matrixWorld),candidates=[];
+    update({model,camera,sun,data,ms,width,height,trackWindowMilliseconds=360000,trackKey=null}){
+      this.prepareTrack(data,ms,trackWindowMilliseconds,trackKey);const inverse=model.axis.matrixWorld.clone().invert(),eye=camera.position.clone().applyMatrix4(inverse),rotation=new T.Matrix3().getNormalMatrix(model.axis.matrixWorld),candidates=[];
       for(const item of this.items){
         item.element.hidden=true;
         const isCountry=item.kind==='country',members=isCountry?this.countries:this.continents;
