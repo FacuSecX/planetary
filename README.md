@@ -45,7 +45,7 @@ Podes seguir la orbita en tiempo real de la ISS con sus cordenadas dentro del pl
 ## 🪐 Simulador Orbital
 
 Podes elegir un cuerpo y simular una orbita real en distintaas velocidades mostrando una orbita completa de todos los cuerpos del Sistema solar
----
+
 
 
 **Aviso de rendimiento en dispositivos móviles:** Es posible que algunas texturas, especialmente las de la Luna y ciertos planetas, tarden más de lo habitual en cargar. Estas texturas de alta resolución permiten visualizar las superficies con un elevado nivel de detalle, pero requieren una mayor capacidad de procesamiento gráfico. Si accedés desde un dispositivo móvil, podrías experimentar ralentizaciones o congelamientos momentáneos al acercarte a determinados cuerpos celestes.
