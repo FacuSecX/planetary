@@ -24,6 +24,16 @@
 
 Órbitas, rotación, distancias reales y fotografías de misiones para descubrir nuestro vecindario cósmico. Fichas y mapas con fuentes científicas.
 
+## Mejoras V3
+
+<p align="center">
+  <img src="https://imgfz.com/i/UQt6ug4.png" alt="Planetario Solar V3: sobrevuelo orbital y seguimiento de la ISS" title="Planetario Solar V3">
+</p>
+
+* **Hora local e iluminación realista:** detección automática de la zona horaria del dispositivo y ciclo de día y noche según la fecha, la estación del año y la ubicación en la Tierra.
+* **ISS en tiempo real:** seguimiento de su órbita mediante efemérides oficiales de la NASA, con coordenadas, altitud, velocidad y la región que está sobrevolando.
+* **Sobrevuelo orbital:** exploración de planetas y lunas con velocidad real o adaptada, distintas trayectorias para la Tierra y texturas de máxima calidad disponible en PC.
+
 ---
 
 

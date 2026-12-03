@@ -78,4 +78,10 @@ polygons. Labels are limited to the nearby ground-track corridor, sunlit
 front-facing terrain and four non-overlapping names. They are ISS-only.
 ISS Earth detail uses the existing 8192px colour/cloud/night maps and
 4096px relief map, subject to GPU limits, with up to 16x anisotropic
-filtering. The common planetarium and Horizonte keep their existing maps.
+filtering. The common planetarium keeps its existing quality controls.
+On desktop, orbital flyover also loads the highest native maps available
+for its primary body, within the GPU texture limit: Earth/Mars up to 8K,
+LROC Moon colour up to 16K and LOLA object-space normals up to 8K. Other
+bodies use their published asset variants. Up to 16x anisotropic filtering
+is applied; no synthetic detail or enlargement is added. Distant companions
+retain their lightweight maps. Existing touch-device limits are preserved.
