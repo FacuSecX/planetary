@@ -5,8 +5,12 @@
   const T=root.THREE,STEP=10000,SPAN=45*60000;
   class ISSGroundTrack{
     constructor(stage){
-      this.stage=stage;this.enabled=false;this.canvas=null;this.forecast=[];this.points=[];this.masks=[];
-      this.motion=matchMedia('(prefers-reduced-motion:reduce)');this.state={enabled:false};
+      this.stage=stage;this.enabled=false;this.brightness=1.15;this.canvas=null;this.forecast=[];this.points=[];this.masks=[];
+      this.motion=matchMedia('(prefers-reduced-motion:reduce)');this.state={enabled:false,brightness:this.brightness};
+    }
+    setBrightness(value){
+      const n=Number(value);this.brightness=Number.isFinite(n)?Math.max(.5,Math.min(2,n)):1.15;
+      this.state={...this.state,brightness:this.brightness};return this.brightness;
     }
     setEnabled(enabled){
       this.enabled=!!enabled;
@@ -15,11 +19,11 @@
       }
       if(this.canvas)this.canvas.hidden=!this.enabled;
       if(!this.enabled){this.clear();this.forecast=[];this.source=null;if(this.canvas){this.canvas.width=1;this.canvas.height=1;}}
-      this.state={enabled:this.enabled};
+      this.state={enabled:this.enabled,brightness:this.brightness};
     }
     clear(){
       if(this.canvas)this.canvas.getContext('2d').clearRect(0,0,this.canvas.width,this.canvas.height);
-      this.points=[];this.state={enabled:this.enabled,available:false};
+      this.points=[];this.state={enabled:this.enabled,available:false,brightness:this.brightness};
     }
     anchor(model,state){return root.SurfaceAnchors.sample(model.mesh.geometry,state.latitude,state.longitude,0,false);}
     prepare(data,model,ms){
@@ -46,7 +50,7 @@
     }
     uiMasks(){
       const origin=this.stage.getBoundingClientRect(),dialog=this.stage.parentElement,boxes=[];
-      for(const selector of ['.flyover-top','.flyover-bottom','#flyover-mobile-panel','#flyover-music-panel','#flyover-iss-loading']){
+      for(const selector of ['.flyover-top','.flyover-bottom','#flyover-mobile-panel','#flyover-ground-options','#flyover-music-panel','#flyover-iss-loading']){
         const e=dialog.querySelector(selector);if(!e||e.hidden)continue;
         const r=e.getBoundingClientRect();if(!r.width||!r.height)continue;
         boxes.push({left:r.left-origin.left-3,right:r.right-origin.left+3,top:r.top-origin.top-3,bottom:r.bottom-origin.top+3});
@@ -68,14 +72,15 @@
         points.push({utc:node.utc,latitude:node.latitude,longitude:node.longitude,...this.project(node.anchor,matrix,camera,width,height)});
       }
       this.points=points;
-      ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='rgba(224,235,241,.26)';ctx.lineWidth=.8;ctx.setLineDash([2,5]);
+      const alpha=value=>Math.min(.98,value*this.brightness);
+      ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=`rgba(224,235,241,${alpha(.26)})`;ctx.lineWidth=.8;ctx.setLineDash([2,5]);
       if(front&&marker.inView){
         // The rendered ISS origin corresponds to the centre of the three-pass view.
         // The endpoint is the actual mesh at its geodetic latitude/longitude.
         const origin=iss.displayPoint.clone().divideScalar(model.body.radius).project(camera);
         ctx.beginPath();ctx.moveTo((origin.x+1)*width/2,(1-origin.y)*height/2);ctx.lineTo(marker.x,marker.y);ctx.stroke();
       }
-      ctx.strokeStyle='rgba(212,231,240,.48)';ctx.lineWidth=1;ctx.setLineDash([3,6]);ctx.lineDashOffset=0;
+      ctx.strokeStyle=`rgba(212,231,240,${alpha(.48)})`;ctx.lineWidth=1;ctx.setLineDash([3,6]);ctx.lineDashOffset=0;
       ctx.beginPath();let previous=null;
       for(const p of points){
         if(!p.inFront||Math.abs(p.x)>1e6||Math.abs(p.y)>1e6){previous=null;continue;}
@@ -84,9 +89,9 @@
       ctx.stroke();ctx.setLineDash([]);
       if(front&&marker.inView){
         const pulse=this.motion.matches?0:(now%2800)/2800;
-        if(!this.motion.matches){ctx.strokeStyle=`rgba(212,231,240,${.17*(1-pulse)*(1-pulse)})`;ctx.lineWidth=.7;ctx.beginPath();ctx.arc(marker.x,marker.y,3.4+4.1*pulse,0,Math.PI*2);ctx.stroke();}
-        ctx.strokeStyle='rgba(212,231,240,.5)';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(marker.x,marker.y,3.1,0,Math.PI*2);ctx.stroke();
-        ctx.fillStyle='rgba(239,246,250,.86)';ctx.beginPath();ctx.arc(marker.x,marker.y,1.7,0,Math.PI*2);ctx.fill();
+        if(!this.motion.matches){ctx.strokeStyle=`rgba(212,231,240,${alpha(.17)*(1-pulse)*(1-pulse)})`;ctx.lineWidth=.7;ctx.beginPath();ctx.arc(marker.x,marker.y,3.4+4.1*pulse,0,Math.PI*2);ctx.stroke();}
+        ctx.strokeStyle=`rgba(212,231,240,${alpha(.5)})`;ctx.lineWidth=.8;ctx.beginPath();ctx.arc(marker.x,marker.y,3.1,0,Math.PI*2);ctx.stroke();
+        ctx.fillStyle=`rgba(239,246,250,${alpha(.86)})`;ctx.beginPath();ctx.arc(marker.x,marker.y,1.7,0,Math.PI*2);ctx.fill();
       }
       // Erase overlay ink, rather than moving geographical coordinates around text.
       // This leaves the original WebGL pixels underneath completely untouched.
@@ -97,9 +102,9 @@
       for(const polygon of craftPolygons){if(polygon.length<3)continue;ctx.beginPath();polygon.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#000';ctx.stroke();}
       ctx.restore();
       const visible=points.filter(p=>p.inView),masked=this.masks.some(b=>marker.x>=b.left&&marker.x<=b.right&&marker.y>=b.top&&marker.y<=b.bottom);
-      this.state={enabled:true,available:true,utc:ms,latitude:iss.latitude,longitude:iss.longitude,marker:{...marker,visible:front&&marker.inView&&!masked},futureSeconds:(points.at(-1).utc-ms)/1000,visibleFutureSeconds:visible.length?(visible.at(-1).utc-ms)/1000:0,end,forecastNodes:this.forecast.length};
+      this.state={enabled:true,available:true,brightness:this.brightness,utc:ms,latitude:iss.latitude,longitude:iss.longitude,marker:{...marker,visible:front&&marker.inView&&!masked},futureSeconds:(points.at(-1).utc-ms)/1000,visibleFutureSeconds:visible.length?(visible.at(-1).utc-ms)/1000:0,end,forecastNodes:this.forecast.length};
     }
-    dispose(){this.canvas?.remove();this.canvas=null;this.forecast=[];this.points=[];this.source=null;this.geometry=null;this.enabled=false;this.state={enabled:false};}
+    dispose(){this.canvas?.remove();this.canvas=null;this.forecast=[];this.points=[];this.source=null;this.geometry=null;this.enabled=false;this.state={enabled:false,brightness:this.brightness};}
   }
   root.ISSGroundTrack=ISSGroundTrack;
 })(globalThis);

@@ -50,7 +50,7 @@
       this.dialog.append(panel);this.mobilePanel=panel;
       panel.querySelector('.flyover-mobile-fields').append(this.dialog.querySelector('.flyover-picker'),this.$('flyover-route-control'),this.dialog.querySelector('.flyover-rate-label'));
       const qualityLabel=document.createElement('label');qualityLabel.className='flyover-mobile-quality';qualityLabel.htmlFor='flyover-mobile-quality';qualityLabel.innerHTML='Calidad en móviles<select id="flyover-mobile-quality">'+quality.options+'</select><small>Se aplica al planetario y a los vuelos. Según el mapa y el dispositivo.</small>';
-      panel.querySelector('.flyover-mobile-fields').append(this.$('flyover-ground-track'),qualityLabel);this.$('flyover-mobile-quality').value=quality.level;
+      panel.querySelector('.flyover-mobile-fields').append(this.$('flyover-ground-track'),this.$('flyover-ground-options'),qualityLabel);this.$('flyover-mobile-quality').value=quality.level;this.$('flyover-ground-track').removeAttribute('aria-haspopup');this.$('flyover-ground-options').setAttribute('role','group');
       this.$('flyover-mobile-quality').onchange=e=>quality.set(e.target.value);
       root.addEventListener('mobileplanetqualitychange',()=>{this.$('flyover-mobile-quality').value=quality.level;if(this.active){this.renderer.setPixelRatio(quality.pixelRatio);this.resize();this.generation++;this.pool.queue=[];this.pending=0;this.textureFailures=[];for(const job of this.mobileTextureJobs)this.queueMobileTexture(job);this.updateTextureStatus();}});
       const utilities=panel.querySelector('.flyover-mobile-utilities');

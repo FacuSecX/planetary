@@ -83,3 +83,8 @@ body.orbital-mobile #orbital-flyover #flyover-mobile-panel #flyover-ground-track
 body.orbital-mobile #flyover-ground-track .track-label{display:inline;font-size:12px;line-height:1.4}
 body.orbital-mobile #flyover-ground-track .track-value{display:inline;margin-left:auto;font-size:10px;color:#aeb7cb}
 body.orbital-mobile #flyover-ground-track svg{flex-shrink:0}
+
+body.orbital-mobile #orbital-flyover #flyover-ground-options{position:static;grid-column:1/-1;width:auto;max-width:none;padding:0 2px 2px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+body.orbital-mobile #flyover-ground-options>header,body.orbital-mobile #orbital-flyover #flyover-ground-options .ground-enabled{display:none}
+body.orbital-mobile #orbital-flyover #flyover-ground-brightness-control label{flex-direction:row;align-items:center;justify-content:space-between;font-size:11px}
+body.orbital-mobile #orbital-flyover #flyover-ground-brightness{min-height:44px;margin:0}
