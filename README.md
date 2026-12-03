@@ -27,13 +27,24 @@
 ## Mejoras V3
 
 <p align="center">
-  <img src="https://imgfz.com/i/UQt6ug4.png" alt="Planetario Solar V3: sobrevuelo orbital y seguimiento de la ISS" title="Planetario Solar V3">
+  <img src="https://imgfz.com/i/UQt6ug4.png" alt="Planetario Solar V3" title="Planetario Solar V3">
 </p>
 
-* **Hora local e iluminación realista:** detección automática de la zona horaria del dispositivo y ciclo de día y noche según la fecha, la estación del año y la ubicación en la Tierra.
-* **ISS en tiempo real:** seguimiento de su órbita mediante efemérides oficiales de la NASA, con coordenadas, altitud, velocidad y la región que está sobrevolando.
-* **Sobrevuelo orbital:** exploración de planetas y lunas con velocidad real o adaptada, distintas trayectorias para la Tierra y texturas de máxima calidad disponible en PC.
+<p align="center">
+  <img src="https://i.postimg.cc/52CPshYp/vlcsnap-2026-12-02-21h40m27s099.png" alt="Vista del simulador orbital" title="Simulador orbital · Planetario V3">
+</p>
 
+
+##  Seguimiento en tiempo real de la ISS
+
+
+Podes seguir la orbita en tiempo real de la ISS con sus cordenadas dentro del planeatrio y ver que zona o pais esta sobrevolando en ese momento
+
+
+
+##  Simulador Orbital
+
+Podes elegir un cuerpo y simular una orbita real en distintaas velocidades mostrando una orbita completa de todos los cuerpos del Sistema solar
 ---
 
 
