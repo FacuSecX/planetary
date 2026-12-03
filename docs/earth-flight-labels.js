@@ -49,7 +49,7 @@
         if(boxes.some(b=>box.left<b.right+16&&box.right>b.left-16&&box.top<b.bottom+16&&box.bottom>b.top-16)||reserved.some(b=>box.left<b.right+5&&box.right>b.left-5&&box.top<b.bottom+5&&box.bottom>b.top-5))continue;
         boxes.push(box);item.kind!=='continent'?countries++:continents++;if(item.night)nightCountries++;
         item.element.hidden=false;item.element.dataset.night=String(item.night);item.element.style.transform=`translate(${item.x}px,${item.y}px) translate(-50%,-100%)`;const daylight=Math.max(0,Math.min(1,(item.solarCos-.08)/.26));
-        item.element.style.opacity=String(item.kind!=='continent'?.64+.20*daylight*daylight*(3-2*daylight):Math.min(.84,(item.solarCos-.08)*3));
+        item.element.style.opacity=String(item.kind!=='continent'?.72+.12*daylight*daylight*(3-2*daylight):Math.min(.84,(item.solarCos-.08)*3));
         this.visible.push({name:item.name,kind:item.kind,latitude:item.lat,longitude:item.lon,x:item.x,y:item.y,solarCos:item.solarCos,night:item.night,trackAngleDegrees:Math.acos(Math.min(1,item.near))*180/Math.PI});
       }
     }
