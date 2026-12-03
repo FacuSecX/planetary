@@ -39,6 +39,11 @@
       const inFront=Number.isFinite(x)&&Number.isFinite(y)&&p.z>=-1&&p.z<=1;
       return {x,y,inFront,inView:inFront&&x>=0&&x<=width&&y>=0&&y<=height};
     }
+    markerReservation({model,camera,iss,width,height}){
+      if(!this.enabled||!iss)return [];
+      const p=this.project(this.anchor(model,iss),model.mesh.matrixWorld,camera,width,height);
+      return p.inView?[{left:p.x-12,right:p.x+12,top:p.y-12,bottom:p.y+12}]:[];
+    }
     uiMasks(){
       const origin=this.stage.getBoundingClientRect(),dialog=this.stage.parentElement,boxes=[];
       for(const selector of ['.flyover-top','.flyover-bottom','#flyover-mobile-panel','#flyover-music-panel','#flyover-iss-loading']){
