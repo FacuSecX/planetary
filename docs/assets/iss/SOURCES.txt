@@ -91,3 +91,22 @@ LROC Moon colour up to 16K and LOLA object-space normals up to 8K. Other
 bodies use their published asset variants. Up to 16x anisotropic filtering
 is applied; no synthetic detail or enlargement is added. Distant companions
 retain their lightweight maps. Existing touch-device limits are preserved.
+
+
+Mobile-only ISS model (December 2026): assets/iss/iss-mobile.glb.
+Derived offline from the same NASA/JSC/IGOAL desktop model. Desktop iss.glb
+is unchanged. Meshoptimizer removes small subpixel details, simplifies with
+component pruning, and quantizes the mobile geometry. Main structure, solar
+arrays and original PBR material maps are retained. Most colour maps use 256 px and normal maps 128 px. The main truss,
+rollout arrays and two main module maps retain 512 px colour and 256 px
+normals. Normal maps are renormalized; metal/roughness maps use 128 px. Tangents are generated offline. Source centering and scale are preserved.
+There is no runtime Draco or meshopt decompression for this asset.
+Build with scripts/prepare-mobile-iss-textures.py (Pillow), followed by
+scripts/build-mobile-iss.cjs (glTF Transform 4.5.1, meshoptimizer 0.24.0,
+draco3dgltf 1.5.7, mikktspace 1.1.1). The build script refuses to overwrite its source.
+Mobile model: 165,610 triangles; 280,162 uploaded vertices; 8,560,784 bytes.
+Estimated decoded model texture storage with mipmaps: 23.5 MiB, compared with
+1,395 MiB for the original desktop model. Actual device allocation varies.
+Earth maps are queued after the mobile model loads to reduce decode peaks.
+Mobile ISS rendering is limited to 30 fps; its position, speed and altitude
+continue to sample the current UTC instant from the same NASA trajectory.

@@ -88,8 +88,32 @@
     }
     initialize(){
       super.initialize();
+      this.mobileISSLoading=false;this.mobileLastISSFrame=null;
       this.mobileTextureJobs=[];this.renderer.setPixelRatio(quality.pixelRatio);
       if(this.vehicle==='iss')this.shipLight.shadow.mapSize.set(1024,1024);
+    }
+    async prepareISS(){
+      const pool=this.pool;this.mobileISSLoading=true;
+      await super.prepareISS();
+      if(!this.active||this.pool!==pool||!this.issReady)return;
+      this.$('flyover-iss-loading').hidden=this.pending===0;
+      if(this.pending)this.$('flyover-iss-message').textContent='Preparando la Tierra…';
+      this.pumpTextures(pool);
+    }
+    pumpTextures(pool){
+      if(this.vehicle==='iss'&&!this.craft?.group.userData.modelReady)return;
+      super.pumpTextures(pool);
+    }
+    updateTextureStatus(){
+      super.updateTextureStatus();
+      if(this.mobileISSLoading&&this.issReady){this.$('flyover-iss-loading').hidden=this.pending===0;if(!this.pending)this.mobileISSLoading=false;}
+    }
+    frame(now,simulatedTime){
+      if(this.vehicle==='iss'){
+        if(this.mobileLastISSFrame!==null&&now-this.mobileLastISSFrame<1000/30-.5)return;
+        this.mobileLastISSFrame=now;
+      }
+      super.frame(now,simulatedTime);
     }
     asset(file,max=8192){
       const cap=Math.min(max,quality.limit,this.renderer.capabilities.maxTextureSize,8192),lunar=root.SurfaceMaps?.m301,channel=file===lunar?.texture?'color':file===lunar?.normal?'normal':null;

@@ -1,0 +1,54 @@
+{
+  "source": "iss.glb",
+  "target": "iss-mobile.glb",
+  "sourceSha256": "ba98c63184508f7a046c62d82b515566ecd756a5237f9ac2727b5f8ef1537828",
+  "targetSha256": "3a50cf2ffa42a5fa2b2ef99be8aa049a0e23283625af4fe27cd5cf72116fc938",
+  "before": {
+    "triangles": 2213226,
+    "vertices": 5133935,
+    "primitives": 63,
+    "materials": 42,
+    "textures": 110,
+    "geometryBytes": 189563986,
+    "textureBytes": 1462413994.6666641
+  },
+  "after": {
+    "triangles": 165610,
+    "vertices": 280162,
+    "primitives": 50,
+    "materials": 40,
+    "textures": 108,
+    "geometryBytes": 6220838,
+    "textureBytes": 24641535.999999978
+  },
+  "reference": {
+    "center": [
+      0.00016243873183197088,
+      -0.6914220995728548,
+      -5.861470309120875e-7
+    ],
+    "scale": 10.799170342582482,
+    "dimensionsMeters": [
+      109,
+      33.61624301380419,
+      80.5906370121175
+    ]
+  },
+  "opaqueMaterials": [
+    "m_NLP"
+  ],
+  "downloadBytes": 8560784,
+  "geometryCompression": "none; no runtime Draco/meshopt decoder",
+  "simplification": {
+    "ratio": 0.02,
+    "error": 0.03,
+    "componentPruning": true
+  },
+  "textureLimits": {
+    "colour": 256,
+    "prominentColour": 512,
+    "normal": 128,
+    "prominentNormal": 256,
+    "metalRoughnessOcclusion": 128
+  }
+}

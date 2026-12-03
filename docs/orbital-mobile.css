@@ -32,14 +32,14 @@ body.orbital-mobile .flyover-is-iss .flyover-metrics{grid-template-columns:repea
 body.orbital-mobile .flyover-metrics>div{min-width:0;gap:2px}
 body.orbital-mobile .flyover-metrics span{font-size:9px}
 body.orbital-mobile .flyover-metrics strong{font-size:12px}
-body.orbital-mobile #flyover-mobile-panel{position:absolute;z-index:4;right:max(8px,env(safe-area-inset-right));left:max(8px,env(safe-area-inset-left));bottom:calc(var(--flight-hud-height,100px) + max(8px,env(safe-area-inset-bottom)) + 8px);max-height:min(55dvh,var(--flight-panel-max,55dvh));overflow:auto;overscroll-behavior:contain;padding:0 12px 12px;border:1px solid #a995d058;border-radius:13px;background:#10131ff5;backdrop-filter:blur(14px);box-shadow:0 8px 30px #0008;font-size:12px;touch-action:pan-y}
-body.orbital-mobile .flyover-mobile-panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:1;background:#10131ff5;min-height:52px}
+body.orbital-mobile #flyover-mobile-panel{position:absolute;z-index:4;right:max(8px,env(safe-area-inset-right));left:max(8px,env(safe-area-inset-left));bottom:calc(var(--flight-hud-height,100px) + max(8px,env(safe-area-inset-bottom)) + 8px);max-height:min(55dvh,var(--flight-panel-max,55dvh));overflow:auto;overscroll-behavior:contain;padding:0 12px 12px;border:1px solid #a995d058;border-radius:13px;background:#10131fbd;backdrop-filter:blur(6px);box-shadow:0 8px 30px #0008;font-size:12px;touch-action:pan-y}
+body.orbital-mobile .flyover-mobile-panel-title{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:1;background:#10131fc7;min-height:52px}
 body.orbital-mobile .flyover-mobile-panel-title strong{font-size:13px;font-weight:500}
 body.orbital-mobile #orbital-flyover .flyover-mobile-panel-title button{width:44px;height:44px;padding:0;font-size:24px;border:0;background:transparent;box-shadow:none}
 body.orbital-mobile .flyover-mobile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
 body.orbital-mobile #orbital-flyover #flyover-mobile-panel .flyover-picker{position:static;grid-column:1/-1;width:auto;padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none;gap:5px}
 body.orbital-mobile #orbital-flyover #flyover-mobile-panel label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#c6c5d3;min-width:0}
-body.orbital-mobile #orbital-flyover #flyover-mobile-panel select{width:100%;height:44px;min-height:44px;max-width:none;padding:7px 22px 7px 8px;font-size:13px;background:#191b29;box-shadow:none}
+body.orbital-mobile #orbital-flyover #flyover-mobile-panel select{width:100%;height:44px;min-height:44px;max-width:none;padding:7px 22px 7px 8px;font-size:13px;background:#191b2999;box-shadow:none}
 body.orbital-mobile .flyover-is-iss .flyover-mobile-fields{grid-template-columns:1fr}
 body.orbital-mobile .flyover-mobile-quality{grid-column:1/-1}
 body.orbital-mobile .flyover-mobile-quality small{font-size:10px;line-height:1.4;color:#aeb7cb}
