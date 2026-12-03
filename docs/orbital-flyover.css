@@ -80,3 +80,6 @@
 @media(prefers-reduced-motion:reduce){.flyover-is-iss #flyover-title::after{animation:none}}
 
 .flyover-is-iss #flyover-remaining-control{display:none}
+
+#orbital-flyover.flyover-is-iss .flyover-rate-label{display:none!important}
+#flyover-speed-kmh:not([hidden]){display:block;font-size:10px;font-weight:400;color:#b6c0d1;font-variant-numeric:tabular-nums;white-space:nowrap}
