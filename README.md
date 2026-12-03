@@ -35,14 +35,14 @@
 </p>
 
 
-##  Seguimiento en tiempo real de la ISS
+##  🚀 Seguimiento en tiempo real de la ISS
 
 
 Podes seguir la orbita en tiempo real de la ISS con sus cordenadas dentro del planeatrio y ver que zona o pais esta sobrevolando en ese momento
 
 
 
-##  Simulador Orbital
+## 🪐 Simulador Orbital
 
 Podes elegir un cuerpo y simular una orbita real en distintaas velocidades mostrando una orbita completa de todos los cuerpos del Sistema solar
 ---
