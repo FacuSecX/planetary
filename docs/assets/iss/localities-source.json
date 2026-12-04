@@ -1,0 +1,21 @@
+{
+  "ne_10m_admin_1_states_provinces": {
+    "url": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip",
+    "sha256": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05"
+  },
+  "ne_10m_populated_places": {
+    "url": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_populated_places.zip",
+    "sha256": "cd149186f03d2603e0410da399b980a4357d0ac32d3a2305a49ed3dffcc41d7b"
+  },
+  "format": "ISS-LOCALITIES-1",
+  "regions": 4552,
+  "cities": 7339,
+  "maxCityDistanceKm": 30,
+  "simplificationDegrees": 0.006,
+  "sha256": "333299168aad1be03cc111b858ce349b0a370a92f61c57a88c995fbc72e3f957",
+  "terms": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "pages": [
+    "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/",
+    "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/"
+  ]
+}

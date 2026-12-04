@@ -129,7 +129,7 @@
       for(const id of ['flyover-altitude','flyover-speed','flyover-remaining'])this.$(id).textContent='—';this.$('flyover-data-note').textContent='Comprobando posición…';
       const results=await Promise.allSettled([
         data.load(),
-        root.ISSGeography.load().catch(()=>null),
+        root.ISSGeography.load().then(()=>root.ISSLocality.load()).catch(()=>null),
         craft.load(r=>{if(this.active&&this.craft===craft)this.$('flyover-iss-message').textContent=r===1?'Comprobando trayectoria de NASA…':'Preparando el modelo de la ISS'+(r?' · '+Math.round(r*100)+' %':'…');})
       ]);
       if(!this.active||this.craft!==craft)return;
@@ -160,10 +160,14 @@
       this.parameters={...this.parameters,mode:'real',altitudeKm:s.altitudeKm,orbitRadiusKm:position.length(),travelSpeedKmS:s.speedKmS,physicalSpeedKmS:s.speedKmS,periodSeconds:s.periodSeconds,physicalPeriodSeconds:s.periodSeconds,gravityMs2:398600.4418/position.lengthSq()*1000};
       return s;
     }
+    renderISSRegion(geographic){
+      const region=this.$('flyover-region');region.textContent=geographic.baseLabel||geographic.label;
+      if(geographic.detail){const detail=document.createElement('span');detail.className='flyover-locality';detail.textContent=' · '+geographic.detail;region.append(detail);}
+    }
     updateISSHud(s){
       this.$('flyover-altitude').textContent=fmt(s.altitudeKm,2)+' km';this.$('flyover-speed').textContent=issSpeedFormat.format(s.speedKmS)+' km/s';this.$('flyover-speed-kmh').textContent=issKmhFormat.format(s.speedKmS*3600)+' km/h';this.$('flyover-speed').title='Velocidad orbital calculada para la hora actual con la trayectoria publicada por NASA';
       this.$('flyover-remaining').textContent=s.remainingSeconds===null?'—':clockText(s.remainingSeconds);
-      const geographic=root.ISSGeography.locate(s.latitude,s.longitude);this.issRegion=geographic;this.state.iss.region=geographic;this.$('flyover-region').textContent=geographic.label;this.$('flyover-region').title='Región geográfica aproximada · Natural Earth';
+      const base=root.ISSGeography.locate(s.latitude,s.longitude),geographic=root.ISSLocality.describe(base,s.latitude,s.longitude);this.issRegion=geographic;this.state.iss.region=geographic;this.renderISSRegion(geographic);this.$('flyover-region').title='Región geográfica aproximada · Natural Earth'+(geographic.city?' · '+geographic.city.name+' a '+fmt(geographic.city.distanceKm,1)+' km del punto bajo la ISS':'');
       this.$('flyover-latitude').textContent='Lat '+fmt(Math.abs(s.latitude),4)+'° '+(s.latitude<0?'S':'N');this.$('flyover-longitude').textContent='Lon '+fmt(Math.abs(s.longitude),4)+'° '+(s.longitude<0?'O':'E');
       const time=this.$('flyover-coordinate-time');time.dateTime=new Date(this.state.utc).toISOString();time.textContent=time.dateTime.slice(11,19)+' UTC';time.title='Coordenadas calculadas con la trayectoria NASA para este instante';
       const visibility=this.state.craftSunVisibility,light=this.$('flyover-light');light.textContent=visibility<.001?'Sombra terrestre':visibility<.999?'Penumbra':'ISS iluminada';light.dataset.night=String(visibility<.001);light.title='Porción visible del Sol desde la ISS: '+fmt(visibility*100,1)+' %';

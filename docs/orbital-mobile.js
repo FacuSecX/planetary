@@ -80,10 +80,23 @@
       if(open)this.placeControls();
       if(focus)this.$('flyover-mobile-controls').focus({preventScroll:true});
     }
+    renderISSRegion(geographic){
+      const field=this.$('flyover-region'),label=geographic.kind==='land'?geographic.country+(geographic.detail?' · '+geographic.detail:''):(geographic.name||geographic.label);
+      field.setAttribute('aria-label',geographic.label);
+      if(field.dataset.mobileLocation!==label||!field.firstElementChild?.classList.contains('flyover-mobile-location')){
+        field.dataset.mobileLocation=label;const text=document.createElement('span');text.className='flyover-mobile-location';text.textContent=label;field.replaceChildren(text);
+      }
+      this.fitLocalityText();
+    }
+    fitLocalityText(){
+      const field=this.$('flyover-region'),text=field.firstElementChild;if(!text?.classList.contains('flyover-mobile-location'))return;
+      const overflow=Math.max(0,Math.ceil(text.scrollWidth-field.clientWidth));
+      text.style.setProperty('--locality-shift',(-overflow)+'px');text.style.setProperty('--locality-duration',Math.max(8,4+overflow/22)+'s');text.classList.toggle('locality-overflow',overflow>1);
+    }
     placeControls(){
       if(!this.active)return;
       const footer=this.dialog.querySelector('.flyover-bottom').getBoundingClientRect();
-      this.dialog.style.setProperty('--flight-hud-height',footer.height+'px');
+      this.dialog.style.setProperty('--flight-hud-height',footer.height+'px');this.fitLocalityText();
       this.dialog.style.setProperty('--flight-panel-max',Math.max(120,footer.top-this.dialog.getBoundingClientRect().top-78)+'px');
     }
     initialize(){
